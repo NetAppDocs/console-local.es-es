@@ -62,13 +62,20 @@ Habilita las funciones del asistente mediante una configuración de proveedor va
 ** *OpenAI* para acceder directamente a los modelos de OpenAI.
 ** *proxy compatible con OpenAI* para usar una pasarela empresarial o un servicio de proxy.
 ** *Anthropic* para los modelos Claude de Anthropic.
++
+link:concept-llm-integration.html["Infórmate sobre la integración de LLM en la implementación local de NetApp Console"].
 
 
 
+. Si se te pide un endpoint del proveedor, introduce la URL del endpoint para la ruta del proveedor que seleccionaste.
+. En el campo *Nombre de usuario*, introduce tu nombre de usuario o tu ID de SSO si la ruta de tu proveedor así lo requiere.
+. En el campo *Clave API*, pega la clave API de la ruta del proveedor que hayas seleccionado.
+. Selecciona un modelo de la lista.
+. Revisa la configuración y, a continuación, selecciona *Guardar*.
++
+Comprueba el tipo de proveedor, la URL del endpoint, la clave de API y el modelo seleccionado antes de guardar la configuración.
 
-link:concept-llm-integration.html["Infórmate sobre la integración de LLM en la implementación local de NetApp Console"]. . Si se te pide un endpoint del proveedor, introduce la URL del endpoint para la ruta del proveedor que seleccionaste. . En el campo *Nombre de usuario*, introduce tu nombre de usuario o tu ID de SSO si la ruta de tu proveedor así lo requiere. . En el campo *Clave API*, pega la clave API de la ruta del proveedor que hayas seleccionado. . Selecciona un modelo de la lista. . Revisa la configuración y, a continuación, selecciona *Guardar*.
 
-+ Comprueba el tipo de proveedor, la URL del endpoint, la API key y el modelo seleccionado antes de guardar la configuración.
 
 
 

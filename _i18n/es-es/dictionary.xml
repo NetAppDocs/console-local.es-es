@@ -3738,6 +3738,10 @@
   <block id="06b44c661a84a26e0ce1a017b3a10bf5" category="list-text">*proxy compatible con OpenAI* para usar una pasarela empresarial o un servicio de proxy.</block>
   <block id="06cec8d93319a0a41f62ded52e6e388b" category="list-text">*proxy compatible con OpenAI* — para usar una pasarela empresarial o un servicio de proxy para conectarte a los modelos compatibles.</block>
   <block id="b1cda2c8041bdb2e7c757f55bc07d4e0" category="list-text">Tu elección del tipo de proveedor: OpenAI, proxy compatible con OpenAI o Anthropic</block>
-  <block id="a9e0ed29bcf0eb9114558aea8e38b3dd" category="paragraph"><block ref="ab74dc1a527eb39bc2a75230306dc5a0" category="inline-link-macro-rx"></block>. . Si se te pide un endpoint del proveedor, introduce la URL del endpoint para la ruta del proveedor que seleccionaste. . En el campo *Nombre de usuario*, introduce tu nombre de usuario o tu ID de SSO si la ruta de tu proveedor así lo requiere. . En el campo *Clave API*, pega la clave API de la ruta del proveedor que hayas seleccionado. . Selecciona un modelo de la lista. . Revisa la configuración y, a continuación, selecciona *Guardar*.</block>
-  <block id="3202e0a5b24589a1f3bedee597ddb7d9" category="paragraph">+ Comprueba el tipo de proveedor, la URL del endpoint, la API key y el modelo seleccionado antes de guardar la configuración.</block>
+  <block id="cf72c8170aef768cae71f4e2a449acaf" category="list-text">Si se te pide un endpoint del proveedor, introduce la URL del endpoint para la ruta del proveedor que seleccionaste.</block>
+  <block id="d78f26f4373007724d98776e20cd9322" category="list-text">En el campo *Nombre de usuario*, introduce tu nombre de usuario o tu ID de SSO si la ruta de tu proveedor así lo requiere.</block>
+  <block id="b2914c614292093e506dbf4a10fd671c" category="list-text">En el campo *Clave API*, pega la clave API de la ruta del proveedor que hayas seleccionado.</block>
+  <block id="73d0a6de3953116536b1666d0db7c78a" category="list-text">Selecciona un modelo de la lista.</block>
+  <block id="f646c307a4396cd41f6593ce84be57d7" category="list-text">Revisa la configuración y, a continuación, selecciona *Guardar*.</block>
+  <block id="26033ba1ab8ce1319bdb0de963d1cdcc" category="paragraph">Comprueba el tipo de proveedor, la URL del endpoint, la clave de API y el modelo seleccionado antes de guardar la configuración.</block>
 </blocks>
