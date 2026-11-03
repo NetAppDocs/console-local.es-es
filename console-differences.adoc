@@ -54,7 +54,7 @@ El despliegue local de Console admite clústeres de ONTAP locales y NetApp Backu
 
 La implementación local de la consola es la opción más adecuada para organizaciones con grandes entornos ONTAP locales que requieren un aprovisionamiento condicionado por políticas, comprobaciones de cumplimiento automatizadas y soberanía de datos total.
 
-link:https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.html["Conoce la implementación local de NetApp Console^."]
+link:https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.html["Más información sobre la implementación local de NetApp Console."^]
 
 
 
