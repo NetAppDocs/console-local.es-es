@@ -1,0 +1,136 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-disaster-rec-roles.html 
+keywords: disaster recovery, failover, failback, replication plans, business continuity, recovery readiness, separation of duties, Disaster recovery admin, Disaster recovery failover admin, Disaster recovery application admin, Disaster recovery viewer, NetApp Disaster Recovery, data service roles 
+summary: Los roles de recuperación ante desastres separan las responsabilidades de administración de la recuperación, conmutación por error, planificación de la replicación y visualización en la implementación local de NetApp Console. 
+---
+= Roles de Disaster Recovery para la implementación local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Las funciones de recuperación ante desastres en la implementación local de NetApp Console separan la administración de la recuperación, las conmutaciones por error, la planificación de la replicación y las responsabilidades de visualización, de modo que cada miembro tenga solo el acceso que requiere su trabajo.
+
+link:concept-iam-choose-roles.html#data-service-role-examples["Descubre cómo elegir los roles para los servicios de datos"].
+
+NetApp Disaster Recovery tiene las siguientes funciones:
+
+* [[disaster-recovery-admin]]*Administrador de recuperación ante desastres*: realiza cualquier acción.
+* [[disaster-recovery-failover-admin]]*Administrador de conmutación por error y recuperación ante desastres*: realiza conmutaciones por error y migraciones.
+* [[disaster-recovery-application-admin]]*Administrador de aplicaciones de recuperación ante desastres*: crear y modificar planes de replicación e iniciar conmutaciones por error de prueba.
+* [[disaster-recovery-viewer]]*Visor de recuperación ante desastres*: ver información sin realizar acciones.
+
+
+Cada rol se aplica únicamente a los recursos de la organización, la carpeta o la flota donde lo asignes.
+
+link:reference-iam-predefined-roles.html["Compara todos los roles de acceso documentados"].
+
+
+
+[[disaster-recovery-role-permissions]]
+== Permisos de los roles de recuperación ante desastres
+
+Compara los permisos del rol Disaster Recovery para decidir quién administra la recuperación, quién ejecuta las conmutaciones por error y las migraciones, quién planifica la replicación y quién solo puede ver.
+
+[cols="28,18,18,18,18"]
+|===
+| Acción | Administrador de recuperación ante desastres | Administrador de conmutación por error para la recuperación ante desastres | Administrador de aplicaciones de recuperación ante desastres | Visor de recuperación ante desastres 
+
+
+5+| *Activación y descubrimiento* 
+
+
+| Activar licencia | Sí | No | Sí | No 
+
+
+| Inicia la prueba gratuita | Sí | No | No | No 
+
+
+| Iniciar la detección de cargas de trabajo | Sí | No | No | No 
+
+
+| Ver el panel de control y todas las pestañas | Sí | Sí | Sí | Sí 
+
+
+| Ver información sobre la licencia | Sí | Sí | Sí | Sí 
+
+
+| Ver credenciales | Sí | Sí | No | No 
+
+
+| Crear, actualizar o eliminar credenciales | Sí | Sí | No | No 
+
+
+5+| *Sitios* 
+
+
+| Ver sitios | Sí | Sí | Sí | Sí 
+
+
+| Agregar, modificar o eliminar sitios o clústeres | Sí | No | No | No 
+
+
+| Ver clústeres | Sí | No | No | No 
+
+
+5+| *Planes de replicación* 
+
+
+| Ver planes de replicación | Sí | Sí | Sí | Sí 
+
+
+| Ver los detalles del plan de replicación | Sí | Sí | Sí | Sí 
+
+
+| Crear o modificar planes de replicación | Sí | Sí | Sí | No 
+
+
+| Crear informes | Sí | No | No | No 
+
+
+| Ver instantáneas | Sí | Sí | Sí | Sí 
+
+
+| Realizar pruebas de conmutación por error | Sí | Sí | Sí | No 
+
+
+| Realizar conmutaciones por error | Sí | Sí | No | No 
+
+
+| Realizar failbacks | Sí | Sí | No | No 
+
+
+| Realizar migraciones | Sí | Sí | No | No 
+
+
+5+| *Configuración* 
+
+
+| Crear o modificar AppVaults | Sí | Sí | No | No 
+
+
+| Crear o modificar transformaciones de recursos | Sí | Sí | No | No 
+
+
+5+| *Grupos de recursos* 
+
+
+| Ver grupos de recursos | Sí | Sí | Sí | Sí 
+
+
+| Crear, modificar o eliminar grupos de recursos | Sí | No | Sí | No 
+
+
+5+| *Seguimiento de trabajos* 
+
+
+| Ver trabajos | Sí | No | Sí | Sí 
+
+
+| Cancelar trabajos | Sí | Sí | Sí | No 
+|===

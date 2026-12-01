@@ -1,0 +1,82 @@
+---
+sidebar: sidebar 
+permalink: task-storage-class-volume-associate.html 
+keywords: associate storage class, update storage class, disassociate storage class, volume, storage class, netapp console local 
+summary: Asociar una clase de almacenamiento a un volumen existente en una implementación local de NetApp Console, o bien cambiar o eliminar esa asociación. 
+---
+= Asociar una clase de almacenamiento a un volumen en la implementación local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Asocia una clase de almacenamiento con un volumen existente para que ese volumen se supervise según esa clase.
+
+
+
+[[associate-a-storage-class]]
+== Asocia una clase de almacenamiento
+
+Añade una clase de almacenamiento a un volumen que no tenga ninguna para que esa clase rija ese volumen.
+
+.Pasos
+. Selecciona *Almacenamiento > Flotas*.
+. Selecciona *Inventario*.
+. Selecciona la pestaña *Volúmenes*.
+. Selecciona el menú de acciones image:icon-action.png["Un icono con tres puntos"] del volumen y selecciona *Asociar clase de almacenamiento*.
+. Expande una clase de almacenamiento para revisar la configuración que aplica.
++
+Una clase de almacenamiento personalizada muestra la nota *Los monitores de políticas personalizados aún no son compatibles.*
+
+. Selecciona una clase de almacenamiento.
+. Selecciona *Asociar*.
+. En el cuadro de diálogo *Asociar clase de almacenamiento*, comprueba los valores *Actual* y *Nuevo* de cada configuración.
+. Selecciona *Aplicar*.
+
+
+
+
+[[change-the-storage-class-for-a-volume]]
+== Cambiar la clase de almacenamiento de un volumen
+
+Cambia un volumen a una clase de almacenamiento diferente cuando cambien sus requisitos, de modo que el volumen siga la nueva clase.
+
+.Pasos
+. Selecciona *Almacenamiento > Flotas*.
+. Selecciona *Inventario*.
+. Selecciona la pestaña *Volúmenes*.
+. Selecciona el menú de acciones image:icon-action.png["Un icono con tres puntos"] para el volumen y selecciona *Actualizar clase de almacenamiento*.
+. Expande una clase de almacenamiento para revisar la configuración que aplica.
++
+Una clase de almacenamiento personalizada muestra la nota *Los monitores de políticas personalizados aún no son compatibles.*
+
+. Selecciona otra clase de almacenamiento.
++
+La clase actual del volumen ya está seleccionada y la opción *Asociar* seguirá sin estar disponible hasta que selecciones otra clase.
+
+. Selecciona *Asociar*.
+. En el cuadro de diálogo *Asociar clase de almacenamiento*, comprueba los valores *Actual* y *Nuevo* de cada configuración.
+. Selecciona *Aplicar*.
+
+
+
+
+[[remove-a-storage-class-from-a-volume]]
+== Eliminar una clase de almacenamiento de un volumen
+
+Elimina una clase de almacenamiento de un volumen cuando ya no quieras que esa clase lo rija.
+
+.Pasos
+. Selecciona *Almacenamiento > Flotas*.
+. Selecciona *Inventario*.
+. Selecciona la pestaña *Volúmenes*.
+. Selecciona el menú de acciones image:icon-action.png["Un icono con tres puntos"] del volumen y selecciona *Desvincular clase de almacenamiento*.
+. En el cuadro de diálogo *Desvincular clase de almacenamiento?*, selecciona *Desvincular clase de almacenamiento*.
++
+El volumen conserva su configuración actual, pero ya no hereda las políticas de rendimiento, capacidad, protección de datos ni de seguridad de su clase de almacenamiento.
+
+

@@ -14,7 +14,7 @@ summary: Descubre cómo utilizar carpetas y flotas de almacenamiento para organi
 
 
 [role="lead"]
-En una implementación local de NetApp Console, utiliza carpetas y flotas de almacenamiento para organizar tus recursos de NetApp y controlar el acceso según tu estructura empresarial: por ubicación, departamento o tipo de carga de trabajo.
+En una implementación local de NetApp Console, utiliza carpetas y flotas de almacenamiento para organizar tus recursos de NetApp y controlar el acceso por ubicación, departamento o tipo de carga de trabajo.
 
 Utiliza esta página para consultar la estrategia de jerarquía y los patrones de diseño de flotas. Para ver un modelo completo de IAM con miembros, roles y ámbito de recursos, consulta link:concept-identity-and-access-management.html["Infórmate sobre la gestión de identidades y accesos en la implementación local de NetApp Console"].
 
@@ -28,7 +28,7 @@ NOTE: Debes tener el rol de administrador de la organización o el de administra
 [[organizational-components]]
 == Componentes organizativos
 
-Los componentes organizativos —la organización, las carpetas y las flotas— forman una jerarquía que determina cómo se agrupan los recursos y cómo se delega el acceso.
+La organización, las carpetas y las flotas forman una jerarquía que determina cómo se agrupan los recursos y cómo se delega el acceso.
 
 Organización:: Una organización es el nivel superior de la jerarquía de implementación local de la NetApp Console y normalmente representa tu empresa. Tu organización está formada por carpetas, flotas, miembros, roles y recursos. Los recursos están asociados a flotas y los miembros reciben roles en el nivel de organización, carpeta o flota.
 Carpetas:: Las carpetas agrupan flotas relacionadas para organizarlas por ubicación, centro o unidad de negocio. No puedes asociar sistemas de almacenamiento directamente con carpetas, pero asignar a un miembro un rol a nivel de carpeta le da acceso a todas las flotas en esa carpeta.
@@ -64,38 +64,11 @@ link:task-iam-manage-resources.html["Aprende a asociar recursos a flotas"].
 [[members-and-roles]]
 == Miembros y funciones
 
-Los miembros son los usuarios y las cuentas de servicio de tu organización. Los roles definen qué acciones pueden realizar y en qué nivel de la jerarquía: organización, carpeta o flota.
+Los miembros son los usuarios, los grupos federados y las cuentas de servicio de tu organización. Debes añadir explícitamente a cada miembro y asignarle al menos un rol antes de que pueda acceder a la implementación local de NetApp Console. Asignas roles a nivel de organización, carpeta o flota, y los ámbitos inferiores a ese nivel los heredan, por lo que el diseño de tus carpetas y flotas determina el alcance de cada asignación.
 
-Miembros:: Los miembros de tu organización son cuentas de usuario o cuentas de servicio. Una cuenta de servicio normalmente la usa una aplicación para completar tareas específicas sin intervención humana.
-+
---
-Los usuarios con el rol de administrador de la organización pueden añadir nuevos miembros a tu organización. Todos los usuarios (incluidas las cuentas de servicio y los usuarios de Active Directory) deben añadirse explícitamente y se les debe asignar al menos un rol para que puedan acceder a la implementación local de Console.
+* link:concept-iam-rbac.html["Conoce el control de acceso basado en roles en la implementación local de NetApp Console"].
+* link:task-iam-manage-members-permissions.html["Descubre cómo añadir miembros a tu organización"].
 
---
-
-
-link:task-iam-manage-members-permissions.html["Descubre cómo añadir miembros a tu organización"].
-
-Roles de acceso:: La implementación local de Console ofrece roles de acceso que puedes asignar a los miembros de tu organización.
-+
---
-Al asignar un miembro a un rol, puedes conceder dicho rol a toda la organización, a una carpeta concreta o a una flota específica. El rol que selecciones otorga al miembro permiso para los recursos en la parte seleccionada de la jerarquía.
-
-La implementación local de la NetApp Console ofrece roles detallados que se ajustan al principio del mínimo privilegio, lo que significa que los roles de acceso están diseñados para que los usuarios solo tengan acceso a lo que necesitan.
-
-Los usuarios pueden desempeñar varias funciones a medida que se amplían sus responsabilidades.
-
---
-
-
-
-
-[[role-inheritance]]
-=== Herencia de roles
-
-Cuando asignas un rol a nivel de organización o de carpeta, las subcarpetas, flotas y recursos que se encuentran por debajo de ella heredan ese rol, por lo que el diseño de tus carpetas y flotas determina el alcance de cada asignación.
-
-link:concept-iam-rbac.html#role-inheritance["Conoce la herencia de roles en la implementación local de NetApp Console"].
 
 
 
@@ -133,7 +106,7 @@ Para las grandes organizaciones con operaciones regionales y equipos especializa
 *Ejemplo: XYZ Corporation (empresa multinacional)*
 
 * *Estructura*: Organización > Carpetas regionales (América del Norte, Europa, Asia-Pacífico) > Flotas por región
-* *Funciones de la plataforma*:
+* *Roles de administración*:
 +
 ** 1 Administrador de la organización: supervisión global y gestión de políticas
 ** 3 administradores de carpetas o de flotas: control regional (uno por región)
@@ -152,24 +125,18 @@ Para las grandes organizaciones con operaciones regionales y equipos especializa
 
 
 
-[[departmental-specialization-strategy]]
-=== Estrategia de especialización departamental
+[[departmental-hierarchy-strategy]]
+=== Estrategia de jerarquía departamental
 
-Para las organizaciones con equipos especializados que requieren un acceso específico, usa asignaciones de roles específicas basadas en responsabilidades funcionales.
+Crea carpetas para departamentos cuando equipos especializados gestionen flotas y recursos distintos.
 
-*Ejemplo: TechCorp (empresa tecnológica de tamaño medio)*
+*Ejemplo: una empresa tecnológica con equipos independientes de TI, seguridad y desarrollo*
 
-* *Estructura*: Organización > Carpetas de departamento (TI, Seguridad, Desarrollo) > Recursos específicos de la flota
-* *Funciones especializadas*:
-+
-** Equipo de seguridad: roles de administrador de resiliencia ante el ransomware y visor de clasificaciones
-** Equipo de copias de seguridad: superadministrador de copias de seguridad y recuperación para operaciones integrales de copias de seguridad
-** Equipo de desarrollo: administrador de almacenamiento para la gestión del entorno de prueba
-** Equipo de cumplimiento normativo: analista de apoyo operativo para la supervisión y la gestión de casos de asistencia
+* *Estructura*: organización > carpetas de departamentos > flotas para los recursos de cada equipo
+* *Ventajas*: límites claros de los recursos, acceso específico a la flota y delegación de la administración para cada departamento
 
 
-* *Ventajas*: control de acceso personalizado, mayor eficiencia operativa y una clara asignación de responsabilidades en tareas especializadas
-
+link:concept-iam-choose-roles.html["Aprende a elegir los roles de acceso"].
 
 
 
@@ -179,5 +146,6 @@ Para las organizaciones con equipos especializados que requieren un acceso espec
 * link:task-iam-manage-folders-fleets.html["Crear carpetas y flotas de almacenamiento"]
 * link:task-iam-manage-resources.html["Asocia recursos con carpetas y flotas"]
 * link:task-iam-users-fleets-assign.html["Gestiona las asignaciones de acceso a la flota"]
+* link:concept-iam-choose-roles.html["Aprende a elegir los roles de acceso"]
 * link:task-audit-console-activity.html["Supervisar o auditar las acciones de implementación local de Console"]
 

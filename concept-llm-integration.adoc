@@ -14,7 +14,7 @@ summary: Descubre cómo la implementación local de NetApp Console se integra co
 
 
 [role="lead"]
-La implementación local de NetApp Console se conecta a un modelo de lenguaje grande (LLM) para la gestión del almacenamiento asistida por IA. Después de la configuración, los usuarios pueden usar lenguaje natural para obtener orientación sobre almacenamiento, análisis, aprovisionamiento y operaciones compatibles.
+Decide si deseas conectar un modelo de lenguaje grande (LLM) a una implementación local de NetApp Console para que los usuarios puedan solicitar orientación sobre almacenamiento, análisis, aprovisionamiento y operaciones compatibles en lenguaje sencillo.
 
 
 NOTE: Esta documentación sobre cómo conectar un modelo de lenguaje grande (LLM) al asistente de la Consola para habilitar funciones de IA se ofrece como una versión preliminar tecnológica. Con esta versión preliminar, NetApp se reserva el derecho a modificar los detalles de la oferta, los contenidos y el calendario antes de su disponibilidad general.
@@ -30,10 +30,9 @@ La implementación local en la consola envía las solicitudes de LLM únicamente
 
 Al habilitar la integración con LLM, la implementación local de Console ofrece estas funciones a través del asistente de Console:
 
-* *Aprovisionamiento de almacenamiento* Describe los requisitos de las cargas de trabajo en un lenguaje sencillo. La implementación local de NetApp Console recomienda y ejecuta un plan de aprovisionamiento basado en tus clases de almacenamiento.
+* *Aprovisionamiento de almacenamiento* Describe los requisitos de la carga de trabajo en un lenguaje sencillo. La implementación local de NetApp Console recomienda un plan basado en tus clases de almacenamiento. Tú eliges si revisar el volumen antes de crearlo o dejar que se ejecute el cambio.
 * *Métricas y análisis* Haz preguntas sobre la capacidad de almacenamiento, el rendimiento y otras métricas compatibles en el estado actual de tu fleet. Esta función es de solo lectura.
-* *Respuesta a alertas* Pídele a la implementación local de Ask Console que investigue una alerta activa. Analiza el problema y sugiere o ejecuta una acción compatible según los permisos asignados.
-* *Gestión de ONTAP* Pídele al asistente que consulte o realice operaciones de gestión compatibles en los sistemas ONTAP registrados. Las operaciones de escritura requieren revisión y confirmación.
+* *Gestión de ONTAP* Pídele al asistente que consulte o realice operaciones de gestión compatibles en los sistemas ONTAP registrados.
 * *Búsqueda y orientación* Plantea tus dudas sobre tu entorno de almacenamiento o la administración de ONTAP. La implementación local de NetApp Console ofrece respuestas contextualizadas basadas en la documentación y el estado actual del parque de equipos.
 
 
@@ -45,7 +44,7 @@ Al habilitar la integración con LLM, la implementación local de Console ofrece
 Los usuarios eligen un modo de acceso asistente en función del resultado que quieren:
 
 * Modo *solo lectura* para orientación e investigación sin realizar cambios en la infraestructura.
-* Modo *lectura/escritura* para la ejecución guiada. La implementación local de NetApp Console muestra la acción propuesta, solicita confirmación y luego aplica el cambio.
+* Modo *lectura/escritura* cuando el asistente debe poder modificar el almacenamiento. La aprobación depende del nivel de autonomía de cada capacidad.
 
 
 
@@ -58,7 +57,7 @@ La implementación local de NetApp Console controla las acciones del asistente d
 * Los controles de acceso basados en roles limitan lo que cada usuario puede ver y hacer.
 * Las políticas de almacenamiento limitan el aprovisionamiento y las acciones relacionadas.
 * El asistente utiliza el alcance del usuario que ha iniciado sesión cuando accede a flotas, sistemas y recursos de almacenamiento.
-* El asistente de la consola solicita confirmación antes de ejecutar acciones que modifican el almacenamiento.
+* El nivel de autonomía de cada capacidad controla si el asistente te pide aprobación antes de hacer un cambio en el almacenamiento. Cuando *Gestionar almacenamiento* está configurado en *Permitir*, una escritura se realiza sin aprobación. link:task-console-asst-use.html#console-assistant-capabilities["Descubre cómo elegir qué opción seleccionar cuando el asistente de NetApp Console te lo pregunte antes de actuar"].
 
 
 

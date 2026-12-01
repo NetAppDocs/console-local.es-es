@@ -1,0 +1,224 @@
+---
+sidebar: sidebar 
+permalink: task-aiqum-migrate-console.html 
+keywords: Active IQ Unified Manager, AIQUM, migration, NetApp Console local deployment, cluster migration, users, directory server, email server, performance service levels, validate, fleet, historical data, import history, exporter 
+summary: Migrar clústeres, usuarios, configuraciones del servidor y niveles de servicio de Active IQ Unified Manager a la implementación local de NetApp Console y, a continuación, importar 90 días de historial. 
+---
+= Migrar Active IQ Unified Manager a una implementación local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Traslada la configuración de tus clústeres, usuarios, servidor de directorios y servidor de correo electrónico, así como los niveles de servicio de rendimiento, desde Active IQ Unified Manager (Unified Manager) a una implementación local de NetApp Console para que puedas gestionarlo todo desde un único lugar. Una vez completada la migración, importa 90 días de historial de capacidad y rendimiento para conservar tus datos de tendencias.
+
+.Roles requeridos
+Super admin o administrador de operaciones de NetApp Console. link:reference-iam-console-operations-roles.html["Más información sobre los roles de operaciones de NetApp Console"].
+
+
+
+[[before-you-begin]]
+== Antes de empezar
+
+Asegúrate de que tienes el rol necesario. La forma de obtenerlo depende de cómo hayas implementado NetApp Console de forma local:
+
+* *Nueva instalación de la versión 5.1.0*: el primer usuario que inicia sesión tiene los roles de administrador de la organización y de administrador de operaciones de NetApp Console, por lo que ese usuario puede migrar. Si transferiste cualquiera de los dos roles a otro usuario, consulta link:task-iam-manage-roles.html["revisa las funciones que desempeña cada miembro"] para averiguar quién tiene el rol de administrador de operaciones de NetApp Console.
+* *Actualiza a la versión 5.1.0*: link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["Añade el rol de administrador de operaciones de NetApp Console"] a un usuario que ya tenga el rol de administrador de la organización y, a continuación, realiza la migración con ese usuario. link:task-upgrade-console-local.html#assign-console-operations-admin-before-migration["Descubre qué hacer después de actualizar"].
+
+
+Recopila los siguientes datos para poder conectar la implementación local de Console a Unified Manager y a tus clústeres sin que se produzcan errores de validación:
+
+* La dirección de tu instancia de Unified Manager, así como el nombre de usuario y la contraseña del usuario de mantenimiento.
+* La contraseña de administrador de ONTAP de cada clúster que desees migrar.
+* La contraseña del servidor de correo electrónico de Unified Manager, en caso de que quieras migrarlo y el servidor requiera una contraseña.
+* La contraseña del servidor de directorios de Unified Manager, en caso de que quieras migrarlo.
+
+
+Asegúrate de que la implementación local de NetApp Console pueda acceder a tu instancia de Unified Manager y a tus clústeres.
+
+La implementación local de NetApp Console admite la migración desde Unified Manager 9.13 o posterior, así como la migración de clústeres que ejecutan ONTAP 9.12 o posterior.
+
+
+
+[[time-limits-and-repeat-runs-for-unified-manager-migrations]]
+== Plazos y repeticiones de las migraciones de Unified Manager
+
+Planifica cuándo ejecutar y volver a ejecutar una migración para que puedas terminarla dentro de la ventana de progreso guardado y evitar repetir el trabajo ya completado.
+
+* La implementación local de NetApp Console guarda tu progreso en cada paso. Reanuda una ejecución desde la acción pendiente en un plazo de 72 horas desde su inicio. Pasadas las 72 horas, inicia una nueva ejecución.
+* La ejecución usa los recursos y la configuración que detecta la implementación local de NetApp Console. No incluye los cambios que hagas en Unified Manager o en la implementación local de NetApp Console después de la detección. Para incluir esos cambios, inicia una nueva ejecución.
+* Si añades un servidor de directorio a la implementación local de NetApp Console después de la detección, la migración no lo sustituye. La implementación local de NetApp Console marca el servidor de directorio de Unified Manager como fallido y muestra el motivo.
+* Puedes migrar la misma instancia de Unified Manager más de una vez. La implementación local de NetApp Console marca como fallidos los objetos que ya has importado y muestra el motivo.
+
+
+
+
+[[migrate-clusters-users-and-settings-from-active-iq-unified-manager]]
+== Migrar clústeres, usuarios y configuraciones desde Active IQ Unified Manager
+
+Elige qué recursos de Unified Manager quieres incorporar a la implementación local de NetApp Console y compruébalos antes de la migración para asegurarte de que solo importas lo que quieres.
+
+.Pasos
+. Selecciona *Administración > Migrar Active IQ Unified Manager*.
+. Selecciona *Iniciar migración*.
+. En la página *Descubrir*, introduce la *dirección de Unified Manager*, el *nombre de usuario* y la *contraseña* y, a continuación, selecciona *Siguiente*.
++
+La implementación local de NetApp Console se conecta a Unified Manager y detecta los recursos que puedes importar. No cambia nada en Unified Manager.
+
++
+Si la detección falla y sales del asistente, selecciona *Detectar de nuevo* en la entrada correspondiente de la tabla *Migración* para volver a detectar los recursos.
+
+. En la página *Revisar y validar recursos*, revisa cada sección y actualiza las selecciones según sea necesario. De forma predeterminada, la implementación local de NetApp Console selecciona todos los recursos elegibles.
++
+.. En *Clusters*, introduce la contraseña de administrador de ONTAP para cada clúster que quieras migrar. El nombre de usuario predeterminado es `admin`. Si el nombre de usuario está vacío, introdúcelo. Desmarca la casilla de comprobación de cualquier clúster que no quieras migrar.
++
+Para actualizar las contraseñas de varios clústeres a la vez, utiliza la acción masiva *Actualizar contraseña*. Esta acción solo cambia las contraseñas, no los nombres de usuario.
+
++
+La implementación local de NetApp Console añade los clústeres seleccionados a una flota llamada *Unified Manager Fleet*.
+
+.. En *Servidor de correo electrónico*, elige qué servidor de correo electrónico quieres utilizar para invitar a usuarios locales y enviar notificaciones:
++
+*** *NetApp Console*: usa el servidor de correo electrónico que ya tiene la implementación local de NetApp Console.
+*** *Unified Manager*: Migrar el servidor de correo electrónico de Unified Manager. Si el servidor de correo electrónico requiere una contraseña, introdúcela. De lo contrario, no aparecerá el campo de contraseña.
++
+Si ni la implementación local de NetApp Console ni Unified Manager tienen un servidor de correo electrónico, la implementación local de NetApp Console no puede importar usuarios locales.
+
+
+
+.. En *Servidor de directorios*, elige qué servidor de directorios quieres usar para el inicio de sesión de usuarios remotos:
++
+*** *Unified Manager*: migrar el servidor de directorios de Unified Manager. Selecciona un servidor principal, si lo deseas, selecciona *Add additional server* e introduce la contraseña.
+*** *Ninguno*: no migres un servidor de directorios.
++
+La implementación local de NetApp Console solo migra un servidor de Active Directory habilitado. No puedes migrar un servidor de directorio si la implementación local de NetApp Console ya tiene uno o si Unified Manager no tiene ninguno.
+
+
+
+.. En *Usuarios locales*, selecciona los usuarios que deseas importar.
++
+La columna *Rol en NetApp Console* muestra el rol de implementación local de NetApp Console que recibe cada usuario. link:concept-aiqum-migration.html#user-roles-in-console["Descubre qué rol de implementación local de NetApp Console recibe cada usuario"].
+
++
+Si la opción *Ready to import* aparece como *No* para un usuario, la implementación local de NetApp Console no puede importar a ese usuario. Selecciona el icono de información para ver el motivo.
+
++
+La implementación local de NetApp Console no solicita contraseñas de usuarios locales. Después de la migración, envía a cada usuario importado una invitación por correo electrónico para que establezca una contraseña.
+
+.. En *Usuarios remotos*, selecciona los usuarios que deseas importar.
++
+La implementación local de NetApp Console importa usuarios remotos solo si hay un servidor de directorio disponible tras la migración. Si la implementación local de NetApp Console ya cuenta con uno, su configuración debe coincidir con la del servidor de directorio de Unified Manager. link:concept-aiqum-migration.html#resource-dependencies["Aprende las reglas del servidor de directorios"].
+
+.. En *Niveles de servicio de rendimiento*, selecciona los niveles de servicio de rendimiento personalizados que deseas importar.
++
+La implementación local de NetApp Console importa cada nivel de servicio de rendimiento seleccionado como una política de rendimiento y crea una clase de almacenamiento para cada política, de modo que las cargas de trabajo mantengan su configuración de rendimiento. No importa los niveles definidos por el sistema, los niveles que coinciden con una política de rendimiento existente ni los niveles que establecen el pico de IOPS según el espacio asignado. link:concept-aiqum-migration.html#resources-not-imported["Descubre qué no importa la migración"].
+
+
+
+. Selecciona *Validar*.
++
+La validación puede tardar varios minutos. Para cerrar la ventana de progreso mientras se ejecuta la validación, selecciona *Salir*. Sigue el progreso en la página *Migrar Active IQ Unified Manager*.
+
++
+Si has optado por migrar el servidor de correo electrónico de Unified Manager, el proceso de validación envía un correo electrónico de prueba con el asunto "Test SMTP Config for Unified Manager to Console Migration" a la dirección de correo electrónico del usuario de tu implementación local de NetApp Console.
+
+. Si la validación falla, corrige los errores y vuelve a validar. link:#fix-validation-errors["Corregir los errores de validación"].
+. Cuando la validación se complete correctamente, selecciona *Siguiente*.
+. En la página *Migrar*, revisa la tabla *Recursos detectados y seleccionados*. La tabla compara los recursos que se van a migrar con los recursos que la implementación local de NetApp Console detectó en Unified Manager.
+. Selecciona *Migrar*.
++
+El asistente se cierra y la migración se ejecuta en segundo plano.
+
+. En la página *Migrate Active IQ Unified Manager*, consulta el *Migration status* de la ejecución. El estado cambia de *Migrating* a *Migrated*. Si la migración falla, el estado es *Failed* y la acción pendiente es *Migrate*. Selecciona *Migrate* para volver a intentar solo los recursos que fallaron.
+
+
+
+
+[[fix-validation-errors-in-a-unified-manager-migration]]
+[[fix-validation-errors]]
+== Corregir los errores de validación en una migración de Unified Manager
+
+Corrige las credenciales o las selecciones de recursos que han impedido la validación para poder continuar con la migración sin tener que empezar de nuevo.
+
+Si falla la validación, la implementación local de NetApp Console resalta las secciones que contienen errores. Corrige los errores en el asistente o sal del asistente y vuelve a ejecutar la ejecución más tarde.
+
+.Pasos
+. Si has salido del asistente, ve a *Administración > Migrar Active IQ Unified Manager*. En la tabla *Migración*, busca la ejecución con el estado *Validación fallida* y, a continuación, selecciona *Corregir errores*.
+. Despliega cada sección que muestre *Validation failed*.
+. Para ver por qué un clúster no superó la validación, selecciona el icono de error junto al clúster.
++
+Por ejemplo, es posible que el clúster rechace las credenciales o que no se pueda acceder a él.
+
+. Corrige los errores:
++
+** Introduce la contraseña correcta para el clúster, el servidor de correo electrónico o el servidor de directorios.
+** Desmarca la casilla de comprobación de cualquier clúster que no quieras migrar, como un clúster al que no se pueda acceder.
+
+
+. Selecciona *Validar*.
+
+
+
+
+[[confirm-migrated-clusters-and-users-in-console-local-deployment]]
+== Confirmar los clústeres y usuarios migrados en la implementación local de NetApp Console
+
+Comprueba que los clústeres y los usuarios que seleccionaste hayan llegado a la implementación local de NetApp Console para que puedas identificar cuáles no se importaron.
+
+Completa estas comprobaciones una vez que el estado de la migración sea *Migrated*.
+
+.Pasos
+. Para confirmar los clústeres, selecciona *Storage > Fleets* y, a continuación, selecciona *Unified Manager Fleet*. La flota muestra los clústeres que has migrado.
+. Para confirmar los usuarios, selecciona *Administración > Identidad y acceso > Miembros*. La lista muestra los usuarios locales y los usuarios remotos que has importado.
+
+
+Una vez confirmada la migración, un usuario con el rol de administrador de la organización podrá añadir miembros y crear flotas, en lugar de seguir utilizando *Unified Manager Fleet*. link:task-iam-manage-members-permissions.html["Aprende a añadir miembros y asignar funciones"]. link:task-iam-manage-folders-fleets.html["Aprende a gestionar carpetas y flotas"].
+
+
+
+[[import-90-days-of-unified-manager-history]]
+[[import-historical-data]]
+== Importar el historial de Unified Manager de los últimos 90 días
+
+Importa 90 días de historial de capacidad y rendimiento de los clústeres que has migrado para que tus gráficos en la implementación local de NetApp Console incluyan tendencias anteriores a la migración. link:reference-aiqum-metrics-mapping.html["Descubre qué gráficos muestran el historial importado y qué datos no se conservan"].
+
+.Antes de importar
+* Asegúrate de que el host de Unified Manager tenga Java 11 o una versión posterior.
+* Asegúrate de tener una cuenta de MySQL con acceso de lectura (SELECT) a las bases de datos `netapp_performance`, `netapp_model`, `ocum` y `opm`. El archivo README incluido en el paquete del exportador muestra cómo crear una.
+* Asegúrate de que el host en el que ejecutas el exportador pueda acceder a la instancia de MySQL de Unified Manager. Normalmente se trata del host de Unified Manager.
+* Realiza una importación del historial cada vez y sube un archivo comprimido por cada ejecución de migración.
+
+
+.Pasos
+. Selecciona *Administración > Migrar Active IQ Unified Manager*.
+. En la tabla *Migración*, busca la ejecución con el estado *Migrada* y, a continuación, selecciona *Historial de importación*.
+. Selecciona *Descargar* para obtener el paquete del exportador (un archivo `.tar`).
++
+El paquete contiene un archivo JAR, un archivo README y un archivo de manifiesto. Cada paquete solo sirve para una migración. Para otra migración, descarga un nuevo paquete y utiliza el archivo JAR y el archivo de manifiesto de esa misma descarga. Los clústeres que hayas añadido en días diferentes pueden tener ventanas de exportación distintas.
+
+. Copia el paquete en el host de Unified Manager y extráelo. Usa los comandos de la página y sigue el archivo README para tu tipo de host (VMware vSphere OVA, Linux o Windows).
+. Ejecuta el exportador con tu nombre de usuario de MySQL e introduce la contraseña de MySQL cuando se te solicite.
++
+El exportador crea un archivo  `.zst` de los datos históricos, llamado  `data.ndjson.zst` de forma predeterminada.
+
++
+Si el exportador advierte que omitió algunos grupos, el archivo seguirá existiendo, pero carecerá de datos de esos grupos de métricas en los clústeres que aparecen en la advertencia. Guarda la salida por si necesitas ponerte en contacto con soporte.
+
++
+Si el exportador informa "export aborted" después de perder la conexión con MySQL, el archivo está incompleto. No lo subas. Soluciona el problema de MySQL y vuelve a ejecutar el exportador. Empieza de nuevo.
+
+. Copia el archivo comprimido en un ordenador que pueda acceder a la implementación local de NetApp Console. En el paso 4, *Cargar el archivo comprimido*, selecciona el archivo comprimido y, a continuación, selecciona *Importar*.
++
+La implementación local de NetApp Console valida el archivo e importa los datos en segundo plano. Puedes salir de la página una vez que comience la importación.
+
+. Haz un seguimiento de la importación en la columna *Estado del historial* de la tabla *Migración*.
++
+El estado es *n/a* hasta que subas el archivo. Después de subirlo, el estado cambia a *Importing* y luego a *Completed*, *Partially completed* o *Failed*.
+
+
+
+Si falla una importación, la ejecución muestra *Migrada parcialmente* en la columna *Estado de la migración* y *Fallida* en la columna *Estado del historial*. Vuelve a seleccionar *Historial de importaciones* para esa ejecución para volver a intentarlo. La implementación local de NetApp Console conserva los datos que ya ha importado y los omite. Puedes volver a intentarlo hasta tres veces o durante un máximo de tres días, lo que ocurra primero. Después de eso, la implementación local de NetApp Console elimina el archivo cargado y la acción pendiente muestra *n/a*.

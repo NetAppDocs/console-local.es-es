@@ -1,0 +1,245 @@
+---
+sidebar: sidebar 
+permalink: concept-iam-choose-roles.html 
+keywords: choose roles, user access, access strategy, access planning, roles, permissions, least privilege, separation of duties, delegated administration, regional administration, role combinations, role assignment, scope, inheritance, organization admin, folder or fleet admin, federation admin, console operations admin, super admin, storage admin, system health specialist, storage viewer, operations support analyst, label admin, label user, backup and recovery roles, disaster recovery admin, disaster recovery failover admin, disaster recovery application admin, disaster recovery viewer, NetApp Console local deployment 
+summary: Haz coincidir las funciones de implementación local de NetApp Console de cada usuario con sus tareas de administración, gestión del almacenamiento y servicios de datos. 
+---
+= Elige roles de acceso para los usuarios de la implementación local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+En una implementación local de NetApp Console, asignar a cada persona funciones acordes con sus tareas de administración, almacenamiento y servicios de datos hace que solo tenga el acceso que necesita.
+
+Decide quién se encarga de la implementación local de NetApp Console, quién gestiona el almacenamiento y quién protege o investiga los datos. A continuación, asigna a cada usuario el rol más específico que cubra sus funciones, en la carpeta o flota que contenga los recursos que necesite.
+
+* link:concept-iam-rbac.html["Descubre cómo los roles y el alcance controlan el acceso"].
+* link:reference-iam-predefined-roles.html["Compara todos los roles de acceso documentados"].
+* link:concept-folders-fleets-overview.html#organization-design-examples["Descubre cómo las carpetas y las flotas definen los límites de una asignación"].
+
+
+
+
+[[prepare-before-you-assign-roles]]
+[[prepare-before-assigning-roles]]
+== Prepárate antes de asignar funciones
+
+Crea primero tus carpetas y flotas, ya que asignas roles en estos ámbitos. Las organizaciones pequeñas pueden usar la flota predeterminada. Antes de añadir miembros, también debes configurar un servidor de correo electrónico y, en el caso de los usuarios del directorio, tu servicio de directorio. link:task-iam-fleet-mgmt-get-started.html["Descubre cómo configurar la gestión de identidades y accesos"].
+
+
+
+[[start-with-what-each-user-does]]
+[[match-jobs-to-roles]]
+== Empieza por lo que hace cada usuario
+
+Busca la descripción que coincida con el puesto del usuario y asigna el rol que aparece junto a ella. Cuando un puesto abarque varias filas, asigna cada uno de los roles. Los permisos de cada rol son acumulativos.
+
+[cols="3,2"]
+|===
+| El usuario | Asignar 
+
+
+2+| *Administra la implementación local de NetApp Console* 
+
+
+| Organiza los recursos en carpetas y flotas y gestiona el acceso en toda la organización | link:reference-iam-platform-roles.html#organization-admin["*Administrador de la organización*"], además de link:reference-iam-console-operations-roles.html#console-operations-admin["*Administrador de operaciones de NetApp Console*"] si también configuras los ajustes de proxy o migración en la página NetApp Console > configuraciones del sistema 
+
+
+| Dirige una región o un equipo y gestiona sus flotas, recursos y miembros | link:reference-iam-platform-roles.html#folder-or-fleet-admin["*Administrador de carpeta o de flota*"] en esa carpeta o flota 
+
+
+| Gestiona la integración del servicio de directorio corporativo | link:reference-iam-platform-roles.html#federation-admin["*Administrador de la Federación*"], o link:reference-iam-platform-roles.html#federation-viewer["*Visor de la federación*"] para revisarlo sin cambios 
+
+
+| Configura los ajustes de la página «NetApp Console > Configuraciones del sistema», como el envío de notificaciones, el proxy y la migración | link:reference-iam-console-operations-roles.html#console-operations-admin["*Administrador de operaciones de NetApp Console*"], o link:reference-iam-console-operations-roles.html#console-operations-viewer["*Visor de operaciones de NetApp Console*"] para consultarlos sin cambios 
+
+
+| Se encarga de todas las tareas administrativas, de almacenamiento y de servicios de datos para un equipo pequeño | link:reference-iam-platform-roles.html#super-admin["*Superadministrador*"] 
+
+
+| Necesita una amplia visibilidad sin hacer cambios, como un auditor | link:reference-iam-platform-roles.html#super-viewer["*Supervisor*"] 
+
+
+2+| *Gestiona y supervisa el almacenamiento* 
+
+
+| Descubre y modifica los sistemas de almacenamiento | link:reference-iam-storage-roles.html#storage-admin["*Administrador de almacenamiento*"], además de link:reference-iam-platform-roles.html#organization-admin["*Administrador de la organización*"] o link:reference-iam-platform-roles.html#super-admin["*Superadministrador*"] si necesitas eliminar sistemas de una flota 
+
+
+| Detecta los sistemas y gestiona su estado, pero no debes modificarlos ni eliminarlos | link:reference-iam-storage-roles.html#system-health-specialist["*Especialista en estado del sistema*"] 
+
+
+| Supervisa los sistemas de almacenamiento y las notificaciones sin gestionarlos | link:reference-iam-storage-roles.html#storage-viewer["*Visor de almacenamiento*"] 
+
+
+| Supervisa las alertas, las notificaciones y la actividad de auditoría | link:reference-iam-analyst-roles.html#operations-support-analyst["*Analista de apoyo a las operaciones*"] 
+
+
+| Mantiene el catálogo de etiquetas y las reglas de etiquetado, o solo aplica las etiquetas aprobadas | link:reference-iam-labels-roles.html#label-admin["*Administrador de etiquetas*"] a nivel de organización, o link:reference-iam-labels-roles.html#label-user["*Etiquetar usuario*"] para aplicar solo etiquetas 
+
+
+2+| *Funciona con servicios de datos* 
+
+
+| Protege las cargas de trabajo con Backup and Recovery | link:reference-iam-backup-rec-roles.html#backup-and-recovery-super-admin["*Superadministrador de copias de seguridad y recuperación*"] para configurar el servicio y realizar todas las acciones. Para tareas independientes, link:reference-iam-backup-rec-roles.html#backup-and-recovery-backup-admin["*Administrador de copias de seguridad y recuperación*"], link:reference-iam-backup-rec-roles.html#backup-and-recovery-restore-admin["*Administrador de restauración de copia de seguridad y recuperación*"], link:reference-iam-backup-rec-roles.html#backup-and-recovery-clone-admin["*Administrador de clones de copia de seguridad y recuperación*"] o link:reference-iam-backup-rec-roles.html#backup-and-recovery-backup-viewer["*Visor de copias de seguridad y recuperación*"] 
+
+
+| Replica y recupera cargas de trabajo con Disaster Recovery | link:reference-iam-disaster-rec-roles.html#disaster-recovery-admin["*Administrador de recuperación ante desastres*"] para configurar el servicio y realizar todas las acciones. Para funciones independientes, link:reference-iam-disaster-rec-roles.html#disaster-recovery-failover-admin["*Administrador de conmutación por error para la recuperación ante desastres*"], link:reference-iam-disaster-rec-roles.html#disaster-recovery-application-admin["*Administrador de aplicaciones de recuperación ante desastres*"] o link:reference-iam-disaster-rec-roles.html#disaster-recovery-viewer["*Visor de recuperación ante desastres*"] 
+|===
+
+
+[[choose-where-to-assign-each-role]]
+[[choose-scope]]
+== Elige dónde asignar cada rol
+
+Asigna cada rol al ámbito más restringido que abarque el trabajo del usuario:
+
+* Asígnalo en la organización para darle a un usuario el rol en todas las carpetas y flotas.
+* Asigna una carpeta para darle a un usuario el mismo acceso en todas las flotas de una misma región o departamento.
+* Asigna un usuario a una flota para limitar su acceso a los recursos de dicha flota.
+
+
+Una asignación de carpeta se aplica a todas las flotas que están bajo ella. Una asignación en un ámbito inferior añade permisos y no puede eliminar el acceso que el usuario hereda de un ámbito superior.
+
+Asigna cada rol en el ámbito que contiene los recursos para esa tarea. Por ejemplo, un usuario que gestiona los sistemas de almacenamiento y la protección de una flota necesita *Storage admin* y *Backup and recovery backup admin* en esa flota.
+
+* link:concept-iam-rbac.html#role-inheritance["Descubre cómo funciona la herencia de roles"].
+
+
+
+
+[[choose-roles-for-administering-console-local-deployment]]
+[[platform-role-examples]]
+== Selecciona los roles para administrar la implementación local de NetApp Console
+
+Decide cómo repartir la administración entre los responsables centrales, los responsables regionales y los especialistas.
+
+
+
+[[decide-what-the-first-user-keeps]]
+[[plan-first-user-roles]]
+=== Decide qué conserva el primer usuario
+
+El primer usuario que inicie sesión solo tendrá *Administrador de la organización* y *Administrador de operaciones de NetApp Console*:
+
+* *Organization admin* permite que ese usuario gestione el control de acceso y las flotas.
+* *El administrador de operaciones de NetApp Console* permite a ese usuario configurar todo en la página NetApp Console > Configuraciones del sistema, incluida la migración desde Active IQ Unified Manager.
+
+
+Una vez que hayas añadido a otros administradores, puedes dejar estos roles asignados a ese usuario o asignárselos a uno o varios usuarios más:
+
+* Si trasladas *Console operations admin*, asígnaselo a un usuario que también tenga *Organization admin*. Ese usuario podrá configurar ajustes, migrar y conceder acceso a otros usuarios.
+* La implementación local de NetApp Console siempre requiere al menos un administrador de la organización. Asigna el rol a otro usuario antes de quitárselo al primer usuario.
+
+
+
+
+[[delegate-administration-to-regional-leads]]
+[[delegate-platform-administration]]
+=== Delegar la administración a los responsables regionales
+
+En una organización que agrupa los sistemas de almacenamiento por regiones, divide la administración según la responsabilidad:
+
+* Los responsables de la gestión central tienen el rol de *Organization admin*. Este rol también configura la integración de LLM y puede eliminar un sistema de una flota o eliminarlo de forma permanente.
+* Los responsables regionales tienen el rol de *Administrador de carpeta o flota* en su carpeta regional. Gestionan sus flotas, recursos y miembros, y pueden descubrir o modificar sistemas. Gestionan los permisos únicamente para las carpetas y flotas que administran. No pueden eliminar un sistema de una flota, eliminar un sistema de forma permanente, configurar una integración con LLM ni configurar el envío de notificaciones.
+
+
+
+
+[[keep-administration-with-a-small-team]]
+[[centralize-platform-administration]]
+=== Mantén la administración con un equipo pequeño
+
+Utiliza *Super admin* con moderación. Asigna roles más específicos a los usuarios que no necesiten acceso administrativo completo.
+
+* link:reference-iam-platform-roles.html["Revisa los permisos de los roles de administrador de la organización, administrador de carpetas o de flota, de la federación y del rol Super"].
+* link:reference-iam-console-operations-roles.html["Revisa los permisos del rol de operaciones de NetApp Console"].
+
+
+
+
+[[choose-roles-for-storage-management-and-monitoring]]
+[[application-role-examples]]
+== Elige roles para la gestión y la supervisión del almacenamiento
+
+Decide quién cambia los sistemas de almacenamiento, quién solo los supervisa y quién gestiona las etiquetas.
+
+
+
+[[divide-storage-monitoring-and-label-work]]
+[[divide-storage-monitoring-label-work]]
+=== Divide el trabajo de almacenamiento, supervisión y etiquetado
+
+Ten en cuenta estos límites cuando un equipo de almacenamiento agrega sistemas de almacenamiento compatibles a las flotas y supervisa su estado:
+
+* *El administrador de almacenamiento* puede detectar, modificar y eliminar sistemas en la implementación local de NetApp Console.
+* *El especialista en estado del sistema* puede introducir las credenciales de System Manager, pero no puede ver las notificaciones.
+* *Storage viewer* puede ver las notificaciones dentro del alcance asignado, pero no puede detectar sistemas.
+* El *analista de soporte operativo* puede configurar alertas, no solo verlas.
+* link:reference-iam-storage-roles.html["Revisar los permisos del rol de almacenamiento"].
+* link:reference-iam-analyst-roles.html["Revisar los permisos del analista de soporte de operaciones"].
+* link:reference-iam-labels-roles.html["Revisa los permisos del rol de etiqueta"].
+
+
+
+
+[[choose-roles-for-data-services]]
+[[data-service-role-examples]]
+== Elige roles para los servicios de datos
+
+Decide quién se encarga de proteger, restaurar o clonar los datos, y quién planifica y lleva a cabo la recuperación ante desastres.
+
+
+
+[[divide-backup-restore-and-clone-work]]
+[[separate-protection-responsibilities]]
+=== Divide las tareas de copia de seguridad, restauración y clonación
+
+Un equipo de protección puede asignar tareas de copia de seguridad, restauración y clonación a distintos usuarios de las flotas que protege. Entre los roles de Backup and Recovery, solo *Backup and recovery super admin* añade hosts, instala plugins, añade credenciales de host, instancia y vCenter, y activa la licencia. Cuando separes las demás tareas, planifica que haya un usuario que pueda completar esa configuración.
+
+* link:reference-iam-backup-rec-roles.html["Revisa los permisos del rol Backup and Recovery"].
+
+
+
+
+[[divide-replication-planning-from-failover]]
+[[separate-recovery-responsibilities]]
+=== Separar la planificación de la replicación de la conmutación por error
+
+Ten en cuenta estos límites cuando un equipo de recuperación replique cargas de trabajo y ejecute conmutaciones por error:
+
+* *El administrador de aplicaciones de recuperación ante desastres* crea y modifica planes de replicación y ejecuta pruebas de conmutación por error, pero no puede realizar conmutaciones por error, conmutaciones de retorno ni migraciones.
+* *El administrador de conmutación por error para la recuperación ante desastres* lleva a cabo conmutaciones por error, conmutaciones de retorno y migraciones y también puede crear y modificar planes de replicación, pero no puede añadir sitios ni clústeres.
+* Solo *Disaster recovery admin* puede añadir sitios o clústeres, detectar cargas de trabajo y crear informes. Planifica la asignación de un usuario que pueda llevar a cabo esa configuración.
+* link:reference-iam-disaster-rec-roles.html["Revisar los permisos del rol Disaster Recovery"].
+
+
+
+
+[[assign-roles-to-service-accounts-and-federated-groups]]
+[[plan-member-types]]
+== Asignar roles a cuentas de servicio y grupos federados
+
+Todos los miembros, incluidas las cuentas de servicio, los usuarios del directorio y los grupos federados, necesitan al menos un rol para acceder a la implementación local de NetApp Console.
+
+* Asigna un rol a un grupo federado para que todos sus miembros tengan el mismo acceso.
+* Asigna a cada cuenta de servicio el rol más restringido que necesite su integración.
+
+
+
+
+[[review-console-local-deployment-access-as-responsibilities-change]]
+[[review-access]]
+== Revisa el acceso a la implementación local de NetApp Console a medida que cambian las responsabilidades
+
+Revisa los permisos de acceso cuando un miembro cambie de puesto, se incorpore a un nuevo equipo o se vaya. Añade o modifica los roles para que se ajusten a las nuevas funciones. Para eliminar todos los permisos de acceso de un miembro, elimínalo, ya que no puedes eliminar su último rol.
+
+* link:task-iam-manage-roles.html["Revisa los roles que tiene un miembro en toda tu organización"].
+* link:task-iam-users-fleets-assign.html["Comprueba quién tiene acceso a una carpeta o a una flota"].
+* link:task-iam-manage-members-permissions.html["Agrega miembros y asígnales roles iniciales"].
+

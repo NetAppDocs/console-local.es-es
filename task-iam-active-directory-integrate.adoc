@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-iam-active-directory-integrate.html 
-keywords: AD, Active Directory, LDAP, directory services, directory users, authentication, user management, netapp console 
-summary: Integra la implementación local de NetApp Console con Active Directory para el inicio de sesión respaldado por directorio y la búsqueda de usuarios. 
+keywords: AD, Active Directory, LDAP, LDAPS, directory services, directory users, federated groups, domain controller, high availability, search base, UPN, bind DN, authentication, user management, netapp console 
+summary: Conecta Active Directory para que los usuarios del directorio inicien sesión en la implementación local de NetApp Console, con controladores de dominio de respaldo y bases de búsqueda limitadas a tus OU. 
 ---
 = Integra la implementación local de NetApp Console con Active Directory
 :hardbreaks:
@@ -14,19 +14,14 @@ summary: Integra la implementación local de NetApp Console con Active Directory
 
 
 [role="lead"]
-Integra la implementación local de NetApp Console con Active Directory para el inicio de sesión respaldado por directorio y la búsqueda de usuarios. Usa tu servicio de directorio para autenticar a los usuarios y luego asígnales acceso en la implementación local de NetApp Console.
+Conecta Active Directory para que los usuarios del directorio inicien sesión en la implementación local de NetApp Console con sus credenciales actuales.
 
 .Roles de acceso necesarios
-Superadministrador o administrador de la organización. link:reference-iam-predefined-roles.html["Conoce los roles de acceso"].
-
-Cuando integras con Active Directory, la implementación local de Console autentica a los usuarios a través de tu directorio existente. Después de agregar un usuario del directorio, asígnale roles de acceso a Console para controlar a qué puede acceder ese usuario.
-
-La integración con Active Directory también te ayuda a cumplir los requisitos de cumplimiento al aplicar tus controles, registros de auditoría y políticas existentes al acceso local de Console.
+Superadministrador, administrador de la organización o administrador de la federación. link:reference-iam-predefined-roles.html["Conoce los roles de acceso"].
 
 [NOTE]
 ====
-* La integración con Active Directory no crea grupos federados, no sincroniza las asignaciones de grupos del directorio y no concede acceso automáticamente. Los administradores siguen añadiendo usuarios del directorio a la organización y asignando roles en la implementación local de Console.
-* Solo se admite una integración con Active Directory a la vez. Una vez configurada una integración, el botón *Add integration* queda desactivado. Para cambiar a otro directorio, primero debes desactivar o eliminar la integración existente.
+* La implementación local de NetApp Console solo admite una integración con Active Directory a la vez. Después de configurar una integración, la implementación local de NetApp Console desactiva el botón *Connect Active Directory*.
 * Los usuarios del directorio no configuran ni usan la autenticación multifactor (MFA). La implementación local de NetApp Console solo admite MFA para usuarios locales. link:task-manage-member-security.html["Aprende a gestionar la configuración de seguridad de los miembros"].
 
 
@@ -36,51 +31,84 @@ La integración con Active Directory también te ayuda a cumplir los requisitos 
 [[before-you-begin]]
 == Antes de empezar
 
-Antes de integrar con Active Directory, comprueba que tienes:
+Reúne los datos de tu directorio y confirma el acceso a la red para que la prueba de conexión pueda llegar a tu controlador de dominio.
 
-* Un dominio de Active Directory y credenciales que permitan consultar el directorio
-* La dirección del servidor LDAP y el nombre distintivo (DN) base del árbol de directorios
-* Acceso de red desde la implementación local de Console a tu servidor LDAP en el puerto 389 (LDAP) o 636 (LDAPS)
-* Certificados SSL/TLS, si tienes pensado utilizar LDAPS
+* El nombre de host, el nombre de dominio completo (FQDN) o la dirección IP de tu controlador de dominio principal y de cualquier controlador de dominio de respaldo
+* El nombre principal de usuario (UPN) o Bind DN, y la contraseña, de una cuenta con permiso para consultar el directorio
+* Los nombres distintivos (DNs) de las unidades organizativas (OUs) que contienen a tus usuarios y grupos, si quieres limitar las búsquedas a OUs específicas
+* Acceso a la red desde la implementación local de NetApp Console a tus controladores de dominio en el puerto 636 (LDAPS) o 389 (LDAP)
+* Los certificados SSL/TLS que utiliza tu servidor LDAP, ya que la opción *Usar SSL/TLS* está seleccionada por defecto
 
+
+
+
+[[connect-active-directory]]
+== Conecta Active Directory
+
+Conecta la implementación local de Connect Console a tus controladores de dominio y bases de búsqueda para que encuentre a los usuarios y grupos que piensas añadir.
 
 .Pasos
 . Selecciona *Administración > Identidad y acceso*.
-. Selecciona *Directory services* para abrir la página Federations.
-. Selecciona *Add integration*.
-. Introduce los datos de conexión de tu servidor de Active Directory:
+. Selecciona *Servicios de directorio*.
+. Selecciona *Conectar Active Directory*.
+. En la sección *Controladores de dominio*, introduce los datos de conexión:
 +
-** Un nombre descriptivo para la integración.
-** El *host LDAP*: nombre de host o dirección IP de tu servidor LDAP. Si hay varios servidores, introduce el principal.
-** El puerto: 389 para LDAP o 636 para LDAPS.
+** Un nombre para la conexión.
+** El controlador de dominio principal: el nombre de host, el nombre de dominio completo (FQDN) o la dirección IP de tu controlador de dominio principal.
+** Opcional: un controlador de dominio de respaldo. Selecciona *Add domain controller* e introduce su nombre de host, FQDN o dirección IP. La implementación local de NetApp Console prueba con el siguiente controlador de dominio cuando el controlador de dominio principal no responde.
+** *Usar SSL/TLS*: seleccionado de forma predeterminada, usa LDAPS en el puerto 636. Comprueba que tu servidor LDAP sea compatible con LDAPS y que la implementación local de NetApp Console pueda acceder a los certificados necesarios. Para usar LDAP en el puerto 389 en su lugar, desmarca la casilla.
 ** El *tiempo de espera de conexión* en milisegundos. El valor predeterminado es 1000 ms.
 
 
-. Selecciona *Usar SSL/TLS* para utilizar LDAPS. Asegúrate de que tu servidor LDAP sea compatible con LDAPS y que NetApp Console pueda acceder a los certificados necesarios.
-. Comprueba la conexión. Si falla, comprueba el host LDAP, el puerto, la conectividad de red y los certificados SSL/TLS.
-. Después de que la prueba finalice con éxito, introduce los datos del directorio y del usuario:
+. Selecciona *Probar conexión*. Si la prueba falla, comprueba el host LDAP, el puerto, la conectividad de red y los certificados SSL/TLS.
+. En la sección *Autenticación del directorio*, introduce el nombre principal de usuario (UPN) o el Bind DN de una cuenta que pueda consultar tu directorio, así como la contraseña de esa cuenta.
+. Selecciona *Autenticar*.
+. En la sección *Search base*, especifica dónde busca Console local deployment en Active Directory los usuarios y grupos:
 +
-** *Enlace al DN base*: Introduce el DN de enlace de la cuenta LDAP/AD que esta aplicación utilizará para conectarse al directorio, e introduce la credencial de enlace (contraseña) de dicha cuenta. NetApp Console utiliza estos datos para establecer el enlace con LDAP y validar la conexión.
-** *DN de usuario*: una cuenta de usuario con permiso para consultar el directorio. Por ejemplo, `CN=ldap-reader,OU=Service Accounts,DC=example,DC=com`.
+** *Base de búsqueda de usuarios*: la implementación local de Console completa la raíz de tu dominio. Para limitar las búsquedas a OU específicas, sustitúyela por el DN de la OU o del contenedor donde se encuentran tus cuentas de usuario. Por ejemplo, `OU=Users,DC=example,DC=com`. Para añadir otra OU, selecciona *Añadir base de búsqueda de usuarios*.
+** *Base de búsqueda de grupos*: opcional. Introduce el DN de la OU o del contenedor donde se encuentran tus grupos. Para añadir otra OU, selecciona *Add groups search base*.
 
 
-. Selecciona *Add* para guardar la integración.
+. Selecciona *Buscar* para comprobar que la base de búsqueda encuentra los usuarios o grupos que esperas.
+. Selecciona *Connect* para guardar la integración.
 
 
 .Después de que termines
-Después de guardar la integración, añade usuarios de directorio a tu organización y asígnales roles. Debes configurar y habilitar al menos una integración con Active Directory antes de poder añadir usuarios de directorio. link:task-iam-manage-members-permissions.html["Aprende a añadir usuarios del directorio y a asignarles roles"].
+* Añade usuarios del directorio y grupos federados a tu organización y asígnales roles. Puedes asignar roles a un grupo federado cuando el grupo esté en las bases de búsqueda que configuraste. Los usuarios del directorio aparecen en la página *Members* con el tipo de usuario *Remote*. link:task-iam-manage-members-permissions.html["Aprende a añadir usuarios del directorio y grupos federados y a asignarles roles"].
+* Activa el usuario administrador local para mantener el acceso de emergencia en caso de que Active Directory deje de estar disponible. link:task-iam-activate-local-admin-account.html["Descubre cómo habilitar el usuario administrador local"].
+
+
+
+
+[[update-an-active-directory-integration]]
+== Actualizar una integración con Active Directory
+
+Actualiza la integración con Active Directory cuando se produzcan cambios en el directorio para que los usuarios de este puedan seguir iniciando sesión.
+
+.Pasos
+. Selecciona *Administración > Identidad y acceso*.
+. Selecciona *Servicios de directorio*.
+. En la lista de integraciones, busca la integración y selecciona el menú de acciones image:icon-action.png["Un icono formado por tres puntos alineados"] de esa fila.
+. Selecciona *Editar*.
+. Modifica la configuración que necesites, como los controladores de dominio de respaldo, las credenciales, la configuración de SSL/TLS, el tiempo de espera o las bases de búsqueda. No puedes cambiar el controlador de dominio principal.
+. Selecciona *Probar conexión* y luego selecciona *Autenticar*. Debes probar y autenticar de nuevo después de cada edición.
+. Guarda tus cambios.
+
+
+
+NOTE: Para utilizar un controlador de dominio principal diferente, elimina la integración y a continuación añade una nueva. link:task-iam-active-directory-integrate.html#delete-an-active-directory-integration["Descubre cómo eliminar una integración de Active Directory"].
 
 
 
 [[disable-or-enable-an-active-directory-integration]]
 == Desactivar o activar una integración con Active Directory
 
-Desactiva una integración para suspender temporalmente la autenticación basada en un directorio sin eliminar la configuración. Cuando desactivas un servicio de directorio, los usuarios de ese directorio no pueden iniciar sesión a través del directorio.
+Desactiva una integración para pausar temporalmente el inicio de sesión basado en directorios sin eliminar la configuración.
 
 .Pasos
 . Selecciona *Administración > Identidad y acceso*.
-. Selecciona *Directory services* para abrir la página Federations.
-. En la lista de integraciones, busca la integración y selecciona el menú de acciones de esa fila.
+. Selecciona *Servicios de directorio*.
+. En la lista de integraciones, busca la integración y selecciona el menú de acciones image:icon-action.png["Un icono formado por tres puntos alineados"] de esa fila.
 . Selecciona *Desactivar* para suspender la integración o *Activar* para restablecerla.
 
 
@@ -89,11 +117,14 @@ Desactiva una integración para suspender temporalmente la autenticación basada
 [[delete-an-active-directory-integration]]
 == Eliminar una integración con Active Directory
 
-Elimina una integración para borrar de forma permanente la configuración del servicio de directorio. Antes de eliminar, revisa cualquier advertencia sobre los usuarios del directorio que están vinculados a la integración, ya que su acceso se verá afectado.
+Elimina una integración para borrar de forma permanente la configuración del servicio de directorio.
+
+
+NOTE: Elimina el directorio «users» de la implementación local de NetApp Console antes de eliminar la integración. De lo contrario, esos usuarios quedarán huérfanos y no podrán iniciar sesión. link:task-iam-manage-roles.html#remove-a-member-from-your-organization["Aprende a eliminar un miembro"].
 
 .Pasos
 . Selecciona *Administración > Identidad y acceso*.
-. Selecciona *Directory services* para abrir la página Federations.
-. En la lista de integraciones, busca la integración y selecciona el menú de acciones de esa fila.
+. Selecciona *Servicios de directorio*.
+. En la lista de integraciones, busca la integración y selecciona el menú de acciones image:icon-action.png["Un icono formado por tres puntos alineados"] de esa fila.
 . Selecciona *Eliminar* y confirma la eliminación.
 

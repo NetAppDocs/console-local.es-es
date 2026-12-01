@@ -1,0 +1,21 @@
+= 
+:allow-uri-read: 
+
+
+[cols="1,1,1,2"]
+|===
+| Tamaño de la implementación | VCPU reservadas | Memoria reservada | Sistemas que puedes gestionar 
+
+
+| Pequeño | 12 | 48 GB | Hasta unos 10 sistemas 
+
+
+| Medio | 16 | 64 GB | Aproximadamente de 10 a 40 sistemas 
+
+
+| Grande (Vista previa) | 24 | 80 GB | Aproximadamente de 40 a 80 sistemas 
+|===
+La capacidad real depende del tamaño del sistema y de la carga de trabajo. Ponte en contacto con tu representante de NetApp para obtener orientación sobre el dimensionamiento.
+
+
+NOTE: Large se ofrece como versión preliminar tecnológica. Con esta versión preliminar, NetApp se reserva el derecho de modificar los detalles, el contenido y el calendario de la oferta antes de su disponibilidad general.

@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-provisioning-agentic.html 
-keywords: agentic provisioning, AI-assisted provisioning, natural language, conversational provisioning, plan-and-approve, storage class, Console assistant, LLM, RBAC, netapp console local 
-summary: Utiliza el aprovisionamiento asistido por IA para solicitar almacenamiento, revisar un plan propuesto y aprobar el cambio en la implementación local de NetApp Console. 
+keywords: agentic provisioning, AI-assisted provisioning, natural language, conversational provisioning, plan-and-approve, storage class, Console assistant, LLM, RBAC, netapp console local, ask, allow 
+summary: Utiliza el aprovisionamiento asistido por IA para solicitar almacenamiento y decide si quieres revisar el plan o dejar que se ejecute en la implementación local de NetApp Console. 
 ---
 = Aprovisiona almacenamiento con flujos de trabajo asistidos por IA (agentes) en la implementación local de NetApp Console
 :hardbreaks:
@@ -33,14 +33,22 @@ Prepara las flotas, los sistemas, las clases de almacenamiento y el acceso a los
 
 * Asegúrate de que la integración de LLM esté configurada y habilitada para tu implementación local de NetApp Console.
 * Asegúrate de que la flota de destino incluya los sistemas de almacenamiento detectados.
-* Asegúrate de que las clases de almacenamiento estén configuradas y asociadas a la flota para que el asistente pueda proponer planes alineados con cada clase.
+* Asegúrate de que las clases de almacenamiento estén configuradas para que el asistente pueda proponer planes alineados con cada clase.
 
+
+Elige si quieres revisar el plan antes de que el asistente cree el volumen, el LUN o el recurso compartido. Cuando *Manage storage* está configurado en *Ask*, aprueba el plan. Cuando *Manage storage* está configurado en *Allow*, el asistente aprovisiona la carga de trabajo sin preguntar. link:task-console-asst-use.html#console-assistant-capabilities["Descubre cómo elegir qué opción seleccionar cuando el asistente de NetApp Console te lo pregunte antes de actuar"].
 
 .Pasos
 . Abre el asistente de la NetApp Console.
 . Describe lo que necesitas en un lenguaje sencillo (por ejemplo, protocolo, tamaño, entorno, intención de rendimiento y flota de destino si aplica).
-. Revisa el plan propuesto, incluyendo: la flota seleccionada y la ubicación prevista del sistema, si aplica. La clase de almacenamiento seleccionada o recomendada. Los ajustes clave que se aplicarán, como el comportamiento de la capacidad, la programación de protección, los requisitos de seguridad y la intención relacionada con QoS, si se muestra.
-. Confirma o modifica el plan. Si el plan selecciona una clase o una asignación inesperadas, especifica la clase, la flota o las restricciones deseadas y vuelve a generar el plan.
-. Aprueba la ejecución para aprovisionar la carga de trabajo.
+. Cuando el asistente te muestre un plan, revísalo, prestando atención a lo siguiente:
++
+** La flota seleccionada y la ubicación del sistema de destino, si corresponde.
+** La clase de almacenamiento seleccionada o recomendada.
+** Los ajustes clave que se aplicarán, como el comportamiento de la capacidad, la programación de protección, los requisitos de seguridad y la intención relacionada con QoS, si se muestra.
+
+
+. Si el plan selecciona una clase o una asignación inesperadas, especifica la clase, la flota o las restricciones deseadas y vuelve a generar el plan.
+. Si el asistente te pide aprobación, aprueba el plan.
 . Comprueba el recurso creado en el inventario de almacenamiento y confirma que está asociado a la clase de almacenamiento prevista para la supervisión continua de las desviaciones.
 

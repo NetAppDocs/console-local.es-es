@@ -1,0 +1,70 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-labels-roles.html 
+keywords: label governance, consistent metadata, storage organization, policy compliance, controlled label use, delegated labeling, Label admin, Label user, label catalog, labeling rules, label application, role assignment scope, application roles 
+summary: Los roles de «administrador de etiquetas» y «usuario de etiquetas» separan la gestión de etiquetas de la aplicación de etiquetas aprobadas a los recursos de almacenamiento en la implementación local de NetApp Console. 
+---
+= Etiquetar roles para la implementación local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Las funciones de las etiquetas en la implementación local de NetApp Console controlan quién gestiona la gobernanza de las etiquetas y quién aplica las etiquetas aprobadas a los recursos de almacenamiento.
+
+link:concept-iam-choose-roles.html#application-role-examples["Descubre cómo elegir los roles para la gestión y la supervisión del almacenamiento"].
+
+
+
+[[label-role-responsibilities]]
+== Responsabilidades del rol de Label
+
+* [[label-admin]]*Administrador de etiquetas*: es el responsable del catálogo de etiquetas y de las reglas de etiquetado. Puede crear y gestionar etiquetas y reglas de etiquetado, así como aplicar etiquetas a los recursos de almacenamiento. Se asigna únicamente a nivel de organización.
+* [[label-user]]*Usuario de etiquetas*: diseñado para el funcionamiento diario. Puede aplicar etiquetas existentes a los recursos de almacenamiento, pero no puede crear etiquetas ni reglas de etiquetado. Se puede asignar a nivel de organización, carpeta o flota para definir qué almacenamiento puede etiquetar.
+
+
+
+
+[[label-role-permissions]]
+== Permisos de los roles de etiqueta
+
+Compara los permisos de Label admin y Label user para decidir quién gestiona el catálogo de etiquetas y las reglas y quién aplica las etiquetas aprobadas a los recursos de almacenamiento.
+
+[cols="40,20a,20a"]
+|===
+| Función y acción | Administrador de etiquetas | Etiquetar usuario 
+
+
+3+| *Catálogo de etiquetas* 
+
+
+| Crear, editar o eliminar una etiqueta  a| 
+Sí
+ a| 
+No
+
+
+
+3+| *Normas de etiquetado* 
+
+
+| Crear, editar, eliminar, activar o desactivar una regla de etiquetado  a| 
+Sí
+ a| 
+No
+
+
+
+3+| *Aplicar etiquetas* 
+
+
+| Aplicar una etiqueta existente durante la detección del sistema, durante el aprovisionamiento o desde el inventario  a| 
+Sí
+ a| 
+Sí
+
+|===

@@ -1,0 +1,37 @@
+---
+sidebar: sidebar 
+permalink: task-autosupport-enable.html 
+keywords: AutoSupport, storage system health, system logs, alerts, support messages, message schedule, ASUP, netapp console local deployment 
+summary: Configura AutoSupport en la implementación local de NetApp Console para enviar los registros y las alertas del sistema de almacenamiento al servicio de asistencia de NetApp y cambiar la programación de los mensajes. 
+---
+= Configura AutoSupport
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Configura AutoSupport en la implementación local de NetApp Console para enviar automáticamente los registros y las alertas del sistema de almacenamiento al soporte de NetApp para la supervisión proactiva y la resolución de problemas.
+
+También puedes enviar manualmente mensajes de AutoSupport cuando lo necesites. link:task-get-help.html["Descubre cómo enviar manualmente los archivos de registro para compartirlos con el soporte de NetApp"].
+
+
+NOTE: La implementación local de NetApp Console habilita AutoSupport automáticamente. Utiliza esta tarea para revisar la configuración o cambiar cuándo se envían los mensajes.
+
+.Roles requeridos
+Super admin o administrador de operaciones de NetApp Console. link:reference-iam-console-operations-roles.html["Más información sobre los roles de operaciones de NetApp Console"].
+
+.Antes de empezar
+* Permite que la máquina virtual de implementación local de NetApp Console acceda a `https://support.netapp.com/put/AsupPut` a través de HTTPS (TCP 443). link:reference-ports-on-prem.html#required-outbound-url-for-autosupport["Infórmate sobre la URL saliente necesaria para AutoSupport"].
+
+
+.Pasos
+. Selecciona *Administración > NetApp Console* para ver la página de configuraciones de sistemas.
+. Selecciona *Editar* en el mosaico *mensajes de AutoSupport* para abrir la página de configuración de AutoSupport.
+. Revisa la configuración de AutoSupport.
+. Para cambiar la configuración, actualiza la casilla de comprobación que activa los mensajes AutoSupport o el día y la hora para enviarlos.
+. Selecciona *Guardar* para guardar la configuración de AutoSupport.
+

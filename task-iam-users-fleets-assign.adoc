@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-users-fleets-assign.html 
 keywords: assign members, fleet, folder, access control, roles, storage management, netapp console 
-summary: Audita o cambia las asignaciones de acceso de los miembros a las carpetas y los storage fleets en la implementación local de NetApp Console. 
+summary: Revisa o cambia qué miembros tienen acceso a una carpeta o flota en una implementación local de NetApp Console. 
 ---
 = Ver o cambiar las asignaciones de acceso a la flota en la implementación local de NetApp Console
 :hardbreaks:
@@ -14,7 +14,9 @@ summary: Audita o cambia las asignaciones de acceso de los miembros a las carpet
 
 
 [role="lead"]
-Audita o cambia las asignaciones de acceso de los miembros para carpetas y parques de almacenamiento en la implementación local de NetApp Console. Los administradores de carpetas y parques suelen trabajar desde esta vista porque solo muestra los ámbitos que administran.
+Revisa o cambia qué miembros tienen acceso a una carpeta o flota en una implementación local de NetApp Console.
+
+Los administradores de carpetas y parques suelen trabajar desde esta vista porque solo muestra los ámbitos que administran.
 
 .Roles de acceso necesarios
 Superadministrador, administrador de la organización o administrador de carpetas o flotas. link:reference-iam-predefined-roles.html["Conoce los roles de acceso"].

@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-manage-resources.html 
 keywords: resource, hierarchy, association, access, resource permissions, resource hierarchy, iam, identity and access management 
-summary: Controla el acceso de los usuarios a los recursos añadiéndolos a flotas y carpetas en tu organización de implementación local de NetApp Console. Concede acceso a los usuarios a nivel de flota. 
+summary: Controla el acceso de los usuarios añadiendo recursos a las flotas y carpetas de la organización de implementación local de tu NetApp Console y concede acceso a nivel de flota. 
 ---
 = Administra recursos en carpetas y flotas en la implementación local de NetApp Console
 :hardbreaks:

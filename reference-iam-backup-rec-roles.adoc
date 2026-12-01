@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: reference-iam-backup-rec-roles.html 
-keywords: backup and recovery roles, NetApp Backup and Recovery, backup admin, restore admin, clone admin, backup and recovery viewer, backup and recovery super admin, roles, permissions, rbac, access control, identity and access management, netapp console local 
-summary: Puedes asignar los siguientes roles a los usuarios para darles acceso a NetApp Backup and Recovery dentro de la Console. Los roles de Backup and Recovery te dan la flexibilidad de asignar a los usuarios un rol específico para las tareas que necesitan realizar dentro de tu organización. Cómo asignes los roles depende de tu propia empresa y de tus prácticas de gestión del almacenamiento. 
+keywords: data protection, workload recovery, recovery readiness, business continuity, backup governance, separation of duties, Backup and recovery super admin, Backup and recovery backup admin, Backup and recovery restore admin, Backup and recovery clone admin, Backup and recovery backup viewer, NetApp Backup and Recovery, data service roles 
+summary: Las funciones de copia de seguridad y recuperación separan las responsabilidades de protección, recuperación, clonación y visualización en una implementación local de NetApp Console. 
 ---
-= NetApp roles de Backup and Recovery en la implementación local de NetApp Console
+= Roles de backup and recovery para la implementación local de NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,25 +14,29 @@ summary: Puedes asignar los siguientes roles a los usuarios para darles acceso a
 
 
 [role="lead"]
-En una implementación local de NetApp Console, puedes asignar los siguientes roles a los usuarios para darles acceso a NetApp Backup and Recovery dentro de la Console. Los roles de Backup and Recovery te dan la flexibilidad de asignar a los usuarios un rol específico para las tareas que necesitan realizar dentro de tu organización. Cómo asignes los roles depende de tu propio negocio y de tus prácticas de gestión del almacenamiento.
+Las funciones de Backup and Recovery en NetApp Console local deployment separan las responsabilidades de protección, recuperación, clonación y visualización para que cada miembro solo tenga el acceso que requiere su trabajo.
+
+link:concept-iam-choose-roles.html#data-service-role-examples["Descubre cómo elegir los roles para los servicios de datos"].
 
 El servicio utiliza los siguientes roles que son específicos de NetApp Backup and Recovery.
 
-* *Superadministrador de backup y recuperación*: Realiza cualquier acción en NetApp Backup and Recovery.
-* *Administrador de backup and recovery*: Realiza copias de seguridad en instantáneas locales, replica en almacenamiento secundario y haz copias de seguridad en almacenamiento de objetos en NetApp Backup and Recovery.
-* *Administrador de backup and recovery restore*: Restaura cargas de trabajo usando NetApp Backup and Recovery.
-* *Administrador de clonación de backup y recuperación*: Clona aplicaciones y datos usando NetApp Backup and Recovery.
-* *Visor de copias de seguridad y recuperación*: puedes ver la información en NetApp Backup and Recovery, pero no realizar ninguna acción.
+* [[backup-and-recovery-super-admin]]*Superadministrador de copias de seguridad y recuperación*: realiza cualquier acción en NetApp Backup and Recovery.
+* [[backup-and-recovery-backup-admin]]*Backup and recovery backup admin*: realiza backups en snapshots locales, replica en almacenamiento secundario y realiza backups en el almacenamiento de objetos en NetApp Backup and Recovery.
+* [[backup-and-recovery-restore-admin]]*Administrador de restauración de copias de seguridad y recuperación*: restaura cargas de trabajo con NetApp Backup and Recovery.
+* [[backup-and-recovery-clone-admin]]*Administrador de clones de Backup and Recovery*: clona aplicaciones y datos con NetApp Backup and Recovery.
+* [[backup-and-recovery-backup-viewer]]*Visor de copias de seguridad de Backup and Recovery*: ver información en NetApp Backup and Recovery, pero no realizar ninguna acción.
 
 
-Para obtener detalles sobre todos los roles de acceso de NetApp Console, consulta https://docs.netapp.com/us-en/console-setup-admin/reference-iam-predefined-roles.html["la documentación sobre la configuración y la administración de la Console"^].
+Todos los permisos de Backup and Recovery se aplican solo a los recursos dentro del ámbito de la organización, la carpeta o la flota donde asignas el rol.
+
+link:reference-iam-predefined-roles.html["Compara todos los roles de acceso documentados"].
 
 
 
-[[roles-used-for-common-actions]]
-== Roles utilizados para acciones habituales
+[[backup-and-recovery-permissions-for-common-actions]]
+== Permisos de copia de seguridad y recuperación para acciones habituales
 
-La siguiente tabla indica las acciones que cada rol de NetApp Backup and Recovery puede realizar para todas las cargas de trabajo.
+Compara los permisos de los roles de Backup and Recovery para decidir quién protege tus cargas de trabajo, quién las restaura y las clona, y quién solo puede verlas.
 
 [cols="20,20,15,15a,15a,15a"]
 |===
@@ -84,7 +88,7 @@ No
 
 
 
-| Iniciar la detección de cargas de trabajo | No | Sí  a| 
+| Iniciar la detección de cargas de trabajo | Sí | Sí  a| 
 Sí
  a| 
 Sí
@@ -292,8 +296,8 @@ No
 |===
 
 
-[[roles-used-for-workload-specific-actions]]
-== Roles usados para acciones específicas de la carga de trabajo
+[[workload-specific-backup-and-recovery-permissions]]
+== Permisos de copia de seguridad y recuperación específicos para cada carga de trabajo
 
 La siguiente tabla muestra las acciones que cada función de NetApp Backup and Recovery puede realizar para cargas de trabajo específicas.
 

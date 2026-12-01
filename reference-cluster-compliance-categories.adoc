@@ -14,7 +14,7 @@ summary: Referencia sobre las categorías de cumplimiento de seguridad de los cl
 
 
 [role="lead"]
-Utiliza esta referencia para revisar las categorías de cumplimiento de seguridad de los clústeres que se muestran en la implementación local de NetApp Console, incluyendo el valor recomendado y si cada categoría afecta al estado general de cumplimiento.
+Revisa las categorías de cumplimiento de seguridad del clúster que se muestran en la implementación local de NetApp Console, incluido el valor recomendado y si cada categoría afecta al estado general de cumplimiento.
 
 Estas categorías se basan en las comprobaciones de la postura de seguridad de ONTAP.
 

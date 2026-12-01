@@ -72,5 +72,8 @@ Análisis de capacidad:: Consulta cómo han variado el espacio físico y el espa
 
 Utiliza el botón de activación de la previsión en cada sección de análisis para ampliar el periodo temporal del gráfico más allá del momento actual y proyectar valores futuros basándose en la tendencia observada. Una línea discontinua distingue los valores de previsión de los datos reales. El analizador también muestra un mensaje de alerta cuando la previsión indica que es probable que se supere un umbral, junto con un tiempo estimado hasta que se produzca dicho rebasamiento.
 
+
+NOTE: Si migraste desde Active IQ Unified Manager, algunos gráficos muestran tu historial importado. link:reference-aiqum-metrics-mapping.html["Descubre qué gráficos muestran el historial importado y qué parte del historial no se transfiere."]
+
 .Información relacionada
 link:task-analyzer-volume-latency-investigate.html["Investiga la alta latencia en un volumen"]. link:task-analyzer-volume-throughput-investigate.html["Investiga la demanda de alto rendimiento en un volumen"]. link:task-analyzer-volume-capacity-investigate.html["Investiga el crecimiento de la capacidad en un volumen"]. link:reference-workload-analyzer-metrics.html["Aprende sobre las métricas de Workload Analyzer en el despliegue local de NetApp Console"].

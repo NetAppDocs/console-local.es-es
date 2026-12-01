@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-add-systems.html 
-keywords: add storage systems, ONTAP, cluster, discover storage, fleet, storage discovery, centralized monitoring, storage management, netapp console local 
-summary: Añade sistemas de almacenamiento a la implementación local de NetApp Console. 
+keywords: add storage systems, ONTAP, StorageGRID, E-Series, cluster, discover storage, fleet, storage discovery, centralized monitoring, storage management, netapp console local 
+summary: Añade los sistemas de almacenamiento ONTAP, StorageGRID y E-Series a una implementación local de NetApp Console. 
 ---
 = Agrega sistemas de almacenamiento a la implementación local de NetApp Console
 :hardbreaks:
@@ -14,15 +14,68 @@ summary: Añade sistemas de almacenamiento a la implementación local de NetApp 
 
 
 [role="lead"]
-Añade sistemas de almacenamiento a la implementación local de NetApp Console para habilitar la supervisión, la gestión de inventario y la administración de tu infraestructura de almacenamiento. Una vez añadido un sistema de almacenamiento, la implementación local de Console detecta el sistema y comienza a recopilar información que puede utilizarse para tareas de supervisión y gestión.
+Añade sistemas de almacenamiento a la implementación local de NetApp Console para que puedas supervisar y gestionar tu infraestructura de almacenamiento.
 
-Antes de empezar, asegúrate de que tienes los permisos necesarios para añadir sistemas de almacenamiento y de que el sistema de almacenamiento sea accesible desde la implementación local de Console.
+Si añades un sistema que ya está registrado en tu organización, la operación de adición falla. Para añadir ese sistema a esta flota, selecciona *Associate system* en la página Systems.
+
+Si Active IQ Unified Manager gestiona los clústeres que quieres añadir, puedes migrarlos, junto con los usuarios y otros ajustes compatibles, en lugar de añadirlos uno a uno. link:concept-aiqum-migration.html["Infórmate sobre cómo realizar la migración desde Active IQ Unified Manager"] y link:task-aiqum-migrate-console.html["migrar desde Active IQ Unified Manager"].
+
+
+NOTE: También puedes iniciar esta tarea desde el panel *Console Assistant*. En el panel de control, selecciona *Get started*, despliega *Add system* en *Recommended actions* y selecciona *Add*. Dado que este punto de entrada aún no está asociado a ninguna flota, el formulario también incluye un campo *Fleet* en el que debes seleccionar la flota de destino.
+
+.Antes de empezar
+Antes de añadir cualquier sistema, comprueba que tienes permiso para añadir sistemas a la flota y que la implementación local de NetApp Console puede acceder al sistema a través de HTTPS. link:reference-iam-predefined-roles.html["Conoce los roles de acceso"].
+
+
+
+[[add-an-on-premises-ontap-system]]
+== Añade un sistema ONTAP local
+
+Añade un clúster ONTAP local a una flota para que la implementación local de NetApp Console pueda detectarlo y empezar a supervisarlo.
+
+.Antes de empezar
+Comprueba que el clúster ejecute ONTAP 9.12.1 o una versión posterior, porque la implementación local de NetApp Console rechaza versiones anteriores.
 
 .Pasos
-. Selecciona *Storage > Management*.
-. En la lista desplegable «Ámbito», selecciona la flota a la que quieres añadir un sistema de almacenamiento.
-. Selecciona *Add system*.
-. Introduce los datos necesarios del sistema de almacenamiento, incluida la información de conexión y las credenciales.
+. Selecciona *Almacenamiento > Flotas* y luego selecciona *Sistemas*.
+. Selecciona la flota a la que deseas añadir el sistema de almacenamiento.
+. Selecciona *Add system* y, a continuación, selecciona *On-premises ONTAP*.
+. Introduce el FQDN o la dirección IP de gestión del clúster, el nombre de usuario y la contraseña.
+. Utiliza el cuadro de diálogo *Aprobar certificado* para aprobar el certificado del sistema:
++
+** Si el certificado no es válido o ha caducado, selecciona *Cancel*, instala un certificado válido en System Manager y vuelve a añadir el sistema. O bien, si aceptas el riesgo, selecciona *Continue without certificate*.
+
+
+. (Opcional) Aplica una o varias etiquetas al sistema para registrar el contexto empresarial, como el sitio o el entorno. La etiqueta permanece en el sistema. Los SVM, volúmenes y LUN detectados con él solo se etiquetan cuando una regla de etiquetado usa *Apply to child objects*. La sección *Labels* solo aparece si tienes el rol Label user o Label admin. Solo puedes asignar etiquetas que ya existan. Si no existe ninguna, un Label admin debe crearla primero. Para obtener más información, consulta link:task-labels-manage.html["Gestionar etiquetas"] y link:reference-iam-labels-roles.html["Más información sobre las funciones de las etiquetas"].
+. Revisa la información que has introducido y selecciona *Add*.
++
+El sistema de almacenamiento se añade a la flota seleccionada. La implementación local de la consola comienza a detectar y supervisar el sistema. Dependiendo del entorno y la conectividad de red, puede tardar varios minutos en que el sistema aparezca como totalmente gestionado.
+
+
+
+Si continúas sin un certificado, aparecerá una advertencia en el panel de la derecha. Para añadir un certificado válido más adelante, instálalo en System Manager. En el panel de la derecha, selecciona el enlace *update the certificate* de la advertencia. A continuación, selecciona *Update*.
+
+
+
+[[add-a-storagegrid-system]]
+== Añade un sistema StorageGRID
+
+Añade un sistema StorageGRID a una flota. Después de añadirlo, puedes supervisar la información de la cuadrícula, los nodos y los inquilinos en cuanto a capacidad, rendimiento, seguridad y estado. También puedes supervisar las alertas de StorageGRID en la implementación local de NetApp Console.
+
+.Antes de empezar
+Comprueba que el usuario de Grid Manager tenga acceso Root o permiso Metrics query, y que la versión de StorageGRID sea compatible. Si la versión no es compatible, el mensaje de error muestra el rango compatible.
+
+.Pasos
+. Selecciona *Almacenamiento > Flotas* y luego selecciona *Sistemas*.
+. Selecciona la flota a la que deseas añadir el sistema de almacenamiento.
+. Selecciona *Add system* y, a continuación, selecciona *StorageGRID*.
+. Introduce el FQDN o la dirección IP del nodo de administración, el nombre de usuario y la contraseña.
+. Utiliza el cuadro de diálogo *Aprobar certificado* para aprobar el certificado del sistema:
++
+** Si el certificado no es válido o ha caducado, puedes seleccionar *Cancelar*, instalar un certificado válido en Grid Manager y volver a añadir el sistema. Para obtener instrucciones, consulta https://docs.netapp.com/us-en/storagegrid/admin/configuring-custom-server-certificate-for-grid-manager-tenant-manager.html#add-a-custom-management-interface-certificate["Agrega un certificado personalizado para la interfaz de gestión"^]. O, si aceptas el riesgo, selecciona *Continuar sin certificado*.
+
+
+. (Opcional) Aplica una o varias etiquetas al sistema para registrar el contexto empresarial, como el sitio o el entorno. La etiqueta permanece en el sistema. La sección *Labels* solo aparece si tienes el rol de Label user o Label admin. Solo puedes asignar etiquetas que ya existan. Si no existe ninguna, un Label admin debe crearlas primero. Para obtener más información, consulta link:task-labels-manage.html["Gestionar etiquetas"] y link:reference-iam-labels-roles.html["Más información sobre las funciones de las etiquetas"].
 . Revisa la información que has introducido y selecciona *Add*.
 +
 El sistema de almacenamiento se añade a la flota seleccionada. La implementación local de la consola comienza a detectar y supervisar el sistema. Dependiendo del entorno y la conectividad de red, puede tardar varios minutos en que el sistema aparezca como totalmente gestionado.
@@ -30,4 +83,91 @@ El sistema de almacenamiento se añade a la flota seleccionada. La implementaci�
 
 
 
-NOTE: También puedes añadir un sistema de almacenamiento desde la página *Administración > Identidad y acceso* seleccionando *Añadir sistema* e introduciendo la información necesaria sobre el sistema.
+
+[[update-the-certificate-for-a-storagegrid-system]]
+=== Actualiza el certificado de un sistema StorageGRID
+
+Instala un certificado válido en un sistema StorageGRID que hayas añadido sin uno, o actualiza el certificado de un sistema que ya tiene uno, para que la conexión entre la implementación local de NetApp Console y StorageGRID sea segura.
+
+Si continúas sin un certificado, el panel derecho muestra una advertencia. El botón *Enter system* no se muestra mientras el sistema está Pending y no está disponible cuando el sistema está Degraded.
+
+Los usuarios con el rol de Super admin, Organization admin o Storage admin pueden abrir Grid Manager desde la implementación local de Console. .Pasos . Selecciona el sistema StorageGRID en la página *Systems* y, a continuación, selecciona *Enter system* en el panel derecho. . Instala un certificado válido en Grid Manager. Para obtener instrucciones, consulta https://docs.netapp.com/us-en/storagegrid/admin/configuring-custom-server-certificate-for-grid-manager-tenant-manager.html#add-a-custom-management-interface-certificate["Agrega un certificado personalizado para la interfaz de gestión"^].
+
++ Selecciona *Configuración* y, a continuación, selecciona *Certificados*. . Selecciona *Volver* para regresar a la implementación local de NetApp Console. . En el panel derecho, selecciona el enlace *actualizar el certificado* en la advertencia o abre el menú (⋮) y selecciona *Actualizar certificado*. Luego, selecciona *Actualizar*.
+
+
+
+[[add-an-e-series-system]]
+== Añade un sistema E-Series
+
+Incorpora un sistema E-Series a tu flota para poder supervisar su capacidad y sus volúmenes junto con el resto de tus sistemas de almacenamiento.
+
+.Pasos
+. Selecciona *Almacenamiento > Flotas* y luego selecciona *Sistemas*.
+. Selecciona la flota a la que deseas añadir el sistema de almacenamiento.
+. Selecciona *Add system* y, a continuación, selecciona *E-Series*.
+. Introduce la dirección IP de gestión del controlador, el nombre de usuario y la contraseña.
+. (Opcional) Aplica una o varias etiquetas al sistema para registrar el contexto empresarial, como el sitio o el entorno. La etiqueta permanece en el sistema. Los SVM, volúmenes y LUN detectados con él solo se etiquetan cuando una regla de etiquetado usa *Apply to child objects*. La sección *Labels* solo aparece si tienes el rol Label user o Label admin. Solo puedes asignar etiquetas que ya existan. Si no existe ninguna, un Label admin debe crearla primero. Para obtener más información, consulta link:task-labels-manage.html["Gestionar etiquetas"] y link:reference-iam-labels-roles.html["Más información sobre las funciones de las etiquetas"].
+. Revisa la información que has introducido y selecciona *Add*.
++
+El sistema de almacenamiento se añade a la flota seleccionada. La implementación local de la consola comienza a detectar y supervisar el sistema. Dependiendo del entorno y la conectividad de red, puede tardar varios minutos en que el sistema aparezca como totalmente gestionado.
+
+
+
+
+
+[[add-metrocluster-systems]]
+== Añade sistemas MetroCluster
+
+Agrega ambos clústeres asociados de MetroCluster para que puedas ver la relación de protección entre ellos.
+
+.Pasos
+. Selecciona *Almacenamiento > Flotas* y luego selecciona *Sistemas*.
+. Selecciona la flota a la que deseas añadir el primer clúster asociado.
+. Selecciona *Add system* y, a continuación, selecciona *On-premises ONTAP*.
+. Introduce la dirección IP de gestión del clúster, el nombre de usuario y la contraseña de ese clúster asociado.
+. Utiliza el cuadro de diálogo *Aprobar certificado* para aprobar el certificado del sistema:
++
+** Si el certificado no es válido o ha caducado, selecciona *Cancel*, instala un certificado válido en System Manager y vuelve a añadir el sistema. O bien, si aceptas el riesgo, selecciona *Continue without certificate*.
+
+
+. (Opcional) Aplica una o varias etiquetas al sistema para registrar el contexto empresarial, como el sitio o el entorno. La etiqueta permanece en el sistema. Los SVM, volúmenes y LUN detectados con él solo se etiquetan cuando una regla de etiquetado usa *Apply to child objects*. La sección *Labels* solo aparece si tienes el rol Label user o Label admin. Solo puedes asignar etiquetas que ya existan. Si no existe ninguna, un Label admin debe crearla primero. Para obtener más información, consulta link:task-labels-manage.html["Gestionar etiquetas"] y link:reference-iam-labels-roles.html["Más información sobre las funciones de las etiquetas"].
+. Revisa la información que has introducido y selecciona *Add*.
++
+La implementación local de NetApp Console añade el sistema y lo identifica como un sistema MetroCluster. Cuando aún no has añadido el clúster asociado, la sección *Conexión* indica: «la dirección IP que introdujiste pertenece a un sistema MetroCluster. Especifica el sistema secundario».
+
+. Selecciona *Almacenamiento > Flotas* y luego selecciona *Sistemas*.
+. Selecciona la flota a la que quieres añadir el clúster asociado.
+. Selecciona *Add system* y, a continuación, selecciona *On-premises ONTAP*.
+. Introduce la dirección IP de gestión del clúster, el nombre de usuario y la contraseña del clúster asociado.
+. Utiliza el cuadro de diálogo *Aprobar certificado* para aprobar el certificado del sistema:
++
+** Si el certificado no es válido o ha caducado, selecciona *Cancel*, instala un certificado válido en System Manager y vuelve a añadir el sistema. O bien, si aceptas el riesgo, selecciona *Continue without certificate*.
+
+
+. (Opcional) Aplica una o más etiquetas al clúster asociado. La etiqueta permanece en ese clúster. Las SVM, los volúmenes y los LUN detectados con él solo se etiquetan cuando una regla de etiquetado usa *Apply to child objects*. La sección *Labels* solo aparece si tienes el rol Label user o Label admin. Solo puedes asignar etiquetas que ya existan. Si no existe ninguna, un Label admin debe crearlas primero. Para obtener más información, consulta link:task-labels-manage.html["Gestionar etiquetas"] y link:reference-iam-labels-roles.html["Más información sobre las funciones de las etiquetas"].
+. Revisa la información que has introducido y selecciona *Add*.
++
+Cuando ese sistema pertenece a otra flota, en la sección *Conexión* aparece el siguiente mensaje: «la dirección IP que has introducido pertenece a un sistema MetroCluster, pero el sitio homólogo correspondiente no está disponible en la flota actual»
+
+. En la flota en la que quieras ver la relación, selecciona *Add system*, selecciona el sistema secundario y selecciona *Add*.
++
+Cuando ambos clústeres asociados pertenecen a la misma flota, Canvas muestra una línea entre ellos. Selecciona la línea para ver la relación *MetroCluster*. El panel de la derecha muestra el estado de la conexión.
+
+. En la vista de tabla, abre la vista de relaciones del clúster.
++
+El cuadro de diálogo de relaciones muestra el *Nombre de origen* y el *Nombre de destino*.
+
+
+
+
+NOTE: No se admite crear ni reconfigurar relaciones de MetroCluster, ni realizar operaciones de conmutación de sitios o toma de control, desde la implementación local de NetApp Console. link:concept-ontap-metrocluster-fleet-support.html["Más información sobre la compatibilidad de ONTAP con MetroCluster"].
+
+
+
+[[related-information]]
+== Información relacionada
+
+* link:task-remove-systems.html["Aprende a quitar los sistemas de almacenamiento"]
+* link:task-update-system-credentials.html["Aprende a actualizar las credenciales del sistema de almacenamiento"]
+

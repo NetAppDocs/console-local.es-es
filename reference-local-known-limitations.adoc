@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: reference-local-known-limitations.html 
-keywords: console local deployment, known limitations, unsupported platforms, unsupported devices, unsupported functions, IP range 
+keywords: console local deployment, known limitations, unsupported platforms, unsupported devices, unsupported functions, blocked ports, firewall 
 summary: Referencia sobre las limitaciones conocidas en la implementación local de NetApp Console. 
 ---
 = Limitaciones conocidas en la implementación local de NetApp Console
@@ -23,26 +23,28 @@ Las limitaciones conocidas identifican plataformas, dispositivos o funciones que
 
 
 
-[[possible-conflict-with-ip-addresses-in-the-10-42-0-016-and-10-43-0-016-ranges]]
-=== Posible conflicto con direcciones IP en los rangos 10.42.0.0/16 y 10.43.0.0/16
+[[inbound-access-is-limited-to-approved-ports]]
+=== El acceso entrante se limita a los puertos autorizados
 
-NetApp Console local deployment utiliza un espacio de direcciones fijo para la comunicación entre servicios. El rango de direcciones IP 10.42.0.0/16 y 10.43.0.0/16 se usa para la red interna. Antes de implementar Console local deployment, asegúrate de que estos rangos de IP no estén asignados a otras instancias de VM, ámbitos DHCP, registros DNS o grupos VIP del balanceador de carga en las VLAN disponibles para Console local deployment.
+A partir de la versión 5.1.0, las instalaciones nuevas y las actualizaciones de la implementación local de NetApp Console solo permiten el acceso entrante en los puertos autorizados y bloquean todo el resto del tráfico entrante. NetApp no admite excepciones en la lista de puertos entrantes permitidos. Las integraciones o los procesos de gestión que dependen de puertos bloqueados dejan de funcionar tras la instalación o la actualización.
 
-link:https://kb.netapp.com/Cloud/ncds/ncld/ncld_kbs/What_are_the_IP_ranges_NetApp_Console_Local_reserves_for_Kubernetes["Descubre cómo cambiar la dirección IP de las interfaces de la VM."^]
+Antes de actualizar, traslada las dependencias a puertos seguros aprobados. Usa HTTPS en el puerto TCP 443 para acceder a la interfaz web.
+
+Consulta link:reference-ports-on-prem.html#allowed-inbound-ports["puertos entrantes permitidos"] y link:reference-ports-on-prem.html#blocked-inbound-ports["puertos de entrada bloqueados"] para la implementación local de NetApp Console.
 
 
 
 [[shared-linux-hosts-are-not-supported]]
 === No se admiten servidores Linux compartidos
 
-La implementación local de NetApp Console no es compatible en una máquina virtual que se comparte con otras aplicaciones. La máquina virtual debe estar dedicada a la implementación local de NetApp Console.
+La implementación local de NetApp Console no es compatible con una VM compartida con otras aplicaciones. La VM debe estar dedicada exclusivamente a la implementación local de NetApp Console.
 
 
 
 [[third-party-agents-and-extensions]]
 === Agentes y extensiones de terceros
 
-Los agentes de terceros o las extensiones de máquina virtual no son compatibles en la máquina virtual de implementación local de NetApp Console.
+La VM de implementación local de NetApp Console no admite agentes de terceros ni extensiones de VM.
 
 
 
@@ -59,3 +61,62 @@ Los agentes de terceros o las extensiones de máquina virtual no son compatibles
 
 | Integración con Active Directory | No se admiten direcciones de correo electrónico duplicadas entre usuarios locales y usuarios de Active Directory. Por ejemplo, si el administrador local inicial de la organización luego se añade como usuario de Active Directory, debe usar una dirección de correo electrónico diferente. 
 |===
+
+
+[[storagegrid-limitations]]
+== Limitaciones de StorageGRID
+
+La implementación local de NetApp Console es compatible con StorageGRID 11.9, 12.0 y 12.1.0. Cuando una limitación se aplica solo a algunas de estas versiones, se indica la versión.
+
+
+
+[[grid-manager-operations-not-available]]
+=== Las operaciones de Grid Manager no están disponibles
+
+Las siguientes operaciones de Grid Manager no están disponibles en la implementación local de NetApp Console. Para realizar estas operaciones, inicia sesión directamente en Grid Manager.
+
+[cols="1,3"]
+|===
+| Menú Grid Manager | Operaciones no disponibles 
+
+
+| Usuario | Enlace para cerrar sesión, enlace a la documentación de la API, cambiar contraseña 
+
+
+| Nodos | Acceder a SANtricity System Manager desde la pestaña «Nodos > SANtricity System Manager». Seleccionar algunos enlaces en las acciones recomendadas al ver alertas. Los enlaces a páginas no compatibles de Grid Manager no funcionan. 
+
+
+| Inquilinos | Inicia sesión en una cuenta de tenant desde el asistente Create a tenant o la página Tenants. Usa Tenant Manager. Puedes crear cuentas de tenant en la implementación local de NetApp Console, pero los usuarios de tenant no pueden iniciar sesión allí. 
+
+
+| ILM | Enlace de clases de almacenamiento (11.9 y 12.0) 
+
+
+| Configuración | Contraseñas de Grid, Configuración de seguridad > tiempo de espera de inactividad del navegador, inicio de sesión único, agente SNMP > archivo MIB para la interfaz BMC 
+
+
+| Mantenimiento | Paquete de recuperación, actualización de software 
+
+
+| Soporte | Topología de grid (11.9). Recopilación de registros (11.9). En 12.0 y 12.1.0, se admite la recopilación de registros, pero la descarga de registros no está disponible. Todos los enlaces a las métricas de Prometheus y los paneles de Grafana. Todas las opciones para las alarmas heredadas (11.9). Coste del enlace (11.9 y 12.0). Entidades NMS (11.9). 
+|===
+
+
+[[updated-display-names-dont-appear-in-console-local-deployment]]
+=== Los nombres para mostrar actualizados no aparecen en la implementación local de NetApp Console
+
+Si utilizas el procedimiento de cambio de nombre para definir un nuevo nombre para mostrar para un sitio o una cuadrícula, el nuevo nombre para mostrar no se refleja en la implementación local de NetApp Console. El sistema sigue mostrando el nombre del sistema en lugar del nuevo nombre para mostrar.
+
+
+
+[[error-when-filtering-alerts]]
+=== Error al filtrar alertas
+
+Cuando usas Grid Manager en una implementación local de NetApp Console, se produce un error al filtrar el contenido de la página Alertas con varios filtros.
+
+
+
+[[error-when-editing-grid-federation-connection]]
+=== Error al editar la conexión de federación de grid
+
+Si usas Grid Manager en una implementación local de NetApp Console, es posible que aparezca un error de tiempo de espera de puerta de enlace al editar una conexión de federación de grid.

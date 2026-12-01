@@ -1,0 +1,93 @@
+---
+sidebar: sidebar 
+permalink: task-install-ca-cert.html 
+keywords: CA-signed HTTPS certificate, certificate authority, certificate signing request, NetApp Console local deployment 
+summary: 'Instalar o renovar un certificado HTTPS firmado por una autoridad de certificación (CA) para una implementación local de NetApp Console.' 
+---
+= Instala un certificado HTTPS firmado por una CA para la implementación local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Instala un certificado HTTPS firmado por una CA para cumplir los requisitos de seguridad de tu organización para acceder a la implementación local de NetApp Console.
+
+De forma predeterminada, NetApp Console utiliza un certificado autofirmado para el acceso HTTPS a la implementación local de NetApp Console. Puedes sustituirlo por un certificado firmado por una autoridad de certificación (CA).
+
+Puedes generar una solicitud de firma de certificado (CSR) en NetApp Console o instalar un certificado existente firmado por una CA.
+
+
+
+[[generate-a-csr-and-install-a-ca-signed-certificate]]
+[[generate-csr]]
+== Generar un CSR e instalar un certificado firmado por una CA
+
+Cuando generas una solicitud de firma de certificado (CSR) en la NetApp Console, se almacena el par de claves en la implementación local de NetApp Console y se recupera la clave privada al instalar el certificado.
+
+.Pasos
+. Selecciona *Administración > Consola*.
+. En la página *Configuración*, selecciona *Editar* en el mosaico *Certificado*.
+. En la página *Configurar certificado de seguridad*, introduce el nombre de host o DNS del host de implementación local de NetApp Console (su Common Name) y, a continuación, selecciona *Generar CSR*.
++
+NetApp Console muestra una solicitud de firma de certificado.
+
+. Utiliza el CSR para enviar una solicitud de certificado a una CA.
++
+Asegúrate de que el certificado que instales esté en formato X.509 codificado en Base-64 según el estándar Privacy Enhanced Mail (PEM).
+
+. Sube el archivo de certificado y luego selecciona *Instalar*.
+
+
+
+
+[[install-an-existing-ca-signed-certificate]]
+[[install-existing-certificate]]
+== Instalar un certificado existente firmado por una autoridad de certificación (CA)
+
+Si has generado el CSR fuera de NetApp Console, facilita el certificado y la clave privada almacenada externamente al instalarlo.
+
+.Pasos
+. Selecciona *Administración > Consola*.
+. En la página *Configuración*, selecciona *Editar* en el mosaico *Certificado*.
+. En la página *Configurar certificado de seguridad*, selecciona *Instalar certificado firmado por una CA*.
++
+Asegúrate de que el certificado que instales esté en formato X.509 codificado en Base-64 según el estándar Privacy Enhanced Mail (PEM).
+
+. Carga tanto el archivo del certificado como la clave privada y, a continuación, selecciona *Instalar*.
+
+
+
+
+[[renew-the-ca-signed-certificate]]
+== Renovar el certificado firmado por la CA
+
+Renueva el certificado antes de que caduque para evitar que aparezca una advertencia cuando los usuarios accedan a la implementación local de NetApp Console.
+
+.Pasos
+. Selecciona *Administración > Consola*.
+. En la página *Configuración*, selecciona *Editar* en el mosaico *Certificado*.
++
+Detalles sobre la visualización del certificado, incluida la fecha de caducidad.
+
+. Sigue los pasos de <<generate-csr,Generar un CSR e instalar un certificado firmado por una CA>> o <<install-existing-certificate,Instalar un certificado existente firmado por una autoridad de certificación (CA)>>.
+
+
+
+
+[[view-the-details-for-the-ca-signed-certificate]]
+== Ver los detalles del certificado firmado por la CA
+
+Puedes consultar los detalles del certificado firmado por la CA para comprobar la fecha de caducidad y otra información relevante.
+
+.Pasos
+. Selecciona *Administración > Consola*.
+. En la página *Configuración*, selecciona *Ver* en el mosaico *Certificado*.
++
+Detalles sobre la visualización del certificado, incluida la fecha de caducidad.
+
+. Sigue los pasos de <<generate-csr,Generar un CSR e instalar un certificado firmado por una CA>> o <<install-existing-certificate,Instalar un certificado existente firmado por una autoridad de certificación (CA)>>.
+

@@ -1,0 +1,115 @@
+---
+sidebar: sidebar 
+permalink: task-console-local-increase-vm-size.html 
+keywords: increase VM size, resize VM, change deployment size, deployment size, resource profile, small, medium, large, vCPU, memory, maintenance console, vSphere, NetApp Console local deployment 
+summary: Aumenta la CPU y la memoria de la VM de implementación local de NetApp Console seleccionando un tamaño de implementación mayor en la consola de mantenimiento. 
+---
+= Aumenta el tamaño de la máquina virtual para la implementación local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Aumenta el tamaño de la máquina virtual para que la implementación local de NetApp Console pueda gestionar más sistemas de almacenamiento a medida que tu entorno crece.
+
+El tamaño de una implementación, que en algunas alertas se denomina «perfil de recursos», establece la CPU y la memoria que utiliza la implementación local de NetApp Console, así como el número aproximado de sistemas de almacenamiento que gestiona.
+
+
+
+[[choose-a-deployment-size]]
+== Elige un tamaño de implementación
+
+Elige un tamaño en función del número de sistemas ONTAP, StorageGRID y E-Series que tengas previsto gestionar. La máquina virtual debe tener al menos las vCPU y la memoria correspondientes al tamaño que elijas.
+
+[cols="1,1,1,2"]
+|===
+| Tamaño de la implementación | VCPU reservadas | Memoria reservada | Sistemas que puedes gestionar 
+
+
+| Pequeño | 12 | 48 GB | Hasta unos 10 sistemas 
+
+
+| Medio | 16 | 64 GB | Aproximadamente de 10 a 40 sistemas 
+
+
+| Grande (Vista previa) | 24 | 80 GB | Aproximadamente de 40 a 80 sistemas 
+|===
+La capacidad real depende del tamaño del sistema y de la carga de trabajo. Ponte en contacto con tu representante de NetApp para obtener orientación sobre el dimensionamiento.
+
+
+NOTE: Large se ofrece como versión preliminar tecnológica. Con esta versión preliminar, NetApp se reserva el derecho de modificar los detalles, el contenido y el calendario de la oferta antes de su disponibilidad general.
+
+
+
+[[before-you-begin]]
+== Antes de empezar
+
+Asegúrate de que tu entorno esté listo para que el cambio de tamaño se complete una vez que se inicie, ya que no podrás deshacerlo.
+
+* Solo puedes cambiar a un tamaño más grande. Una vez aplicado el cambio, no podrás volver a un tamaño más pequeño.
+* El tamaño pequeño puede pasar a mediano o grande. El tamaño mediano puede pasar a grande.
+* Comprueba que el host ESXi disponga de suficiente CPU y memoria no reservadas para el tamaño más grande. link:task-install-console-local-ova.html["Consulta los requisitos del host de VMware"].
+* Asegúrate de que tienes permisos de vCenter para editar la configuración de la máquina virtual y acceder a la consola web de la máquina virtual.
+* Obtén la contraseña del `maint` usuario.
++
+
+NOTE: Configuraste la contraseña de mantenimiento al implementar el archivo OVA. link:task-install-console-local-ova.html["Más información sobre la implementación local de NetApp Console en VMware vCenter"].
+
+* Programa el cambio para un momento en el que los usuarios no necesiten la implementación local de NetApp Console. El cambio puede tardar hasta una hora. Los servicios a los que afecta el cambio se reinician y no están disponibles hasta que finaliza el cambio. No puedes reiniciar ni apagar la VM mientras el cambio está en curso.
+
+
+
+
+[[increase-the-vm-cpu-and-memory-in-vsphere]]
+== Aumenta la CPU y la memoria de la máquina virtual en vSphere
+
+Añade las vCPUs y la memoria que requiere el tamaño mayor para que la comprobación de la VM se complete correctamente y pueda iniciarse el cambio.
+
+.Pasos
+. En el cliente de vSphere, selecciona la máquina virtual de implementación local de NetApp Console.
+. Haz clic con el botón derecho del ratón en la VM y selecciona *Editar configuración*.
+. Aumenta los valores de *CPU* y *Memory* hasta, como mínimo, los valores correspondientes al tamaño de despliegue que quieras. Por ejemplo, establece *CPU* en `16` y *Memory* en `64` GB para Medium. Reserva toda la CPU y la memoria que configures.
+. Selecciona *OK*.
++
+No necesitas apagar ni reiniciar la VM. La consola web de la VM se desconecta brevemente. Cierra la ventana de la consola web y ábrela de nuevo.
+
+
+
+
+
+[[select-a-larger-deployment-size-in-the-maintenance-console]]
+== Selecciona un tamaño de implementación mayor en la consola de mantenimiento
+
+Aplica el mayor tamaño de implementación para que los servicios de implementación local de NetApp Console se ejecuten con la CPU y la memoria adicionales.
+
+.Pasos
+. En el vSphere Client, selecciona *Launch Web Console*.
+. Inicia sesión con el nombre de usuario `maint` y la contraseña de mantenimiento.
+. Introduce `1` para abrir el menú *Configuración del sistema*.
+. Pulsa `4` para seleccionar *Change deployment size*.
++
+La consola de mantenimiento muestra el tamaño actual de la implementación y los cambios que puedes hacer. Por ejemplo, una implementación Small muestra *Small to Medium (up to 40 storage systems)* y *Small to Large (Preview) (up to 80 storage systems)*.
+
+. Introduce el número correspondiente al cambio que quieres. Por ejemplo, introduce `1` para *Pequeño a mediano*.
+. Lee el aviso legal y, a continuación, introduce `y` para continuar.
++
+La consola de mantenimiento comprueba la configuración de la máquina virtual. Si la máquina virtual no tiene las vCPU y la memoria necesarias, la consola de mantenimiento muestra las cantidades disponibles y necesarias, y se detiene. Corrige la CPU y la memoria en vSphere y luego repite este paso.
+
+. Si la consola de mantenimiento indica que la máquina virtual no ha aplicado la nueva configuración de vCPU y memoria, escribe `y` en el mensaje *¿Actualizar ahora?*.
++
+La actualización tarda unos minutos. Los servicios de gestión no estarán disponibles durante unos instantes mientras se realiza la actualización. Si has reiniciado la máquina virtual después de cambiar la CPU y la memoria, no aparecerá el mensaje de confirmación y el cambio se aplicará de todos modos.
+
+. Espera a que la consola de mantenimiento indique que el cambio se ha completado.
++
+La consola de mantenimiento muestra el estado de cada categoría de servicio, como plataforma, gestión de flota y Backup and Recovery. Cuando finaliza el cambio, muestra un mensaje como *Migration from Small to Medium is complete* y la ruta de acceso a un archivo de registro en `/var/log/netapp`.
+
++
+Si el cambio falla, se vuelve a intentar durante un máximo de una hora. Si sigue fallando al cabo de una hora, el cambio se marca como fallido. La página Alertas también genera la alerta *Resource Profile Configuration Failed*. Ponte en contacto con el servicio de asistencia de NetApp. link:reference-vm-alerts.html#configuration-and-certificate-alerts["Más información sobre las alertas de VM de la implementación local de NetApp Console"].
+
+. Pulsa Intro para volver al menú.
+. Comprueba que *Tamaño actual de la implementación* en el menú *Cambiar el tamaño de la implementación* muestre el nuevo tamaño.
+

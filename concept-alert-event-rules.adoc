@@ -1,0 +1,58 @@
+---
+sidebar: sidebar 
+permalink: concept-alert-event-rules.html 
+keywords: monitors, alert monitors, event monitors, modified defaults, storage classes, netapp console local 
+summary: Infórmate sobre los monitores de alertas y eventos en una implementación local de NetApp Console, incluidos los valores predeterminados modificados y las clases de almacenamiento. 
+---
+= Más información sobre los monitores de alertas y eventos en la implementación local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+La página Monitors de la implementación local de NetApp Console te ofrece una vista única de todos los monitores de alertas y eventos que suministra NetApp, junto con todas las personalizaciones que hayas hecho.
+
+.Roles de acceso necesarios
+Super admin, Organization admin o Storage admin pueden personalizar los monitores. Todos los demás roles pueden ver la página Monitors. link:reference-iam-predefined-roles.html["Conoce los roles de acceso"].
+
+
+
+[[why-shipped-monitors]]
+== Por qué se envían los monitores
+
+NetApp selecciona, clasifica y gestiona las versiones de todos los monitores de alertas y de eventos, y distribuye las actualizaciones con las versiones de implementación local de NetApp Console. No puedes crear nuevos monitores de alertas ni de eventos a partir de señales sin procesar de ONTAP EMS o E-Series MEL. En su lugar, debes:
+
+* Activa o desactiva un monitor incluido.
+* Ajusta el umbral en un monitor incluido que tenga un valor de umbral. El umbral se aplica a toda la organización.
+* Solicita a NetApp que añada cobertura para una condición que la página «Monitors» aún no incluye, a través de tu contacto de soporte.
+
+
+Este enfoque garantiza la coherencia en cuanto a la gravedad, la vinculación de objetos y las directrices de corrección en todo tu entorno, lo que significa que los identificadores de los monitores se mantienen estables tras las actualizaciones.
+
+
+
+[[tabs]]
+== Pestañas
+
+La página *Monitors* organiza los monitores en pestañas, filtradas según el servicio que selecciones (*Todos los servicios*, *NetApp Backup and Recovery*, *NetApp Console*, *E-Series*, *gestión de ONTAP* o *StorageGRID*):
+
+* *Monitores de alertas*: monitores de alertas incluidos de serie de NetApp. Cada fila muestra el nombre de la alerta, el servicio, el área de impacto, la gravedad, la fuente de la alerta y el umbral. Utiliza el conmutador *Estado* para activar o desactivar el monitor.
+* *Valores predeterminados modificados*: monitores de alertas cuya configuración difiere de la predeterminada de NetApp. Cada fila muestra el nombre de la alerta, el servicio, la gravedad, la fuente de la alerta, el valor predeterminado y el umbral.
+* *Clases de almacenamiento*: una vista de solo lectura de los monitores de alertas que la implementación local de NetApp Console deriva automáticamente a partir de las definiciones de tus clases de almacenamiento. Estos monitores se actualizan automáticamente cuando guardas una clase de almacenamiento, por lo que los gestionas desde la clase de almacenamiento, no desde esta pestaña. link:concept-storage-classes.html["Conoce las clases de almacenamiento"].
+* *Monitores de eventos*: un registro de solo lectura de los tipos de eventos operativos que puede emitir una implementación local de NetApp Console y sus servicios conectados.
+
+
+
+
+[[related-information]]
+== Información relacionada
+
+* link:concept-console-alerts.html["Más información sobre alertas y eventos"]
+* link:task-console-events-monitor.html["Ver eventos"]
+* link:task-alert-rules-manage.html["Crear y gestionar reglas de notificación"]
+* link:concept-storage-classes.html["Conoce las clases de almacenamiento"]
+

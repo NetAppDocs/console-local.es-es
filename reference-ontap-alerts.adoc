@@ -29,7 +29,7 @@ La misma alerta de EMS puede aparecer como Crítica, Advertencia o Información,
 * *Otros*: Pasado tal cual
 
 
-La asignación dinámica permite que una misma regla de alerta genere diferentes niveles de gravedad según el contexto de ejecución del evento EMS.
+La asignación dinámica permite que un único monitor de alertas emita distintos niveles de gravedad en función del contexto de tiempo de ejecución del evento EMS.
 
 En las secciones siguientes se agrupan las alertas por categoría de impacto y cada tabla se ordena alfabéticamente por nombre de alerta.
 

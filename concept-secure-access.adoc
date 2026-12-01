@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-secure-access.html 
 keywords: security, access control, MFA, multi-factor authentication, AD, Active Directory, LDAP, LDAPS, directory services, authentication, zero trust, secure access governance, reduce attack surface, netapp console local 
-summary: Descubre las opciones de seguridad disponibles en la implementación local de NetApp Console, incluida la integración con Active Directory y la autenticación multifactor. 
+summary: Descubre cómo los certificados HTTPS, la integración con Active Directory y la autenticación multifactorial protegen el acceso a una implementación local de NetApp Console. 
 ---
 = Infórmate sobre el acceso seguro a la implementación local de NetApp Console
 :hardbreaks:
@@ -14,7 +14,16 @@ summary: Descubre las opciones de seguridad disponibles en la implementación lo
 
 
 [role="lead"]
-NetApp Console la implementación local proporciona múltiples capas de seguridad para proteger tu entorno de gestión del almacenamiento y controlar quién puede acceder a él.
+Utiliza las capas de seguridad de la implementación local de NetApp Console para proteger tu entorno de gestión de almacenamiento y controlar quién puede acceder a él.
+
+
+
+[[use-a-ca-signed-https-certificate-for-console-access]]
+== Utiliza un certificado HTTPS firmado por una CA para acceder a NetApp Console
+
+La implementación local de NetApp Console utiliza de forma predeterminada un certificado autofirmado para el acceso HTTPS. Si tu organización requiere un certificado firmado por una autoridad de certificación (CA), puedes instalar uno o renovar un certificado existente.
+
+link:task-install-ca-cert.html["Instalar o renovar un certificado HTTPS firmado por una autoridad de certificación (CA)"].
 
 
 
@@ -56,4 +65,10 @@ Utiliza el control de acceso basado en roles para definir qué puede ver y gesti
 
 Realiza un seguimiento de toda la actividad de los usuarios (incluidos los usuarios de la API y de las cuentas de servicio) en la implementación local de NetApp Console para investigaciones de cumplimiento y seguridad.
 
+Utiliza los webhooks para enviar registros de auditoría a aplicaciones externas configuradas para notificar a tu equipo o iniciar flujos de trabajo de seguimiento.
+
 link:task-audit-console-activity.html["Ver los registros de auditoría para la implementación local de NetApp Console"].
+
+Si tu rol te permite ver la página Audit, busca los flujos de trabajo del asistente de NetApp Console y revisa sus recomendaciones del sistema. link:task-audit-console-activity.html#review-console-assistant-workflows["Revisa los flujos de trabajo del asistente de NetApp Console"].
+
+link:reference-audit-actions-services.html["Infórmate sobre los servicios, las acciones y las columnas de la página «Auditoría»"].

@@ -14,16 +14,25 @@ summary: Configura las reglas de notificación en la implementación local de Ne
 
 
 [role="lead"]
-Configura las reglas de notificación en la implementación local de NetApp Console para controlar qué alertas generan notificaciones, quién las recibe y cómo se entregan.
+Configura las reglas de notificación en la implementación local de NetApp Console para controlar qué alertas y eventos generan notificaciones, quién las recibe y cómo se envían.
 
 .Roles de acceso necesarios
 Superadministrador, administrador de la organización, administrador de almacenamiento, analista de soporte de operaciones o cualquiera de los roles de administrador de NetApp Backup and Recovery. link:reference-iam-predefined-roles.html["Conoce los roles de acceso"].
 
-Utiliza las reglas de notificación para dirigir las alertas adecuadas a las personas adecuadas a través de los canales que mejor se adapten a tu entorno, mientras reduces el ruido de las alertas que no son relevantes para ti. Las reglas de notificación complementan la página de Alertas: investigas o resuelves la alerta en el flujo de trabajo de Alertas y luego usas las reglas para controlar cómo se entregarán alertas similares en el futuro.
+Los usuarios con permisos de visualización del almacenamiento pueden ver las notificaciones, pero no pueden crear, modificar ni eliminar reglas de notificación de alertas.
 
-Una regla de notificación coincide con alertas según las condiciones que definas, como servicio, gravedad y área de impacto, y luego envía una notificación a través de los canales que selecciones. La implementación local de Console incluye una regla de notificación predeterminada que puedes ver y ajustar, y puedes crear tus propias reglas personalizadas. También puedes silenciar reglas para suprimir temporalmente las notificaciones durante eventos planificados como ventanas de mantenimiento.
+Utiliza las reglas de notificación para dirigir las alertas y los eventos adecuados a las personas adecuadas a través de los canales que mejor se adapten a tu entorno, al tiempo que reduces el ruido de las señales que no te resultan relevantes. Las reglas de notificación complementan las páginas de alertas y eventos: investigas o resuelves una alerta, o revisas un evento, y luego utilizas reglas para controlar cómo se entregan señales similares en el futuro.
+
+Una regla de notificación coincide con *solo alertas*, *solo eventos* o *alertas y eventos*, además de las condiciones que definas, como el servicio y la gravedad, y luego envía una notificación a través de los canales que selecciones. Las condiciones específicas de las alertas, como el área de impacto, solo se aplican cuando la regla coincide con alertas. Las condiciones específicas de los eventos, como la categoría del evento, solo se aplican cuando la regla coincide con eventos. La implementación local de NetApp Console incluye una regla de notificación predeterminada para alertas Critical. Puedes verla y ajustarla, y crear reglas personalizadas. También puedes silenciar reglas para suprimir temporalmente las notificaciones durante eventos planificados, como las ventanas de mantenimiento.
+
+Las reglas de notificación no cambian los monitores en la página Monitors. Solo controlan la entrega. link:concept-alert-event-rules.html["Más información sobre los monitores de alertas y eventos"].
+
+Varias reglas de coincidencia pueden entregar notificaciones de forma independiente para la misma alerta o evento. Las reglas no tienen prioridad entre sí, por lo que si coincide más de una regla, cada canal de entrega configurado recibe una notificación.
 
 * link:reference-ontap-alerts.html["Conoce las alertas de ONTAP en la implementación local de NetApp Console"]
+* link:reference-e-series-alerts.html["Más información sobre las alertas de E-Series en la implementación local de NetApp Console"]
+* link:reference-storagegrid-alerts.html["Más información sobre las alertas de StorageGRID en la implementación local de NetApp Console"]
+* link:reference-vm-alerts.html["Más información sobre las alertas de VM de la implementación local de NetApp Console"]
 
 
 
@@ -48,8 +57,8 @@ La página de reglas de notificación es el lugar central para revisar y gestion
 .Pasos
 . En el menú de navegación de la izquierda, selecciona *Salud > Alertas*.
 . Selecciona *Reglas de notificación*.
-. Revisa las reglas de la lista. Cada regla muestra su estado de activación, nombre, los servicios y los niveles de gravedad que supervisa, los roles autorizados para recibir notificaciones, los canales de envío habilitados, cuándo se modificó por última vez y cualquier periodo de silenciamiento programado.
-. Para encontrar una regla concreta, utiliza los controles de filtro y búsqueda para filtrar por estado activo, servicio, gravedad, rol, canal o estado de silenciamiento.
+. Revisa las reglas de la lista. Cada regla muestra su estado activo, su nombre, los servicios y los niveles de gravedad que supervisa, los roles autorizados para recibir notificaciones, sus áreas de impacto, los canales de entrega habilitados, cuándo se modificó por última vez y su estado de silenciado.
+. Para encontrar una regla concreta, usa los controles de filtro y búsqueda para filtrar por estado activo, servicio, gravedad, rol, área de impacto, canal o estado de silencio.
 
 
 
@@ -59,8 +68,7 @@ La página de reglas de notificación es el lugar central para revisar y gestion
 
 Crea una regla de notificación para definir las condiciones que activan una notificación y cómo se entrega esa notificación.
 
-
-NOTE: Las normas de notificación se aplican a todos los sistemas de la organización.
+Puedes limitar el alcance de una regla de notificación a toda la organización, a una o varias flotas o a sistemas concretos, en lugar de aplicarla a todos los sistemas de la organización.
 
 .Ejemplo de regla de notificación para alertas críticas en todos los sistemas
 Supongamos que quieres asegurarte de que ninguna alerta crítica pase desapercibida, independientemente del sistema del que proceda. Puedes crear una regla general que redirija todas las alertas críticas a las notificaciones de la interfaz de usuario de la consola para los administradores de almacenamiento.
@@ -92,26 +100,34 @@ Con esta regla activada, Console envía un correo electrónico a todos los admin
 .Pasos
 . En el menú de navegación de la izquierda, selecciona *Salud > Alertas*.
 . Selecciona *Notification rules* y, a continuación, selecciona *Add rule*.
-. Define las condiciones que la regla debe cumplir:
+. En la sección *General*, introduce un *nombre de la regla* (obligatorio) y, si lo deseas, una *descripción de la regla*.
+. En *Tipo de señal*, selecciona el *Tipo de regla*: *solo alertas*, *solo eventos* o *alertas y eventos*.
+. En *Condiciones de la regla*, define las condiciones con las que coincide la regla:
 +
-** *Nombre de la regla*: introduce un nombre conciso y descriptivo. Este campo es obligatorio.
-** *Descripción de la regla*: opcionalmente, introduce información adicional sobre la finalidad de la regla.
 ** *Servicios*: selecciona uno o varios servicios de ONTAP o de la plataforma a los que se aplique la regla.
-** *Roles*: selecciona los roles de acceso que deben tener los usuarios para recibir notificaciones cuando se active la regla.
-** *Niveles de gravedad*: selecciona los niveles de gravedad que supervisa la regla, como «Crítico», «Advertencia», «Error» o «Información».
-** *Áreas de impacto*: selecciona las áreas operativas que correspondan, como Capacidad o Rendimiento.
-** *Alertas*: indica que todas las alertas se notificarán según la política.
-** *Sistemas*: indica que las alertas registradas en todos los sistemas de la organización se notificarán de acuerdo con la política.
+** *Niveles de gravedad*: selecciona los niveles de gravedad que supervisa la regla, como crítico, advertencia o informativo.
+** *Flotas*: si lo deseas, selecciona una o varias flotas. Por defecto, se selecciona *Todas las flotas*.
+** *Sistemas*: si quieres, selecciona uno o varios sistemas. El valor predeterminado es *Todos los sistemas*.
+** *Clase de almacenamiento*: si lo deseas, selecciona una clase de almacenamiento para acotar aún más el ámbito. Este campo no está disponible cuando el tipo de regla es *Solo eventos*.
 
 
-. Selecciona los canales de envío de la notificación:
+. En *Condiciones de alerta* (que aparecen cuando el tipo de regla incluye alertas) o *Condiciones de evento* (que aparecen cuando el tipo de regla incluye eventos), limita aún más la regla:
++
+** *Áreas de impacto* (condiciones de alerta): selecciona las áreas operativas que coincidan, como Capacidad o Rendimiento.
+** *Nombres de alertas*: si quieres, selecciona alertas concretas. El valor predeterminado es *Todas las alertas*.
+** *Categorías de eventos* (condiciones de los eventos): selecciona las categorías de eventos con las que deseas que coincidan.
+** *Nombres de eventos*: si lo deseas, selecciona eventos concretos. El valor predeterminado es *Todos los eventos*.
+
+
+. En *A quién se notifica*, selecciona los *Roles* que deben tener los usuarios para recibir notificaciones cuando se active la regla.
+. En *Canales de entrega*, selecciona cómo se envía la notificación:
 +
 ** *Notificaciones por correo electrónico*: envía correos electrónicos de alerta a los usuarios que tengan los roles seleccionados. Requiere un servidor de correo electrónico configurado.
 ** *Integraciones de webhook*: envía datos de alertas a un sistema externo. Requiere seleccionar una integración de webhook configurada.
 ** *Notificaciones de la interfaz de usuario de la consola*: muestra notificaciones en tiempo real para los usuarios que tengan los roles seleccionados.
 
 
-. Si lo deseas, para desactivar las notificaciones de esta regla durante un periodo planificado, como una ventana de mantenimiento, configura una programación de *Silenciar notificaciones* y elige una periodicidad si quieres que el periodo de silencio se repita. Puedes añadir varias ventanas de silencio por regla, lo cual resulta útil para ciclos de mantenimiento recurrentes como la aplicación semanal de parches.
+. Si lo deseas, para desactivar las notificaciones de esta regla durante un periodo planificado, como una ventana de mantenimiento, configura una programación de *Mute notifications* y selecciona un *Recurrence type* si quieres que el periodo de silenciamiento se repita. Puedes añadir varias ventanas de silenciamiento por regla, lo cual resulta útil para ciclos de mantenimiento recurrentes, como la aplicación semanal de parches.
 . Selecciona *Crear*.
 
 
@@ -147,10 +163,10 @@ Puedes añadir varias ventanas de silencio a una misma regla y configurar cada u
 . En el menú de navegación de la izquierda, selecciona *Salud > Alertas*.
 . Selecciona *Reglas de notificación*.
 . En la lista de reglas, busca la regla que quieras silenciar y selecciona el menú de acciones correspondiente a esa regla.
-. Selecciona *Editar*.
+. Selecciona *Editar regla*.
 . En la sección *Silenciar notificaciones*, establece la fecha y la hora de inicio y fin para la ventana de silenciamiento.
-. Si lo deseas, selecciona una periodicidad para que la ventana se repita según un calendario.
-. Para añadir más ventanas de silencio, selecciona *Add mute window* y repite los pasos anteriores.
+. Si lo deseas, selecciona un *tipo de recurrencia* para que la ventana se repita según una programación.
+. Para añadir más ventanas de silencio, selecciona *Add new mute notification* y repite los pasos anteriores.
 . Selecciona *Guardar*.
 
 
@@ -165,7 +181,7 @@ Elimina una regla de notificación si ya no la necesitas. Al eliminar una regla,
 . En el menú de navegación de la izquierda, selecciona *Salud > Alertas*.
 . Selecciona *Reglas de notificación*.
 . En la lista de reglas, busca la regla que quieras eliminar y selecciona el menú de acciones correspondiente a esa regla.
-. Selecciona *Eliminar* en el menú de acciones.
+. Selecciona *Delete rule* en el menú de acciones.
 
 
 
@@ -174,6 +190,8 @@ Elimina una regla de notificación si ya no la necesitas. Al eliminar una regla,
 == Información relacionada
 
 * link:task-console-configure-notifications-delivery.html["Configura la entrega de notificaciones"]
-* link:concept-console-alerts.html["Conoce las alertas de la consola"]
+* link:concept-console-alerts.html["Más información sobre alertas y eventos"]
+* link:concept-alert-event-rules.html["Más información sobre los monitores de alertas y eventos"]
 * link:task-alerts-monitor.html["Ver alertas"]
+* link:task-console-events-monitor.html["Ver eventos"]
 

@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-console-local-vm-config.html 
-keywords: Console local VM, vcenter, esxi, vm maintenance, Console local maintenance, Console local operating system, Console local host 
-summary: Puedes realizar cambios en tu VCenter o host ESXi actual después de implementar Console local deployment. 
+keywords: Console local VM, vcenter, esxi, vm maintenance, Console local maintenance, Console local operating system, Console local host, maintenance console, static routes, search domains, CIDR, pod CIDR, service CIDR, pod network, service network, IP range conflict, 10.42.0.0, 10.43.0.0, maint password 
+summary: Gestiona la máquina virtual de implementación local de NetApp Console desde la consola de mantenimiento, incluida la contraseña de maint, las rutas, los dominios de búsqueda, los CIDR y las herramientas de diagnóstico. 
 ---
-= Realiza el mantenimiento de tu vCenter o host ESXi para la implementación local de NetApp Console
+= Mantenimiento de la VM de implementación local de NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,24 +14,19 @@ summary: Puedes realizar cambios en tu VCenter o host ESXi actual después de im
 
 
 [role="lead"]
-En una implementación local de NetApp Console, puedes realizar cambios en tu VCenter o host ESXi existentes después de implementar la Console local deployment.
+Mantén segura y accesible la máquina virtual en la que se ejecuta la implementación local de NetApp Console cambiando la contraseña de mantenimiento, actualizando la configuración de red y abriendo las herramientas de diagnóstico.
 
-Realiza estas tareas de mantenimiento mediante la consola web de la VM:
-
-* Reinicia la implementación local de la consola
-* Actualizar rutas estáticas
-* Actualizar dominios de búsqueda
-
+Para añadir CPU o memoria, link:task-console-local-increase-vm-size.html["aumentar el tamaño de la VM"].
 
 .Limitaciones
-Sólo puedes ver (no actualizar) la información sobre la dirección IP, DNS y gateways a través de la consola de mantenimiento.
+La consola de mantenimiento muestra la dirección IP, DNS y las puertas de enlace. No puedes cambiarlos desde la consola de mantenimiento.
 
 
 
-[[access-the-vm-maintenance-console]]
-== Accede a la consola de mantenimiento de la VM
+[[access-the-maintenance-console-of-the-console-local-deployment-vm]]
+== Accede a la consola de mantenimiento de la máquina virtual de implementación local de NetApp Console
 
-Puedes acceder a la consola de mantenimiento desde el cliente vSphere.
+Accede a los menús de mantenimiento para poder cambiar la configuración y ejecutar diagnósticos en la máquina virtual que aloja la implementación local de NetApp Console.
 
 .Pasos
 . Abre el cliente vSphere e inicia sesión en tu vCenter.
@@ -42,10 +37,10 @@ Puedes acceder a la consola de mantenimiento desde el cliente vSphere.
 
 
 
-[[change-the-maint-user-password]]
-=== Cambia la contraseña del usuario «maint»
+[[change-the-maint-user-password-for-the-console-local-deployment-vm]]
+== Cambia la contraseña del usuario «maint» de la VM de implementación local de NetApp Console
 
-Puedes cambiar la contraseña para el usuario  `maint`.
+Cambia la contraseña de maint para que cumpla con los estándares de seguridad de tu empresa, lo que podría requerir la rotación de contraseñas.
 
 .Pasos
 . Abre el cliente vSphere e inicia sesión en tu vCenter.
@@ -53,15 +48,24 @@ Puedes cambiar la contraseña para el usuario  `maint`.
 . Selecciona *Launch Web Console*.
 . Inicia sesión en la instancia de VM con el nombre de usuario y la contraseña que especificaste al crear la instancia de VM. El nombre de usuario es `maint` y la contraseña es la que especificaste al crear la instancia de VM.
 . Introduce `1` para ver el menú `System Configuration`.
-. Accede a `1` para cambiar la contraseña del usuario de mantenimiento y sigue las instrucciones que aparecen en pantalla.
+. Pulsa Intro `1` para seleccionar *Update maintenance password* y sigue las instrucciones en pantalla.
 
+
+
+
+[[restart-console-local-deployment]]
+== Reinicia la implementación local de NetApp Console
+
+Reinicia la implementación local de NetApp Console cuando no responda para que puedas volver a usarla.
+
+Utiliza las herramientas de tu máquina virtual para reiniciar la implementación local de NetApp Console cuando sea necesario.
 
 
 
 [[view-network-settings-for-the-console-local-deployment-vm]]
-=== Ver la configuración de red de la VM de implementación local de la NetApp Console
+== Ver la configuración de red de la VM de implementación local de la NetApp Console
 
-Consulta la configuración de red de la máquina virtual de implementación local de la Console en el cliente VSphere para confirmar o solucionar problemas de red. Solo puedes consultar (no modificar) los siguientes parámetros de red: dirección IP y detalles de DNS.
+Consulta la dirección IP, el DNS y las puertas de enlace para poder solucionar un problema de red en la VM.
 
 .Pasos
 . Abre el cliente vSphere e inicia sesión en tu vCenter.
@@ -74,14 +78,15 @@ Consulta la configuración de red de la máquina virtual de implementación loca
 
 
 
-[[update-the-static-routes-for-the-console-local-deployment-vm]]
-=== Actualiza las rutas estáticas de la VM de implementación local de Console
+[[update-static-routes-for-the-console-local-deployment-vm]]
+== Actualizar las rutas estáticas de la máquina virtual de implementación local de NetApp Console
 
-Agrega, actualiza o elimina rutas estáticas para la VM de implementación local de la NetApp Console según sea necesario.
+Añade, actualiza o elimina una ruta estática para que la máquina virtual utilice la ruta que especifiques.
 
 .Pasos
 . Abre el cliente vSphere e inicia sesión en tu vCenter.
 . Selecciona la instancia de VM que aloja la implementación local de la Console.
+. Haz una snapshot de la VM para tener un punto de recuperación en caso de que el cambio cause algún problema. Activa la inmovilización del sistema de archivos invitado si VMware Tools y tu entorno lo admiten.
 . Selecciona *Launch Web Console*.
 . Inicia sesión en la instancia de VM con el nombre de usuario y la contraseña que especificaste al crear la instancia de VM. El nombre de usuario es `maint` y la contraseña es la que especificaste al crear la instancia de VM.
 . Introduce `2` para ver el menú `Network Configuration`.
@@ -93,17 +98,18 @@ Agrega, actualiza o elimina rutas estáticas para la VM de implementación local
 
 
 
-[[update-domain-search-settings-for-the-console-local-deployment-vm]]
-=== Actualizar la configuración de búsqueda de dominios para la VM de implementación local de la Console
+[[update-search-domains-for-the-console-local-deployment-vm]]
+== Actualizar los dominios de búsqueda de la VM de implementación local de NetApp Console
 
-Puedes actualizar la configuración del dominio de búsqueda de la VM de implementación local de la Console.
+Actualiza los dominios de búsqueda para que la VM resuelva los nombres en los dominios que especifiques.
 
 .Pasos
 . Abre el cliente vSphere e inicia sesión en tu vCenter.
 . Selecciona la instancia de VM que aloja la implementación local de la Console.
+. Haz una snapshot de la VM para tener un punto de recuperación en caso de que el cambio cause algún problema. Activa la inmovilización del sistema de archivos invitado si VMware Tools y tu entorno lo admiten.
 . Selecciona *Launch Web Console*.
 . Inicia sesión en la instancia de VM con el nombre de usuario y la contraseña que especificaste al crear la instancia de VM. El nombre de usuario es `maint` y la contraseña es la que especificaste al crear la instancia de VM.
-. Introduce `2`` para ver el menú `Network Configuration`.
+. Introduce `2` para ver el menú `Network Configuration`.
 . Accede a `8` para actualizar la configuración de búsqueda de dominios y sigue las instrucciones que aparecen en pantalla.
 . Pulsa Intro.
 . Opcionalmente, haz cambios adicionales.
@@ -112,11 +118,36 @@ Puedes actualizar la configuración del dominio de búsqueda de la VM de impleme
 
 
 
+[[change-the-pod-and-service-network-cidrs-for-console-local-deployment]]
+[[change-pod-service-network-cidrs]]
+== Modificar los CIDR de red del pod y del servicio para la implementación local de NetApp Console
+
+Cambia las redes de pods y servicios fuera de los rangos predeterminados 10.42.0.0/16 y 10.43.0.0/16 cuando entren en conflicto con las direcciones de tu red.
+
+
+CAUTION: Al cambiar los rangos, se reinstala la plataforma interna y se reinicia la VM. La implementación local de NetApp Console no estará disponible hasta que se complete el reinicio.
+
+.Pasos
+. Abre el cliente vSphere e inicia sesión en tu vCenter.
+. Selecciona la instancia de VM que aloja la implementación local de la Console.
+. Haz una snapshot de la VM para tener un punto de recuperación en caso de que el cambio cause algún problema. Activa la inmovilización del sistema de archivos invitado si VMware Tools y tu entorno lo admiten.
+. Selecciona *Launch Web Console*.
+. Inicia sesión en la instancia de VM con el nombre de usuario y la contraseña que especificaste al crear la instancia de VM. El nombre de usuario es `maint` y la contraseña es la que especificaste al crear la instancia de VM.
+. Introduce `1` para ver el menú `System Configuration`.
+. Pulsa `5` para seleccionar *Actualizar CIDR de red de pod/servicio*.
+. Cuando se te solicite, introduce el CIDR de la nueva red de pods y el CIDR de la nueva red de servicios.
+. Confirma que la comprobación previa muestra `No reachability detected to configured ranges.`
+. Pulsa `yes` para confirmar el cambio.
+. Espera a que la máquina virtual se reinicie.
+
+
+
+
 [[access-the-console-local-deployment-diagnostic-tools]]
 [[connect-vcenter-host]]
-=== Accede a las herramientas de diagnóstico de la implementación local de la consola
+== Accede a las herramientas de diagnóstico de la implementación local de la consola
 
-Accede a las herramientas de diagnóstico para solucionar problemas con la implementación local de la Console. NetApp Support puede pedirte que hagas esto al solucionar problemas.
+Abre las herramientas de diagnóstico para poder solucionar un problema, tal y como te pueda indicar el servicio de asistencia de NetApp.
 
 .Pasos
 . Abre el cliente vSphere e inicia sesión en tu vCenter.
@@ -130,11 +161,9 @@ Accede a las herramientas de diagnóstico para solucionar problemas con la imple
 
 
 [[access-the-console-local-deployment-diagnostic-tools-remotely]]
-=== Accede de forma remota a las herramientas de diagnóstico de la implementación local de la consola
+== Accede de forma remota a las herramientas de diagnóstico de la implementación local de la consola
 
-Puedes acceder a las herramientas de diagnóstico de forma remota mediante una herramienta como Putty. Activa el acceso SSH a la VM de implementación local de la Console asignando una contraseña de un solo uso.
-
-El acceso SSH permite utilizar funciones avanzadas del terminal, como copiar y pegar.
+Establece una contraseña de un solo uso para poder ejecutar las herramientas de diagnóstico desde tu propio ordenador.
 
 .Pasos
 . Abre el cliente vSphere e inicia sesión en tu vCenter.
@@ -142,6 +171,6 @@ El acceso SSH permite utilizar funciones avanzadas del terminal, como copiar y p
 . Selecciona *Launch Web Console*.
 . Inicia sesión en la instancia de VM con el nombre de usuario y la contraseña que especificaste al crear la instancia de VM. El nombre de usuario es `maint` y la contraseña es la que especificaste al crear la instancia de VM.
 . Introduce `3` para ver el menú `Support and Diagnostics`.
-. Accede a `2` para utilizar las herramientas de diagnóstico y sigue las instrucciones que aparecen en pantalla para configurar una contraseña de un solo uso que caduca en 24 horas.
+. Introduce `2` para establecer una contraseña de un solo uso y sigue las instrucciones que aparecen en pantalla. La contraseña caduca en 24 horas.
 . Utiliza una herramienta SSH, como Putty, para conectarte a la máquina virtual de implementación local de Console con el nombre de usuario `diag` y la contraseña de un solo uso que configuraste.
 

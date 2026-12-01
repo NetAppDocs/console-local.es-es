@@ -1,0 +1,175 @@
+---
+sidebar: sidebar 
+permalink: reference-inventory-health-protection-columns.html 
+keywords: inventory, health view, protection view, columns, SnapMirror, SMB security, NFS shares, column picker, netapp console local 
+summary: Referencia de las pestañas y columnas de objetos disponibles en las vistas de inventario de estado y protección en la implementación local de NetApp Console. 
+---
+= Columnas del inventario de estado y protección en la implementación local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Comprueba qué pestañas de objetos están disponibles en las vistas de inventario *Estado* y *Protección*, y qué columnas aparecen de forma predeterminada o están disponibles a través del selector de columnas.
+
+La columna *Nombre* de cada pestaña (o *Ruta de montaje* en los recursos compartidos NFS) está bloqueada y siempre se muestra. Puedes activar o desactivar las demás columnas con el selector de columnas. Las columnas predeterminadas aparecen listas para usar; las columnas disponibles están desactivadas por defecto, pero puedes activarlas.
+
+
+
+[[tab-availability-by-view]]
+== Disponibilidad de las pestañas por vista
+
+[cols="30,20,20"]
+|===
+| Pestaña Objeto | Salud | Protection 
+
+
+| Sistemas | Habilitado | Habilitado 
+
+
+| SVM | Habilitado | Habilitado 
+
+
+| Volúmenes | Habilitado | Habilitado 
+
+
+| LUN | Habilitado | En gris 
+
+
+| Nodos | Habilitado | En gris 
+
+
+| Niveles locales | Habilitado | En gris 
+
+
+| Comparticiones SMB | Habilitado | En gris 
+
+
+| Recursos compartidos de NFS | Habilitado | En gris 
+
+
+| Interfaces | Habilitado | En gris 
+
+
+| Puertos | Habilitado | En gris 
+
+
+| Qtrees | En gris | En gris 
+
+
+| Espacios de nombres NVMe | En gris | En gris 
+|===
+Una pestaña atenuada no forma parte de la experiencia de esa vista.
+
+
+
+[[health-view-columns]]
+== Columnas de la vista de estado
+
+[cols="20,45,35"]
+|===
+| Pestaña | Columnas predeterminadas | Columnas disponibles 
+
+
+| Sistemas | Estado del clúster, número de discos averiados, número de bandejas averiadas, puertos inactivos, pares de alta disponibilidad (HA) degradados, alertas críticas activas, último sondeo correcto | Número de nodos, versión, dirección IP 
+
+
+| SVM | Estado de SVM, subtipo, estado operativo y administrativo, alertas críticas activas, sistema |  
+
+
+| Volúmenes | Estado del volumen, unión montada, estado de FlexGroup, alertas críticas activas, máquina virtual de almacenamiento, sistema |  
+
+
+| LUN | Estado de LUN, estado de asignación, recuento de iniciadores, alertas críticas activas, volumen, máquina virtual de almacenamiento, sistema | Ruta de LUN, nodo 
+
+
+| Nodos | Estado del nodo, estado de HA, discos averiados (propios), puertos inactivos, alarmas de sensores, alertas críticas activas, sistema | Número de serie, versión del sistema operativo, modelo/familia 
+
+
+| Niveles locales | Estado de agregado, estado del grupo RAID, discos averiados que contribuyen, nodo propietario, alertas críticas activas |  
+
+
+| Comparticiones SMB | Estado compartido, ruta de montaje activa, estado del volumen primario, alertas críticas activas, volumen, máquina virtual de almacenamiento, sistema | Ruta 
+
+
+| Recursos compartidos de NFS | Estado compartido, accesibilidad del montaje, política de exportación, volumen primario, VM de almacenamiento, sistema, alertas críticas activas |  
+
+
+| Interfaces | Estado de LIF, ubicación, ubicación de origen, estado de asignación, función, máquina virtual de almacenamiento, sistema |  
+
+
+| Puertos | Tipo, FC WWPN, estado del puerto, función, sistema, nodo |  
+|===
+
+NOTE: Health no incluye el estado de Plex Resync en Local tiers ni una columna de número de serie del clúster en Systems. Usa la columna Serial number de la pestaña Nodes para identificar la compatibilidad del hardware. Health no incluye las columnas SMB Security ni NFS Security; esas columnas solo están disponibles en Security view.
+
+
+
+[[protection-view-columns]]
+== Columnas de la vista «Protección»
+
+[cols="20,45,35"]
+|===
+| Pestaña | Columnas predeterminadas | Columnas disponibles 
+
+
+| Sistemas | Recuento de relaciones, cobertura de protección %, peor estado de las relaciones, MetroCluster protegido |  
+
+
+| SVM | Protegido por SVM-DR, recuento de volúmenes protegidos, cobertura de protección %, sistema |  
+
+
+| Volúmenes | Protegido, estado SnapMirror, tiempo de retraso, volumen de destino, compatible con RPO, máquina virtual de almacenamiento, sistema | SnapMirror tipo 
+|===
+La pestaña Volumes muestra una fila por volumen. Cuando un volumen tiene varias relaciones de SnapMirror, las columnas de protección reflejan el peor estado entre esas relaciones. Consulta los detalles de cada relación en System Manager.
+
+Un volumen está protegido cuando tiene una relación de SnapMirror, una programación de copias Snapshot habilitada o ambas cosas.
+
+
+
+[[smb-security-columns]]
+== Columnas de seguridad de SMB
+
+Las columnas de seguridad de SMB solo están disponibles en la vista *Security*, pestaña *SMB shares*:
+
+[cols="45,55"]
+|===
+| Columnas predeterminadas | Columnas disponibles 
+
+
+| Recuento de ACL, estilo de seguridad, política de exportación, ruta, volumen, máquina virtual de almacenamiento, sistema | Directorio inicial, cifrado, enumeración basada en acceso, estado de bloqueo oportunista 
+|===
+El recuento de ACL refleja el número de entradas de control de acceso configuradas en el recurso compartido, con una fila por cada recurso compartido SMB. Consulta la lista completa de entradas de control de acceso, incluidos los permisos de usuarios y grupos, en System Manager.
+
+
+
+[[nfs-shares-columns-by-view]]
+== Columnas de recursos compartidos NFS por vista
+
+[cols="25,25,50"]
+|===
+| Ver | Pestaña «Recursos compartidos de NFS» | Notas 
+
+
+| Capacidad | Habilitado | Ruta de montaje, volumen primario, máquina virtual de almacenamiento, sistema, política de exportación, estado del recurso compartido, capacidad de datos disponible, capacidad total de datos. Disponible: accesibilidad del montaje, ruta de unión. 
+
+
+| Seguridad | Habilitado | Columnas de NFS Security: índice de regla de exportación, coincidencia de cliente, acceso de solo lectura/lectura y escritura, protocolos de acceso, estilo de seguridad, permisos UNIX, política de exportación. Disponible: volumen primario, máquina virtual de almacenamiento, sistema. 
+
+
+| Salud | Habilitado | Solo información operativa y de accesibilidad. Consulta las columnas de la vista «Health». 
+
+
+| Rendimiento | En gris |  
+
+
+| Protection | En gris |  
+
+
+| Todas las dimensiones | Habilitado | Muestra la unión de las columnas «Capacidad», «Estado» y «Seguridad» de los recursos compartidos de NFS. 
+|===
+Las columnas de seguridad de NFS, como el índice de regla de exportación y los permisos de UNIX, solo aparecen en la vista «Seguridad». La vista «Estado» de los recursos compartidos de NFS sigue mostrando únicamente información operativa y de accesibilidad.

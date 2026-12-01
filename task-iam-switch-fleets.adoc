@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-switch-fleets.html 
 keywords: switch fleets, fleets, navigate between fleets, fleet navigation, iam, identity and access management, netapp console local 
-summary: Si tu organización cuenta con varias flotas y tienes acceso a ellas, puedes cambiar de una a otra en cualquier momento. 
+summary: Cambia entre las flotas a las que tienes acceso en la implementación local de NetApp Console para trabajar con los recursos de cada una. 
 ---
 = Cambia entre flotas en la implementación local de NetApp Console
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: Si tu organización cuenta con varias flotas y tienes acceso a ellas, p
 
 
 [role="lead"]
-En una implementación local de NetApp Console, si tienes acceso a varias flotas, puedes cambiar entre ellas en cualquier momento.
+Cambia a otra flota en la implementación local de NetApp Console para trabajar con los recursos que le pertenecen.
 
 
 NOTE: No puedes cambiar a otra flota mientras estés viendo cualquiera de las páginas de *Identidad y acceso*.

@@ -14,7 +14,30 @@ summary: Referencia de las acciones de remediación disponibles en la implementa
 
 
 [role="lead"]
-Utiliza esta referencia para entender las acciones de corrección disponibles en *Fix It* en la implementación local de NetApp Console. Para cada acción, la tabla describe qué hace la acción y la alerta relacionada. Revisa los detalles de la acción en el cuadro de diálogo de confirmación antes de ejecutarla. Esta referencia describe las acciones en el flujo de trabajo de alertas; no identifica qué acciones puede sugerir el asistente de la Console.
+Comprueba qué hace cada acción correctiva de *Review and fix* y a qué alerta corresponde para que puedas aplicar la corrección adecuada en la implementación local de NetApp Console. Revisa los detalles de la acción en el cuadro de diálogo de confirmación antes de ejecutarla.
+
+
+
+[[grouping-and-bulk-remediation]]
+== Agrupación y corrección masiva
+
+Cuando la misma acción correctiva se aplica a varios objetos, la implementación local de NetApp Console agrupa esas alertas para que puedas revisarlas y aplicar la acción a algunos o a todos ellos desde *Review and fix* en lugar de hacerlo uno por uno. Este flujo de trabajo agrupado, con capacidad para operaciones en bloque, cambia cómo aplicas una acción en varios objetos; no cambia lo que hace la acción en sí. link:task-alerts-monitor.html#apply-bulk-remediation-to-grouped-alerts["Descubre cómo aplicar corrección masiva a alertas agrupadas"].
+
+También puedes descartar una sugerencia de corrección en lugar de aplicarla.
+
+
+
+[[what-to-expect-when-you-run-an-action]]
+== Qué puedes esperar al ejecutar una acción
+
+* *Revisar y corregir* solo aparece cuando una acción se aplica al objeto afectado. Dos alertas del mismo tipo pueden ser diferentes. Por ejemplo, es posible que no se ofrezca ninguna acción para un volumen de protección de datos, un volumen de uso compartido de carga, un volumen FlexCache o un sistema ASA r2.
+* El cuadro de diálogo de confirmación muestra los valores actuales del sistema en el momento en que lo abres.
+* Cuando la acción se completa correctamente, la alerta se cierra.
+* Cuando la acción falla, la alerta permanece abierta y se muestra el mensaje de error de ONTAP. Una acción de varios pasos se detiene en el primer paso que falla y los pasos que ya se ejecutaron no se deshacen.
+* No puedes deshacer una acción una vez ejecutada.
+
+
+La siguiente tabla describe cada acción de corrección individual.
 
 
 
@@ -26,10 +49,22 @@ Utiliza esta referencia para entender las acciones de corrección disponibles en
 | Acción de remediación | Nombre de la alerta | Descripción de la alerta | Área de impacto | Resumen de corrección 
 
 
-| *Activar el aumento automático del volumen* | Volumen completo | El volumen se está quedando sin espacio y está a punto de alcanzar su capacidad máxima. | Capacidad | Aumenta automáticamente el tamaño de un volumen (hasta un límite configurado) para reducir el riesgo de quedarse sin espacio. 
+| *Activar el aumento automático* | Incumplimiento del porcentaje de volumen utilizado | El uso de la capacidad del volumen supera el umbral del 90 %; existe riesgo de errores de escritura. | Capacidad | Activa el crecimiento automático, hasta el 120 % del tamaño actual. 
 
 
-| *Cambiar el tamaño del volumen* | Volumen completo | El volumen se está quedando sin espacio y está a punto de alcanzar su capacidad máxima. | Capacidad | Aumenta el tamaño de un volumen para disponer de más espacio de forma inmediata. 
+| *Cambiar el tamaño del volumen* | Incumplimiento del porcentaje de volumen utilizado | El uso de la capacidad del volumen supera el umbral del 90 %; existe riesgo de errores de escritura. | Capacidad | Aumenta el volumen a un nuevo tamaño que introduzcas. 
+
+
+| *Redimensionar el volumen por porcentaje* | Incumplimiento del porcentaje de volumen utilizado | El uso de la capacidad del volumen supera el umbral del 90 %; existe riesgo de errores de escritura. | Capacidad | Aumenta cada volumen seleccionado en un porcentaje que tú introduzcas. 
+
+
+| *Aumentar el máximo de autosize* | El volumen se está acercando a la capacidad máxima de autosize | El volumen está a punto de alcanzar su tamaño máximo automático. | Capacidad | Aumenta el tamaño máximo utilizado para el crecimiento automático. Introduces el nuevo máximo. 
+
+
+| *Aumentar el número de nodos de información* | El recuento de nodos de información del volumen está a punto de agotarse | El volumen se está acercando a su número máximo de archivos. | Capacidad | Aumenta el número máximo de archivos en aproximadamente un 2 % del número actual. 
+
+
+| *Aumentar el número de nodos de información* | Recuento crítico de nodos de información del volumen | El volumen casi ha alcanzado su número máximo de archivos. | Capacidad | Aumenta el número máximo de archivos en aproximadamente un 2 % del número actual. 
 
 
 | *Poner el volumen en línea* | Volumen sin conexión | El volumen está sin conexión y no está sirviendo datos. | Disponibilidad | Pone en línea un volumen sin conexión para que pueda volver a proporcionar datos. 
@@ -47,17 +82,50 @@ Utiliza esta referencia para entender las acciones de corrección disponibles en
 | *Poner en línea el espacio de nombres NVMe* | El espacio de nombres NVMe está sin conexión | El espacio de nombres NVMe está sin conexión y el acceso al host no está disponible. | Disponibilidad | Activa un espacio de nombres NVMe sin conexión para restablecer el acceso del host. 
 
 
-| *Activar el LIF entre clústeres* | LIF entre clústeres inactivo | Un LIF interclúster está inactivo y la comunicación entre clústeres podría verse afectada. | Conectividad | Activa un LIF interclúster para restablecer la conectividad entre clústeres utilizada para la replicación. 
+| *Habilitar la conmutación por error del almacenamiento* | La conmutación por error del almacenamiento está desactivada | La conmutación por error del almacenamiento está desactivada en el nodo. | Disponibilidad | Habilita la conmutación por error del almacenamiento en el nodo. 
+
+
+| *Activar el LIF entre clústeres* | El LIF entre clústeres del almacén de objetos está inactivo | El cliente del almacén de objetos no puede encontrar un LIF operativo para comunicarse con el servidor del almacén de objetos. | Conectividad | Activa un LIF entre clústeres para que el cliente del almacén de objetos pueda conectarse al servidor del almacén de objetos. 
 
 
 | *Vuelve a habilitar AUSO de MetroCluster* | MetroCluster conmutación de sitios automática no planificada desactivada | La conmutación de sitios automática no planificada está desactivada en este clúster. | Disponibilidad | Vuelve a activar la conmutación de sitios automática no planificada (AUSO) para que la protección MetroCluster funcione como se espera. 
 
 
-| *Configurar la red del Service Processor* | El procesador de servicios no está configurado | La red del procesador de servicios (SP) no está configurada. | Facilidad de gestión | Configura los parámetros de red del Service Processor (SP) para habilitar el acceso de gestión fuera de banda. 
+| *Configurar la red del Service Processor* | El procesador de servicios no está configurado | La red del procesador de servicios (SP) no está configurada. | Facilidad de gestión | Configura la red de Service Processor (SP) para que puedas gestionar el nodo fuera de banda. Debes introducir la dirección IP, la máscara de red y la puerta de enlace. 
+
+
+| *Habilitar el registro de auditoría de SVM* | Registro de auditoría de SVM desactivado | El registro de auditoría está desactivado en la SVM. | Facilidad de gestión | Activa el registro de auditoría en el SVM. 
 
 
 | *Asignar discos sin asignar* | Se han detectado discos sin asignar | Hay discos sin asignar y es posible que haya capacidad disponible sin utilizar. Asigna los discos a un nodo para que puedan usarse como almacenamiento. | Disponibilidad | Asigna los discos que actualmente no están asignados a un nodo para que puedan usarse como almacenamiento. 
 
 
-| *Recuperación del espacio en el volumen raíz* | Espacio libre en el volumen raíz del nodo insuficiente | El espacio disponible en el volumen raíz del nodo es escaso y puede afectar el funcionamiento normal del sistema. | Estado del sistema | Libera espacio en el volumen raíz del nodo eliminando la instantánea más grande o el archivo de volcado de memoria más grande. Las eliminaciones son permanentes. 
+| *Eliminar la instantánea más antigua* | Espacio libre en el volumen raíz del nodo insuficiente | El espacio disponible en el volumen raíz del nodo es escaso y puede afectar el funcionamiento normal del sistema. | Estado del sistema | Elimina la instantánea más antigua del volumen raíz del nodo. La eliminación es definitiva. 
+
+
+| *Eliminar volcado de memoria* | Espacio libre en el volumen raíz del nodo insuficiente | El espacio disponible en el volumen raíz del nodo es escaso y puede afectar el funcionamiento normal del sistema. | Estado del sistema | Elimina el volcado de memoria más grande del nodo. La eliminación es definitiva. 
+
+
+| *Activa AutoSupport seguro* | Transporte AutoSupport no seguro | AutoSupport no utiliza HTTPS. | Seguridad | Configura el transporte de AutoSupport en HTTPS. 
+
+
+| *Desactivar Telnet* | Telnet habilitado | Telnet está activado. | Seguridad | Desactiva Telnet. 
+
+
+| *Desactivar los algoritmos de cifrado SSH no seguros* | Configuración insegura de SSH | El SVM permite el uso de algoritmos de cifrado SSH no seguros. | Seguridad | Elimina los algoritmos de cifrado CBC `aes256-cbc`, `aes192-cbc`, `aes128-cbc`, y `3des-cbc` de la configuración SSH de SVM. 
+
+
+| *Desactivar RSH* | RSH activado | RSH está activado. | Seguridad | Desactiva RSH. 
+
+
+| *Configura el banner de inicio de sesión* | Banner de inicio de sesión no configurado | El clúster o una SVM no tienen banner de inicio de sesión. | Seguridad | Establece el banner de inicio de sesión con el mensaje que introduzcas. El mensaje puede tener una longitud máxima de 512 caracteres. 
+
+
+| *Activar el aumento automático* | Desviación de la clase de almacenamiento '<class>': autoampliación desactivada | Esta alerta se activa cuando un volumen creado a partir de la clase de almacenamiento '<class>' tiene una configuración de crecimiento que difiere de la recomendación de la política. | Capacidad | Restablece el modo de crecimiento automático para que el volumen coincida con su clase de almacenamiento. 
+
+
+| *Activar el aumento automático* | <class> Se detectó una desviación en el ajuste automático del tamaño de LUN | El volumen subyacente que hospeda este LUN tiene el parámetro 'autosize_mode' cambiado del valor esperado 'grow'. | Capacidad | Restablece el modo de crecimiento de cambio automático de tamaño en el volumen que aloja el LUN, para que el volumen coincida con su clase de almacenamiento. 
+
+
+| *Recuperar política de SnapVault* | Desviación de la política de SnapVault | La política de SnapVault del volumen ya no coincide con el enlace requerido por su clase de almacenamiento predefinida. | Protección de datos | Vuelve a aplicar la política de SnapVault que estaba vigente antes del cambio, siempre que se conozca dicha política. Se aplica a una clase de almacenamiento definida por el sistema. 
 |===

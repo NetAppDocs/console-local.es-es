@@ -36,8 +36,8 @@ Cuando los usuarios (o la automatización) aprovisionan un volumen o un LUN util
 Debes tener el rol de Organization admin, Folder o fleet admin para añadir una clase de almacenamiento.
 
 .Pasos
-. Selecciona *Storage > Management*.
-. Selecciona *Clases de almacenamiento*.
+. Selecciona *Almacenamiento > Clases de almacenamiento*.
+. Selecciona *Resumen*.
 . Selecciona *Add*.
 . En el apartado *Información básica*, introduce lo siguiente:
 +
@@ -58,9 +58,9 @@ Debes tener el rol de Organization admin, Folder o fleet admin para añadir una 
 Debes tener el rol de Organization admin o Folder o fleet admin para personalizar una clase de almacenamiento existente.
 
 .Pasos
-. Selecciona *Storage > Management*.
-. Selecciona *Clases de almacenamiento*.
-. Para la clase de almacenamiento que quieras personalizar, selecciona *…* y, a continuación, selecciona *Duplicar*.
+. Selecciona *Almacenamiento > Clases de almacenamiento*.
+. Selecciona *Resumen*.
+. Para la clase de almacenamiento que quieras personalizar, selecciona el menú de acciones image:icon-action.png["Un icono formado por tres puntos alineados"] y, a continuación, selecciona *Duplicate*.
 . En la sección *Información básica*, actualiza lo siguiente según sea necesario:
 +
 ** *Nombre de la clase de almacenamiento*: Introduce un nombre único para la clase de almacenamiento.
@@ -80,9 +80,9 @@ Debes tener el rol de Organization admin o Folder o fleet admin para personaliza
 Debes tener el rol de Organization admin, Folder admin o fleet admin para editar una clase de almacenamiento definida por el usuario.
 
 .Pasos
-. Selecciona *Storage > Management*.
-. Selecciona *Clases de almacenamiento*.
-. Para la clase de almacenamiento que quieras editar, selecciona *…* y luego selecciona *Editar*.
+. Selecciona *Almacenamiento > Clases de almacenamiento*.
+. Selecciona *Resumen*.
+. Para la clase de almacenamiento que quieras editar, selecciona el menú de acciones image:icon-action.png["Un icono formado por tres puntos alineados"] y luego selecciona *Editar*.
 . En *Información básica*, edita lo siguiente según sea necesario:
 +
 ** *Nombre de la clase de almacenamiento*: Introduce un nombre único para la clase de almacenamiento.
@@ -102,9 +102,9 @@ Debes tener el rol de Organization admin, Folder admin o fleet admin para editar
 Debes tener el rol de administrador de la organización, de carpetas o de flota para eliminar una clase de almacenamiento definida por el usuario.
 
 .Pasos
-. Selecciona *Storage > Management*.
-. Selecciona *Clases de almacenamiento*.
-. Para la clase de almacenamiento que quieras eliminar, selecciona *…* y luego selecciona *Eliminar*.
+. Selecciona *Almacenamiento > Clases de almacenamiento*.
+. Selecciona *Resumen*.
+. Para la clase de almacenamiento que deseas eliminar, selecciona el menú de acciones image:icon-action.png["Un icono formado por tres puntos alineados"] y, a continuación, selecciona *Eliminar*.
 . Selecciona *Borrar*.
 +
 Ten en cuenta que esta acción no se puede deshacer. Si eliminas una clase de almacenamiento que se está utilizando actualmente, los volúmenes o LUNs aprovisionados con esa clase seguirán funcionando pero ya no estarán asociados con la clase eliminada.

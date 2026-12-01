@@ -16,6 +16,8 @@ summary: Después de registrarte en la implementación local de NetApp Console, 
 [role="lead"]
 Puedes iniciar sesión en la implementación local de NetApp Console después de que el administrador de tu organización te haya invitado a la cuenta de usuario de la organización en Console local. Para iniciar sesión, usas la dirección de correo electrónico asociada con tu inicio de sesión.
 
+Si eres el primer usuario que inicia sesión en una implementación nueva, recibes automáticamente los roles de *administrador de la organización* y *administrador de operaciones de NetApp Console*, y ningún otro. link:task-iam-fleet-mgmt-get-started.html#sign-in-for-the-first-time["Descubre qué puede hacer el primer usuario"].
+
 Si inicias sesión pero no ves ningún recurso, contacta al administrador de tu organización. link:task-user-settings.html#contact-admin["Contacta al administrador de tu organización"].
 
 .Pasos

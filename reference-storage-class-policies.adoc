@@ -14,7 +14,7 @@ summary: Consulta las políticas de clases de almacenamiento definidas por el si
 
 
 [role="lead"]
-La implementación local de NetApp Console incluye políticas definidas por el sistema para los cuatro tipos de políticas. Utiliza esta referencia para identificar qué política se adapta mejor a los requisitos de tu carga de trabajo a la hora de crear o personalizar una clase de almacenamiento.
+La implementación local de NetApp Console incluye políticas definidas por el sistema en los cuatro tipos de políticas. Identifica qué política se adapta mejor a los requisitos de tu carga de trabajo al crear o personalizar una clase de almacenamiento.
 
 
 
@@ -34,7 +34,8 @@ Valor:: Úsalo para cargas de trabajo sensibles al coste, como directorios perso
 [[capacity-policies]]
 == Políticas de capacidad
 
-Capacidad de autogrowth:: Úsalo para cargas de trabajo de producción que deban ampliarse automáticamente para evitar fallos por falta de espacio.
+Predeterminado:: Utilízalo para cargas de trabajo generales en las que el comportamiento predeterminado de la plataforma en cuanto a capacidad resulte aceptable.
+Producción:: Úsalo para cargas de trabajo de producción.
 
 
 
@@ -42,9 +43,9 @@ Capacidad de autogrowth:: Úsalo para cargas de trabajo de producción que deban
 [[security-policies]]
 == Políticas de seguridad
 
-Cifrado en reposo:: Úsalo para cargas de trabajo de producción donde se requiera el cifrado para el cumplimiento.
-Protección contra ransomware:: Úsalo para cargas de trabajo que contengan datos confidenciales o datos críticos para el negocio y que requieran protección activa contra el ransomware.
-Seguridad estándar:: Utilízalo para cargas de trabajo donde el comportamiento de seguridad predeterminado de la plataforma sea aceptable.
+Antiransomware:: Úsalo para cargas de trabajo que contengan datos confidenciales o críticos para el negocio y que requieran protección contra el ransomware.
+Predeterminado:: Úsalo para cargas de trabajo en las que el comportamiento de seguridad predeterminado de la plataforma sea aceptable.
+Producción:: Úsalo para cargas de trabajo de producción.
 
 
 
@@ -52,8 +53,6 @@ Seguridad estándar:: Utilízalo para cargas de trabajo donde el comportamiento 
 [[data-protection-policies]]
 == Políticas de protección de datos
 
-por defecto:: Úsalo para cargas de trabajo estándar que requieren puntos de recuperación a corto plazo sin la sobrecarga de retención a largo plazo.
-3 meses - por horas:: Úsalo para cargas de trabajo reguladas o críticas para el negocio que requieren puntos de recuperación intradía granulares y tres meses de retención histórica.
-Recuperación de 30 días:: Úsalo para cargas de trabajo estándar que requieren puntos de recuperación a corto plazo sin la sobrecarga de retención a largo plazo.
-Recuperación de 90 días:: Úsalo para cargas de trabajo reguladas o críticas para el negocio que requieren puntos de recuperación intradía granulares y tres meses de retención histórica.
+Predeterminado:: Úsalo para cargas de trabajo estándar que requieren puntos de recuperación a corto plazo sin la sobrecarga de retención a largo plazo.
+3 meses-cada hora:: Úsalo para cargas de trabajo reguladas o críticas para el negocio que requieren puntos de recuperación intradía granulares y una retención histórica de tres meses.
 

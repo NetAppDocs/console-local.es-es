@@ -22,10 +22,10 @@ NOTE: Esta documentación sobre cómo conectar un modelo de lenguaje grande (LLM
 .Roles de acceso necesarios
 Superadministrador o administrador de la organización. link:reference-iam-predefined-roles.html["Conoce los roles de acceso"].
 
-Después de la configuración, los usuarios abren el asistente de la consola desde el panel de control y eligen un modo de acceso:
+Una vez completada la configuración, los usuarios abren el asistente de NetApp Console desde el panel de control y eligen un modo:
 
-* En el modo *Solo lectura*, el asistente responde a las preguntas y ofrece orientación sin realizar cambios.
-* En el modo *lectura/escritura*, el asistente puede realizar acciones en la infraestructura de almacenamiento. Muestra los detalles para revisión y confirmación antes de cada cambio. Para operaciones asíncronas, como la creación de volúmenes, crea una tarea que los usuarios pueden consultar desde el asistente.
+* En el modo *Solo lectura*, el asistente responde a las preguntas y ofrece orientación sin hacer cambios.
+* En el modo *lectura/escritura*, el asistente puede actuar sobre la infraestructura de almacenamiento. Que pida aprobación antes de hacer un cambio depende del nivel de autonomía seleccionado para cada función. En el caso de las operaciones asíncronas, como la creación de volúmenes, crea una tarea que los usuarios pueden consultar desde el asistente. link:task-console-asst-use.html#console-assistant-capabilities["Descubre cómo elegir qué opción seleccionar cuando el asistente de NetApp Console te lo pregunte antes de actuar"].
 
 
 Para conectar tu LLM, selecciona una ruta de proveedor, introduce los datos del endpoint y la clave de API, y luego selecciona un modelo en *Administración > Herramientas de IA*. Las acciones del asistente se mantienen dentro de tus políticas de almacenamiento y los controles de acceso basados en roles.
@@ -54,7 +54,6 @@ link:reference-llm-supported-models.html["Infórmate sobre los proveedores y mod
 Habilita las funciones del asistente mediante una configuración de proveedor validada, manteniendo al mismo tiempo el control administrativo sobre las credenciales de los endpoints.
 
 .Pasos
-. Inicia sesión en la consola local de NetApp Console.
 . Selecciona *Administración > Herramientas de IA*.
 . Selecciona el menú y, a continuación, selecciona *Editar*.
 . En *Tipo de proveedor*, selecciona un tipo de proveedor.
@@ -72,9 +71,6 @@ link:concept-llm-integration.html["Infórmate sobre la integración de LLM en la
 . En el campo *Clave API*, pega la clave API de la ruta del proveedor que hayas seleccionado.
 . Selecciona un modelo de la lista.
 . Revisa la configuración y, a continuación, selecciona *Guardar*.
-+
-Comprueba el tipo de proveedor, la URL del endpoint, la clave de API y el modelo seleccionado antes de guardar la configuración.
-
 
 
 
@@ -85,8 +81,8 @@ Comprueba el tipo de proveedor, la URL del endpoint, la clave de API y el modelo
 Confirma la disponibilidad del asistente y el comportamiento de las aprobaciones para que los usuarios puedan confiar en la integración configurada para las operaciones reguladas.
 
 .Pasos
-. Abre el *Console assistant* en modo *Read only* y ejecuta una consulta básica.
-. Abre el *Console assistant* en modo *read/write* y confirma que las acciones que cambian el almacenamiento requieren la confirmación del usuario antes de ejecutarse.
+. Abre el *Console assistant* en modo *solo lectura* y ejecuta una consulta básica.
+. Cambia al modo *Lectura/escritura*, configura *Gestionar almacenamiento* en *Preguntar* y comprueba que el asistente te pida permiso antes de modificar el almacenamiento.
 . Comprueba que los usuarios que necesitan flujos de trabajo de acciones dispongan de los controles de acceso basados en roles necesarios.
 
 

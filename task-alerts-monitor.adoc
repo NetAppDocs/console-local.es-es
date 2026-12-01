@@ -16,7 +16,7 @@ summary: Consulta las alertas activas en toda tu organización o para una flota 
 [role="lead"]
 Supervisa e investiga las alertas en la implementación local de NetApp Console para mantener tu almacenamiento en buen estado y minimizar las interrupciones.
 
-Consulta las alertas activas en toda tu organización o en una flota concreta, priorízalas según su gravedad y el área de impacto, e investiga las causas fundamentales para que puedas resolver los problemas antes de que se agraven. Cuando una alerta incluye una acción recomendada o la opción Fix It, puedes pasar directamente de la investigación a la corrección.
+Consulta las alertas activas en toda tu organización o en una flota concreta, priorízalas según su gravedad y el área de impacto, e investiga las causas fundamentales para poder resolver los problemas antes de que se agraven. Cuando una alerta incluye *Review and fix*, puedes pasar directamente de la investigación a la corrección.
 
 .Rol de acceso requerido
 Todos los roles. Las alertas solo se muestran para los recursos que estás autorizado a ver. Si no ves un recurso en la lista de recursos disponibles, no tienes permiso para ver sus alertas. link:reference-iam-predefined-roles.html["Conoce los roles de acceso"].
@@ -36,9 +36,12 @@ NOTE: También puedes configurar reglas de notificación para recibir alertas po
 [[available-alerts]]
 == Alertas disponibles
 
-NetApp Console la implementación local admite alertas para ONTAP y NetApp Backup and Recovery.
+NetApp Console local admite alertas para ONTAP, E-Series, StorageGRID y NetApp Backup and Recovery.
 
 * link:reference-ontap-alerts.html["Conoce las alertas de ONTAP en la implementación local de NetApp Console"]
+* link:reference-e-series-alerts.html["Más información sobre las alertas de E-Series en la implementación local de NetApp Console"]
+* link:reference-storagegrid-alerts.html["Más información sobre las alertas de StorageGRID en la implementación local de NetApp Console"]
+* link:reference-vm-alerts.html["Más información sobre las alertas de VM de la implementación local de NetApp Console"]
 * link:https://docs.netapp.com/us-en/data-services-backup-recovery/reference-audit-actions.html["Obtén más información sobre las alertas de NetApp Backup and Recovery."^]
 
 
@@ -47,7 +50,7 @@ NetApp Console la implementación local admite alertas para ONTAP y NetApp Backu
 [[view-the-alerts-dashboard]]
 == Ver el panel de alertas
 
-Utiliza el panel de alertas para obtener una visión general rápida de la actividad actual de alertas en el ámbito que seleccionaste. El panel resume las alertas activas por gravedad y área de impacto, e incluye un gráfico que muestra la distribución de las alertas en las últimas 24 horas para que puedas detectar tendencias rápidamente.
+Utiliza el panel de alertas para obtener una visión general rápida de la actividad actual de alertas en el ámbito que hayas seleccionado. El panel resume las alertas activas por gravedad y área de impacto, y el gráfico *Tendencia de las alertas críticas en las últimas 24 horas* muestra cómo han variado las alertas críticas, lo que te permite detectar tendencias rápidamente.
 
 Puedes filtrar el panel de control para centrarte en las alertas críticas o en las alertas de un área de impacto específica.
 
@@ -127,7 +130,7 @@ Al investigar una alerta de ONTAP, también puedes acceder directamente a la int
 ** Una flota concreta para ver solo las alertas de esa flota
 
 
-. En cualquiera de las dos pestañas, selecciona el nombre de la alerta que quieras analizar para ver sus detalles.
+. En la pestaña *Alertas*, selecciona el nombre de la alerta. En la pestaña *Estado del sistema*, selecciona *Ver alertas* para el sistema y, a continuación, selecciona el nombre de la alerta.
 +
 image:screenshot-alerts-investigate.png["Ver detalles de la alerta"]
 
@@ -142,7 +145,7 @@ image:screenshot-alerts-details.png["Ver los detalles de la alerta y navegar a S
 [[remediate-an-alert]]
 == Resolver una alerta
 
-Cuando una alerta incluya una acción recomendada o la opción Fix It, utilízala para pasar de la investigación a la corrección sin salir de los detalles de la alerta.
+Cuando una alerta incluya la opción *Revisar y corregir*, utilízala para pasar de la fase de investigación a la de corrección sin salir de los detalles de la alerta.
 
 .Pasos
 . Selecciona *Salud > Alertas > Resumen*.
@@ -153,11 +156,26 @@ Cuando una alerta incluya una acción recomendada o la opción Fix It, utilízal
 
 
 . Selecciona la alerta que quieras solucionar.
-. Revisa los detalles de la alerta y, a continuación, selecciona la acción recomendada o la opción *Solucionar* si está disponible.
-. Sigue los pasos indicados para aplicar la solución y luego vuelve a los detalles de la alerta para confirmar el estado de la alerta.
+. Revisa los detalles de la alerta y luego selecciona *Revisar y corregir* si está disponible.
+. Revisa la acción propuesta y, a continuación, selecciona *Remediate*. Vuelve a los detalles de la alerta para confirmar el estado de la alerta.
 
 
 Si la acción resuelve el problema, la alerta ya no aparece como activa para ese ámbito. Si la alerta sigue activa, revisa de nuevo los detalles de la alerta y continúa la investigación.
+
+
+
+[[apply-bulk-remediation-to-grouped-alerts]]
+== Aplicar remediación masiva a las alertas agrupadas
+
+Corrige la misma alerta en varios objetos a la vez para aplicar la acción una sola vez.
+
+.Pasos
+. Selecciona *Estado > Alertas > Alertas subsanables*.
+. Expande un grupo de alertas y, a continuación, selecciona *Revisar y corregir*.
+. Selecciona los objetos que quieras incluir y, a continuación, selecciona *Continuar*.
+. Completa todos los campos que muestre la acción propuesta. Por ejemplo, en *Cambiar el tamaño del volumen*, introduce un *Nuevo tamaño* mayor que el actual, que se aplicará a todos los objetos seleccionados.
+. Selecciona *Remediate*.
+
 
 
 
@@ -178,8 +196,8 @@ Al investigar una alerta de ONTAP, también puedes acceder directamente a la int
 ** Una flota concreta para ver solo las alertas de esa flota
 
 
-. Selecciona la pestaña *Estado de los sistemas* para ver la lista completa de alertas activas para el ámbito seleccionado.
-. En cualquiera de las dos pestañas, selecciona el nombre de la alerta que quieras analizar para ver sus detalles.
+. Selecciona la pestaña *Alertas*.
+. Selecciona el nombre de la alerta que deseas investigar.
 +
 image:screenshot-alerts-investigate.png["Ver detalles de la alerta"]
 

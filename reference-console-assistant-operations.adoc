@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: reference-console-assistant-operations.html 
 keywords: Console assistant, AI-assisted management, agentic operations, metrics, storage provisioning, ONTAP management, netapp console local 
-summary: Revisa las categorías de operaciones orientadas al cliente que admite el asistente de la consola en una implementación local de NetApp Console. 
+summary: Revisa las operaciones de almacenamiento, métricas, alertas y ONTAP que admite el asistente de Console en la implementación local de NetApp Console. 
 ---
 = Operaciones admitidas del asistente de la consola en la implementación local de NetApp Console
 :hardbreaks:
@@ -16,7 +16,7 @@ summary: Revisa las categorías de operaciones orientadas al cliente que admite 
 [role="lead"]
 Utiliza el asistente de la consola en la implementación local de NetApp Console para hacer preguntas en lenguaje natural y realizar operaciones de almacenamiento seleccionadas. Las operaciones disponibles dependen del rol de acceso que tengas asignado. NOTA: Esta documentación sobre cómo conectar un LLM al asistente de la consola para habilitar funciones de IA se proporciona como una vista previa tecnológica. Con esta vista previa, NetApp se reserva el derecho de modificar los detalles de la oferta, el contenido y el cronograma antes de la disponibilidad general.
 
-Utiliza el asistente de la Console en modo *Solo lectura* para realizar consultas y análisis sin modificar la infraestructura. Utiliza el modo *Lectura/escritura* para las operaciones compatibles que pueden cambiar el almacenamiento o los sistemas ONTAP. El asistente muestra el cambio propuesto y solicita confirmación antes de ejecutar una operación de escritura.
+Utiliza el asistente de NetApp Console en modo *Solo lectura* para consultas y análisis sin modificar la infraestructura. Utiliza el modo *Lectura/escritura* para las operaciones compatibles que pueden modificar el almacenamiento o los sistemas ONTAP. El nivel de autonomía que selecciones para cada función determina si el asistente te pide tu aprobación antes de actuar. link:task-console-asst-use.html#console-assistant-capabilities["Descubre cómo elegir qué opción seleccionar cuando el asistente de NetApp Console te lo pregunte antes de actuar"].
 
 
 
@@ -36,15 +36,15 @@ El asistente de la consola admite las siguientes categorías de operaciones. Las
 | Métricas y análisis | Solo lectura | Analiza la capacidad admitida, el rendimiento y otras métricas dentro del ámbito que te esté permitido. 
 
 
-| Aprovisionamiento de almacenamiento | Lectura/escritura | Planifica y aprovisiona los volúmenes o LUN compatibles después de revisar y confirmar la operación propuesta. 
+| Investigación de alertas | Solo lectura | Analiza las alertas activas e identifica cuáles requieren atención dentro de tu ámbito de competencia. 
 
 
-| Investigación y resolución de alertas | Solo lectura o lectura/escritura | Analiza las alertas activas y revisa las acciones de remediación compatibles antes de que cambien el almacenamiento. 
+| Aprovisionamiento de almacenamiento | Solo lectura o lectura/escritura | Obtén una recomendación de asignación en modo *Solo lectura*. Aprovisiona volúmenes, LUN o recursos compartidos CIFS/SMB compatibles en modo *Lectura/escritura*. La aprobación depende del nivel Manage storage. 
 
 
 | Gestión de ONTAP | Solo lectura o lectura/escritura | Ver o realizar las operaciones de gestión compatibles en los sistemas asociados a NetApp Console. 
 |===
-Utiliza los roles que se te hayan asignado y el ámbito de la organización, la carpeta o la flota para determinar a qué sistemas y cargas de trabajo puede acceder el asistente. El asistente no elude los controles de acceso de la implementación local de Console.
+Utiliza los roles que se te hayan asignado y el ámbito de la organización, la carpeta o la flota para determinar a qué sistemas y cargas de trabajo puede acceder el asistente. El asistente no elude los controles de acceso de la implementación local de Console. link:reference-iam-predefined-roles.html["Conoce los roles de acceso para la implementación local de NetApp Console"].
 
 
 
@@ -53,29 +53,25 @@ Utiliza los roles que se te hayan asignado y el ámbito de la organización, la 
 
 Plantea preguntas de solo lectura sobre la capacidad de almacenamiento admitida, el rendimiento y otras métricas de los recursos dentro del ámbito que te está permitido. Incluye el recurso, la métrica y el periodo de tiempo cuando esos detalles sean relevantes para tu pregunta.
 
-El asistente devuelve un análisis y no modifica el almacenamiento en modo *Solo lectura*.
+El asistente devuelve un análisis y no modifica el almacenamiento en modo *solo lectura*.
 
 Utiliza el asistente de la consola para formular preguntas en lenguaje natural y realizar análisis a grandes rasgos de los recursos dentro de tu ámbito de acceso autorizado. Utiliza Workload Analyzer cuando necesites un análisis detallado y temporal de un volumen concreto, que incluya la latencia, el rendimiento, la utilización de recursos, la capacidad, los eventos y las previsiones. link:concept-workload-analyzer.html["Conoce Workload Analyzer."]
+
+
+
+[[alert-investigation]]
+== Investigación de alertas
+
+Pide al asistente que investigue las alertas activas de los recursos dentro de tu ámbito permitido. El asistente devuelve un análisis y no cambia el almacenamiento en modo *Read-only*.
 
 
 
 [[storage-provisioning]]
 == Aprovisionamiento de almacenamiento
 
-Describe la carga de trabajo y sus requisitos de almacenamiento en lenguaje natural. El asistente puede recomendar una clase de almacenamiento y una ubicación, identificar los datos que faltan y presentar un plan de aprovisionamiento de almacenamiento para su revisión.
+Describe la carga de trabajo y sus requisitos de almacenamiento en lenguaje natural. El asistente puede recomendarte una flota y una ubicación del sistema.
 
-Una vez que apruebes el plan, el asistente aprovisiona la operación de volumen o LUN compatible dentro de los permisos de tu rol y las políticas de clase de almacenamiento. link:task-provisioning-agentic.html["Descubre cómo realizar el aprovisionamiento de almacenamiento con flujos de trabajo asistidos por IA"].
-
-
-
-[[alert-investigation-and-remediation]]
-== Investigación y resolución de alertas
-
-Pide al asistente que investigue una alerta activa. Analiza la alerta y puede sugerir una acción de remediación. Cuando una acción de remediación compatible cambia el almacenamiento, el asistente presenta la acción para revisión y requiere confirmación antes de ejecutarla.
-
-Revisa los detalles de la corrección propuesta y confirma la acción antes de que el asistente cambie el almacenamiento.
-
-link:reference-alert-remediation.html["Conoce las acciones de remediación de alertas."]
+Cuando la opción *Gestionar almacenamiento* esté configurada en *Preguntar*, aprueba el plan antes de que el asistente aprovisione el volumen, el LUN o el recurso compartido. Cuando la opción *Gestionar almacenamiento* esté configurada en *Permitir*, el asistente lo aprovisionará sin pedir aprobación. La operación se ajusta a los permisos de tu rol y a las políticas de clase de almacenamiento. link:task-provisioning-agentic.html["Descubre cómo realizar el aprovisionamiento de almacenamiento con flujos de trabajo asistidos por IA"].
 
 
 
@@ -84,23 +80,9 @@ link:reference-alert-remediation.html["Conoce las acciones de remediación de al
 
 Solicita una operación de gestión compatible para un sistema ONTAP registrado utilizando lenguaje natural. Identifica el clúster de destino, la máquina virtual de almacenamiento (SVM) o el recurso cuando lo conozcas para que el asistente pueda usar el contexto correcto.
 
-Comprueba si tu solicitud solo lee información o si modifica un sistema ONTAP y, luego, confirma cualquier operación de escritura propuesta. El conjunto de operaciones disponibles depende de la versión de la implementación local de NetApp Console y de los permisos asignados a tu cuenta.
+Comprueba si tu solicitud solo lee información o modifica un sistema ONTAP. Cuando *Gestionar almacenamiento* esté configurado en *Preguntar*, confirma la operación de escritura propuesta antes de que el asistente modifique el sistema. Cuando *Gestionar almacenamiento* esté configurado en *Permitir*, el asistente realiza el cambio sin preguntar. El conjunto de operaciones disponibles depende de la versión de la implementación local de NetApp Console y de los permisos asignados a tu cuenta.
 
 link:task-console-asst-use.html["Descubre cómo utilizar el asistente de la Console."]
-
-
-
-[[permissions-and-scope]]
-== Permisos y alcance
-
-El asistente utiliza los permisos y el ámbito de recursos del usuario que ha iniciado sesión. El ámbito de organización, carpeta o flota asignado determina a qué sistemas y cargas de trabajo puede acceder el asistente.
-
-* Tu rol determina qué recursos y operaciones puedes ver o modificar.
-* Las políticas de clase de almacenamiento limitan el aprovisionamiento de almacenamiento asistido por IA.
-* El asistente no elude los controles de acceso de la implementación local de Console.
-
-
-link:reference-iam-predefined-roles.html["Conoce los roles de acceso para la implementación local de NetApp Console"].
 
 
 
@@ -116,5 +98,6 @@ Pregunta al asistente por el estado de una operación de escritura compatible qu
 
 * link:concept-llm-integration.html["Infórmate sobre la integración de LLM en la implementación local de NetApp Console"]
 * link:task-console-asst-use.html["Usa el asistente de NetApp Console"]
+* link:task-audit-console-activity.html#review-console-assistant-workflows["Revisa los flujos de trabajo del asistente de NetApp Console en la página «Auditoría»"]
 * link:reference-llm-supported-models.html["Proveedores y modelos de LLM compatibles"]
 

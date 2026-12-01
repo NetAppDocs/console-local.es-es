@@ -1,0 +1,185 @@
+---
+sidebar: sidebar 
+permalink: reference-storagegrid-alerts.html 
+keywords: StorageGRID alerts, alert categories, capacity, certificate expiration, netapp console local 
+summary: Referencia de las alertas de StorageGRID supervisadas en la implementación local de NetApp Console, organizadas por categoría de impacto. 
+---
+= Referencia de alertas de StorageGRID en la implementación local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Esta referencia enumera las alertas de StorageGRID que supervisa la implementación local de NetApp Console para detectar condiciones clave de estado, organizadas por área de impacto.
+
+Las secciones siguientes agrupan las alertas por área de impacto y ordenan cada tabla alfabéticamente por nombre de alerta.
+
+
+
+[[capacity-alerts]]
+== Alertas de capacidad
+
+Estas alertas indican que StorageGRID tiene poco espacio de almacenamiento, poca memoria en los nodos o ha alcanzado el límite de cuota.
+
+[cols="35,15,50"]
+|===
+| Nombre de la alerta | Gravedad | Descripción 
+
+
+| Capacidad insuficiente del dispositivo de backup de la caché del appliance | Advertencia | La capacidad del dispositivo de copia de seguridad de la caché es insuficiente. 
+
+
+| Capacidad baja del disco del registro de auditoría | Crítico | El espacio disponible para los registros de auditoría es escaso. Si no se soluciona este problema, las operaciones de S3 podrían fallar. 
+
+
+| Memoria disponible del nodo insuficiente | Crítico | La cantidad de RAM disponible en un nodo es escasa. 
+
+
+| Espacio libre insuficiente en el grupo de almacenamiento | Advertencia | El espacio disponible para almacenar datos de objetos en el nodo de almacenamiento es escaso. 
+
+
+| Memoria instalada del nodo insuficiente | Crítico | La cantidad de memoria instalada en un nodo es baja. 
+
+
+| Almacenamiento reducido de metadatos | Crítico | El espacio disponible para almacenar los metadatos de los objetos es escaso. 
+
+
+| Baja capacidad de disco según las métricas | Crítico | El espacio disponible para la base de datos de métricas es escaso. 
+
+
+| Almacenamiento de datos de objetos bajo | Advertencia | El espacio disponible para almacenar datos de objetos es escaso. 
+
+
+| Capacidad insuficiente del disco raíz | Crítico | El espacio disponible en el disco raíz es escaso. 
+
+
+| Baja capacidad de datos del sistema | Crítico | El espacio disponible en /var/local es escaso. Si no se soluciona este problema, las operaciones de S3 podrían fallar. 
+
+
+| Capacidad baja de solicitudes pendientes de Platform Services | Crítico | El número de solicitudes pendientes de Platform Services se está acercando al límite de capacidad. 
+
+
+| Uso de cuota de inquilino alto | Crítico | Se está utilizando un alto porcentaje del espacio de la cuota. Esta regla está desactivada por defecto porque podría generar demasiadas notificaciones. 
+|===
+
+
+[[performance-alerts]]
+== Alertas de rendimiento
+
+Estas alertas indican que un servicio o un disco de StorageGRID está sobrecargado, o que la tasa de escaneo de ILM o el número de conexiones TCP están fuera del rango esperado.
+
+[cols="35,15,50"]
+|===
+| Nombre de la alerta | Gravedad | Descripción 
+
+
+| Las compactaciones de Cassandra están sobrecargadas | Advertencia | El proceso de compactación de Cassandra está sobrecargado. 
+
+
+| Servicio Chunk con un elevado número de goroutines | Advertencia | El servicio «chunk» tiene un número inusualmente alto de goroutines, lo que podría indicar un interbloqueo o una fuga de recursos. 
+
+
+| La E/S de disco es muy lenta | Crítico | Una E/S de disco muy lenta podría estar afectando el rendimiento del grid. 
+
+
+| Velocidad de exploración del ILM baja | Crítico | La velocidad de escaneo del ILM está configurada en menos de 100 objetos/segundo. 
+
+
+| Uso de la conexión TCP | Crítico | El número de conexiones TCP en este nodo se está acercando al número máximo que se puede rastrear. 
+|===
+
+
+[[security-alerts]]
+== Alertas de seguridad
+
+Estas alertas indican que hay que revisar un certificado, una clave o una configuración de acceso en StorageGRID.
+
+[cols="35,15,50"]
+|===
+| Nombre de la alerta | Gravedad | Descripción 
+
+
+| Caducidad del certificado de la CA del proxy de administración | Crítico | Uno o más certificados en el paquete de CA del servidor proxy de administración están a punto de caducar. 
+
+
+| Error de arranque seguro UEFI del appliance | Crítico | Un dispositivo no se ha iniciado de forma segura. 
+
+
+| Caducidad del certificado de cliente | Crítico | Uno o más certificados de cliente están a punto de caducar. 
+
+
+| Caducidad del certificado global del servidor para S3 | Crítico | El certificado global del servidor de S3 está a punto de caducar. 
+
+
+| Caducidad del certificado de federación de grid | Crítico | Uno o más certificados de la federación de grid están a punto de caducar. 
+
+
+| Caducidad del certificado del endpoint del balanceador de carga | Crítico | Uno o más certificados de los endpoints del balanceador de carga están a punto de expirar. 
+
+
+| Caducidad del certificado del servidor para la interfaz de gestión | Crítico | El certificado del servidor utilizado para la interfaz de administración está a punto de caducar. 
+
+
+| Caducidad del certificado de CA de syslog externo | Crítico | El certificado de la autoridad de certificación (CA) utilizado para firmar el certificado del servidor syslog externo está a punto de caducar. 
+
+
+| Caducidad del certificado del cliente externo de syslog | Crítico | El certificado de cliente de un servidor syslog externo está a punto de caducar. 
+
+
+| Caducidad del certificado del servidor syslog externo | Crítico | El certificado del servidor que presenta el servidor syslog externo está a punto de caducar. 
+
+
+| Error en la configuración del cortafuegos | Crítico | No se pudo aplicar la configuración del cortafuegos. 
+
+
+| Caducidad de la certificación de la entidad final de IAM Roles Anywhere | Crítico | El certificado de entidad final de IAM Roles Anywhere está a punto de caducar. 
+
+
+| Error de sincronización de la federación de identidades | Advertencia | No se pueden sincronizar los grupos y usuarios federados desde la fuente de identidades. 
+
+
+| Error de sincronización de la federación de identidades de un inquilino | Advertencia | No se pueden sincronizar los grupos y usuarios federados desde la fuente de identidades configurada por un inquilino. 
+
+
+| Caducidad del certificado CA de KMS | Crítico | El certificado de la autoridad de certificación (CA) utilizado para firmar el certificado del servidor de gestión de claves (KMS) está a punto de caducar. 
+
+
+| Caducidad del certificado de cliente KMS | Crítico | El certificado de cliente de un servidor de gestión de claves está a punto de caducar. 
+
+
+| No se ha podido cargar la configuración de KMS | Crítico | La configuración del servidor de gestión de claves existe pero no se pudo cargar. 
+
+
+| Error de conectividad con KMS | Crítico | Un nodo de dispositivo no pudo conectarse al servidor de gestión de claves de su sitio. 
+
+
+| No se ha encontrado el nombre de la clave de cifrado de KMS | Crítico | El servidor de gestión de claves configurado no tiene una clave de cifrado que coincida con el nombre proporcionado. 
+
+
+| Error en la rotación de la clave de cifrado de KMS | Crítico | Todos los volúmenes de los dispositivos se descifraron correctamente, pero uno o varios volúmenes no pudieron rotar a la clave más reciente. 
+
+
+| KMS no está configurado | Crítico | No existe ningún servidor de gestión de claves para este sitio. 
+
+
+| La clave KMS no pudo descifrar el volumen de un dispositivo | Crítico | Uno o más volúmenes en un dispositivo con el cifrado por nodo activado no se pudieron descifrar con la clave KMS actual. 
+
+
+| Caducidad del certificado del servidor KMS | Crítico | El certificado del servidor utilizado por el servidor de gestión de claves (KMS) está a punto de caducar. 
+
+
+| Es necesario reiniciar para desactivar FIPS | Advertencia | La política de seguridad no exige el modo FIPS, pero se utilizan módulos FIPS. 
+
+
+| Es necesario reiniciar para habilitar FIPS | Advertencia | La política de seguridad exige el modo FIPS, pero no se están usando módulos FIPS. 
+
+
+| Acceso externo por SSH habilitado | Advertencia | El acceso externo por SSH lleva más de 24 horas activado. 
+
+
+| Se detectó un inicio de sesión por SSH o consola | Advertencia | En las últimas 24 horas, un usuario ha iniciado sesión con Web Console o SSH. 
+|===

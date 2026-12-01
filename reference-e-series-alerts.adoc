@@ -1,0 +1,249 @@
+---
+sidebar: sidebar 
+permalink: reference-e-series-alerts.html 
+keywords: E-Series alerts, MEL alerts, alert categories, disk pool, drive failure, netapp console local 
+summary: Referencia de las alertas de E-Series supervisadas en la implementación local de NetApp Console, organizadas por categoría de impacto. 
+---
+= Referencia de alertas de E-Series en la implementación local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Esta referencia enumera las alertas de E-Series que supervisa la implementación local de NetApp Console para detectar condiciones clave de estado, organizadas por área de impacto.
+
+Las secciones siguientes agrupan las alertas por área de impacto y ordenan cada tabla alfabéticamente por nombre de alerta.
+
+
+
+[[availability-alerts]]
+== Alertas de disponibilidad
+
+Estas alertas pueden afectar al acceso a la matriz de almacenamiento, a un volumen o a una unidad.
+
+[cols="35,15,50"]
+|===
+| Nombre de la alerta | Gravedad | Descripción 
+
+
+| Omisión genérica | Crítico | Unidad omitida 
+
+
+| Conmutación por error de canal | Crítico | Unidad individual - ruta degradada 
+
+
+| Pérdida de redundancia de Cont | Crítico | Se ha perdido la redundancia del controlador 
+
+
+| Controlador retirado | Crítico | Controlador retirado 
+
+
+| El puerto Wide del controlador ha pasado al estado de fallo | Crítico | El puerto principal del controlador ha pasado al estado de fallo. 
+
+
+| DBM Hck Altctl no funcional | Crítico | El controlador alternativo no funciona y se mantiene en reinicio. 
+
+
+| Cajón abierto o retirado | Crítico | El cajón está abierto o se ha extraído 
+
+
+| Fallo de unidad | Crítico | Fallo de unidad 
+
+
+| Se ha quitado una unidad del grupo de volúmenes o una hot spare en uso | Crítico | Se retiró la unidad asignada o la unidad hot spare en uso 
+
+
+| La unidad no responde | Crítico | La unidad falló: no responde al inicio de la jornada. 
+
+
+| Pérdida de redundancia de la unidad | Crítico | Se perdió la redundancia de la ruta de la unidad 
+
+
+| Fallo del chasis | Crítico | El componente de la bandeja de la unidad falló o se retiró. 
+
+
+| Bypass de ESM Drv | Crítico | Puerto de la unidad omitido - Se superaron los umbrales de error. 
+
+
+| Se han detectado reinicios excesivos | Crítico | Se produjeron reinicios excesivos (excepciones) en el controlador. 
+
+
+| Se ha perdido la redundancia de la conexión del host | Crítico | Se ha detectado una pérdida de redundancia en la conexión del lado del host 
+
+
+| La línea falló | Crítico | Ha fallado un componente de la bandeja de controladora. 
+
+
+| Falta una línea | Crítico | Se retiró el componente de la bandeja de la controladora 
+
+
+| LUN inactivo | Crítico | Fallo del volumen 
+
+
+| Falta el bloqueo de unidad | Crítico | El controlador está bloqueado porque faltan demasiadas unidades. 
+
+
+| Fallo de la fuente de alimentación | Crítico | La fuente de alimentación falló. 
+
+
+| Fuente de alimentación sin entrada de energía | Crítico | La fuente de alimentación no recibe corriente. 
+
+
+| Fallo del sensor de temperatura | Crítico | Se superó la temperatura máxima. 
+
+
+| Falta el sensor de temperatura | Crítico | Sensor de temperatura retirado 
+
+
+| Aviso del sensor de temperatura | Crítico | Se superó la temperatura nominal. 
+
+
+| Pérdida de redundancia de la bandeja | Crítico | Se ha perdido la redundancia de ruta de la bandeja de unidades 
+
+
+| Alerta de transferencia de volumen | Crítico | El volumen no se encuentra en la ruta preferida debido a una conmutación por error de AVT/RDAC 
+
+
+| Grupo de volúmenes incompleto | Crítico | Componente incompleto 
+
+
+| Falta el grupo de volúmenes | Crítico | Falta un componente. 
+|===
+
+
+[[capacity-alerts]]
+== Alertas de capacidad
+
+Estas alertas indican que un grupo de discos tiene poca capacidad libre o pocas unidades reservadas.
+
+[cols="35,15,50"]
+|===
+| Nombre de la alerta | Gravedad | Descripción 
+
+
+| Se ha agotado la capacidad del grupo de discos | Crítico | Se ha agotado toda la capacidad libre del grupo de discos. 
+
+
+| Memoria insuficiente en el grupo de discos | Crítico | La configuración del grupo de discos no dispone de memoria suficiente. 
+
+
+| Reconstrucción del grupo de discos: el número de unidades reservadas está por debajo del umbral | Crítico | El número de unidades reservadas para la reconstrucción del grupo de discos está por debajo del umbral. 
+
+
+| Utilización del grupo de discos crítica | Crítico | La utilización del grupo de discos ha superado el umbral crítico. 
+
+
+| Advertencia sobre la utilización del grupo de discos | Crítico | La utilización del grupo de discos ha superado el umbral de advertencia. 
+|===
+
+
+[[configuration-alerts]]
+== Alertas de configuración
+
+Estas alertas indican que hay una unidad, una batería, un pool o una configuración de host que la cabina de almacenamiento no acepta.
+
+[cols="35,15,50"]
+|===
+| Nombre de la alerta | Gravedad | Descripción 
+
+
+| Configuración de tipo de unidad incorrecto | Crítico | Se reemplazó la unidad con error por una unidad del tipo incorrecto 
+
+
+| Error de formateo rápido de la unidad | Crítico | Error al formatear rápidamente la unidad. 
+
+
+| Firmware de la unidad no verificado | Advertencia | Se ha detectado una versión anterior del firmware de la unidad 
+
+
+| La tecnología flash de la unidad no es compatible | Crítico | La tecnología flash de la unidad no es compatible con este sistema. Por ejemplo, una unidad NVMe QLC en un sistema que no admite unidades QLC, o una unidad que no sea QLC en un sistema que requiere unidades QLC. 
+
+
+| Alineación incompatible para la unidad de emulación | Crítico | Alineación incompatible para la unidad de emulación 
+
+
+| Unidad incompatible debido a una configuración no válida | Crítico | Unidad incompatible debido a una configuración no válida en la unidad 
+
+
+| Versión de pool no válida | Crítico | Bloqueo debido a una versión no válida del grupo de discos 
+
+
+| Error de configuración multivía | Crítico | Se detectó un error de configuración del controlador multivía del host 
+
+
+| Conflicto de configuración de OCB | Crítico | Hay baterías instaladas, pero el archivo NVSRAM está configurado para no tener baterías 
+
+
+| La unidad física tiene una capacidad no admitida | Crítico | La unidad física tiene una capacidad no admitida. 
+
+
+| Unidad no certificada | Crítico | Se ha detectado una unidad no certificada 
+
+
+| Tamaño de sector incorrecto | Crítico | La unidad tiene un tamaño de bloque incorrecto. 
+|===
+
+
+[[performance-alerts]]
+== Alertas de rendimiento
+
+Estas alertas indican que la caché SSD no puede funcionar tal y como está configurada.
+
+[cols="35,15,50"]
+|===
+| Nombre de la alerta | Gravedad | Descripción 
+
+
+| Error de caché SSD: discrepancia en el tamaño de la caché | Crítico | La caché SSD falló por una discrepancia en el tamaño de la caché entre los dos controladores. 
+
+
+| Unidades no óptimas de caché SSD | Crítico | La caché SSD tiene unidades asociadas que no son óptimas. 
+|===
+
+
+[[protection-alerts]]
+== Alertas de protección
+
+Estas alertas indican un problema con la batería, la caché o la unidad que puede afectar a la protección de datos.
+
+[cols="35,15,50"]
+|===
+| Nombre de la alerta | Gravedad | Descripción 
+
+
+| Batería ausente | Crítico | Falta la batería 
+
+
+| BBU sobrecalentada | Crítico | La unidad de respaldo de batería se ha sobrecalentado. 
+
+
+| Fallo de la batería de la caché | Crítico | Ha fallado la batería de la caché del controlador. 
+
+
+| Copiar y luego fallar sin repuesto | Crítico | Esperando a que el destino de copia apto inicie la copia de unidad 
+
+
+| Caché sucia no vaciada en el único controlador activo | Crítico | La caché sucia no se vació en el único controlador activo 
+
+
+| Unidad PFA 2 | Crítico | Fallo inminente de unidad detectado por la unidad 
+
+
+| Capacidad de aprendizaje insuficiente | Crítico | Capacidad aprendida de la batería insuficiente 
+
+
+| Unidad PI bloqueada | Crítico | Se ha bloqueado la unidad Data assurance. 
+
+
+| La reconfiguración falló | Crítico | No se pudo modificar el volumen. 
+
+
+| Synth Drv PFA | Crítico | El controlador ha detectado un fallo de unidad inminente 
+
+
+| Almacenamiento en caché de escritura diferida desactivado de forma forzada | Crítico | Caché de escritura diferida desactivada por la fuerza 
+|===

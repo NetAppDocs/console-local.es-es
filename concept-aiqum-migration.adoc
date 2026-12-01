@@ -1,0 +1,173 @@
+---
+sidebar: sidebar 
+permalink: concept-aiqum-migration.html 
+keywords: Active IQ Unified Manager, AIQUM, migration, NCL, clusters, users, roles, directory server, email server, performance service levels, performance policies, storage classes, fleet, validation, historical data 
+summary: Decide qué recursos de Active IQ Unified Manager quieres trasladar a una implementación local de NetApp Console y planifica qué no importa la migración. 
+---
+= Planifica tu migración de Active IQ Unified Manager a una implementación local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Decide qué recursos quieres transferir desde Active IQ Unified Manager (Unified Manager) a una implementación local de NetApp Console y planifica los elementos que la migración no importa.
+
+
+
+[[requirements-and-limits-for-a-unified-manager-migration]]
+== Requisitos y limitaciones para una migración de Unified Manager
+
+* Un usuario que tenga el rol de Super admin o de administrador de operaciones de NetApp Console puede ejecutar una migración. link:task-aiqum-migrate-console.html#before-you-begin["Descubre cómo conseguir el rol que necesitas"].
+* La implementación local de NetApp Console admite la migración desde Unified Manager 9.13 o posterior, así como la migración de clústeres que ejecutan ONTAP 9.12 o posterior.
+
+
+
+
+[[resources-you-can-migrate-from-active-iq-unified-manager]]
+== Recursos que puedes migrar desde Active IQ Unified Manager
+
+El asistente de migración detecta los siguientes recursos de Unified Manager y te permite elegir cuáles deseas importar:
+
+[cols="1,3"]
+|===
+| Recurso | Cómo lo importa la implementación local de NetApp Console 
+
+
+| Clústeres | La implementación local desde NetApp Console añade los clústeres que selecciones a una flota llamada *Unified Manager Fleet*. Debes proporcionar las credenciales de administrador de ONTAP para cada clúster. 
+
+
+| Usuarios locales | La implementación local de NetApp Console importa los usuarios que selecciones y asigna a cada usuario un rol. 
+
+
+| Usuarios remotos | La implementación local de NetApp Console importa los usuarios que selecciones y asigna un rol a cada uno. Los usuarios remotos inician sesión con el servidor de directorio. 
+
+
+| Servidor de directorios | Puedes elegir migrar el servidor de directorio de Unified Manager o no migrarlo. La implementación local de NetApp Console utiliza el servidor de directorio para el inicio de sesión de usuarios remotos. La implementación local de NetApp Console solo migra un servidor de Active Directory habilitado. 
+
+
+| Servidor de correo electrónico | Puedes optar por usar el servidor de correo electrónico que ya está configurado en la implementación local de NetApp Console o por migrar el servidor de correo electrónico de Unified Manager. La implementación local de NetApp Console usa el servidor de correo electrónico para invitar a usuarios locales y enviar notificaciones. 
+
+
+| Niveles de servicio de rendimiento | La implementación local de NetApp Console importa cada nivel de servicio de rendimiento personalizado que selecciones como política de rendimiento y crea una clase de almacenamiento para cada política importada. 
+|===
+Una vez que la migración se complete correctamente, también podrás importar 90 días de datos históricos.
+
+
+
+[[resource-dependencies-in-a-unified-manager-migration]]
+[[resource-dependencies]]
+== Dependencias de recursos en una migración de Unified Manager
+
+Algunos recursos dependen de otros recursos:
+
+* *Usuarios locales*: la implementación local de NetApp Console solo los importa si Unified Manager o la implementación local de NetApp Console tienen un servidor de correo electrónico.
+* *Usuarios remotos*: la implementación local de NetApp Console solo los importa en los siguientes casos:
++
+** La implementación local de NetApp Console no cuenta con un servidor de directorio, y migras el servidor de directorio de Unified Manager.
+** La implementación local de Console ya tiene un servidor de Active Directory con la misma configuración que el servidor de directorio de Unified Manager. La implementación local de Console compara el DN base y la dirección IP para confirmar la coincidencia.
+
+
+* *Servidor de directorio*: si la implementación local de Console ya cuenta con un servidor de directorio, el asistente desactiva la opción de migrar el servidor de directorio de Unified Manager.
+
+
+
+
+[[resources-that-console-local-deployment-does-not-import-from-unified-manager]]
+[[resources-not-imported]]
+== Recursos que la implementación local de NetApp Console no importa desde Unified Manager
+
+La implementación local de NetApp Console no importa todos los recursos detectados. El asistente indica si cada recurso está listo para importarse y explica por qué no lo está.
+
+* *Niveles de servicio de rendimiento definidos por el sistema*: la implementación local de NetApp Console ya incluye políticas de rendimiento definidas por el sistema. Para cada nivel, crea una clase de almacenamiento si aún no existe y asocia tus cargas de trabajo a ella.
+* *Niveles de servicio de rendimiento personalizados que se ajustan a una política de rendimiento existente de la implementación local de NetApp Console*: la implementación local de NetApp Console no importa duplicados.
+* *Niveles de servicio de rendimiento que establecen el máximo de IOPS según el espacio asignado*: la implementación local de NetApp Console no importa estos niveles.
+* *Usuarios que la implementación local de Console no puede importar*:
++
+** Usuarios de la base de datos, usuarios bloqueados, el usuario de mantenimiento y los grupos remotos.
+** Un usuario que ya existe en la implementación local de NetApp Console con la misma dirección de correo electrónico.
+** Un usuario remoto cuando no hay ningún servidor de directorio disponible en Unified Manager o tras la migración.
+** Un usuario local cuando no hay ningún servidor de correo electrónico disponible tras la migración.
+
+
+* *Servidores de directorio OpenLDAP*: la implementación local de NetApp Console solo migra Active Directory.
+* *Otros ajustes de Unified Manager*: la implementación local de NetApp Console solo migra los clústeres, los usuarios, el servidor de directorios, el servidor de correo electrónico y los niveles de servicio de rendimiento. No migra otros ajustes, como la configuración de alertas, los umbrales y las etiquetas.
+
+
+
+
+[[console-local-deployment-roles-for-imported-unified-manager-users]]
+[[user-roles-in-console]]
+== Roles de implementación local de NetApp Console para usuarios importados de Unified Manager
+
+La implementación local de NetApp Console asigna a cada usuario importado un rol según el rol del usuario en Unified Manager:
+
+[cols="1,1,1"]
+|===
+| Rol en Unified Manager | Función en la implementación local de NetApp Console | Ámbito 
+
+
+| Administrador de aplicaciones | Súper administrador | Organización 
+
+
+| Administrador de almacenamiento | Administrador de almacenamiento | Flota 
+
+
+| Operador | Visor de almacenamiento | Flota 
+|===
+En el caso de los roles con alcance de flota, la implementación local de NetApp Console asigna el rol para *Unified Manager Fleet*. La implementación local de NetApp Console no migra los grupos de usuarios.
+
+La implementación local de Console asigna el rol Super admin a todos los Application Administrator. Si tu organización sigue las prácticas de privilegio mínimo, revisa las asignaciones importadas y da a cada usuario un rol más específico si no necesita acceso administrativo completo. link:reference-iam-platform-roles.html#super-admin-roles["Más información sobre los permisos de Super admin"].
+
+
+
+[[migration-statuses-and-next-actions-in-a-unified-manager-migration]]
+== Estados de la migración y próximos pasos en una migración de Unified Manager
+
+El asistente de migración consta de tres pasos: *detectar*, *revisar y validar recursos* y *migrar*. La validación y la migración se ejecutan en segundo plano y pueden tardar varios minutos. Puedes salir del asistente y seguir el progreso en la página *Migrar Active IQ Unified Manager*.
+
+La tabla *Migración* muestra el estado de cada ejecución y la siguiente acción que puedes realizar:
+
+[cols="1,3"]
+|===
+| Estado | Próxima acción 
+
+
+| *Validación fallida* | Selecciona «*Corregir errores*», corrige los errores y vuelve a validar. 
+
+
+| *Migrando* | Espera a que finalice la migración. No necesitas hacer nada. 
+
+
+| *Migrado* | Si lo deseas, selecciona *Importar historial* para importar los datos históricos de los últimos 90 días. 
+
+
+| *Parcialmente migrado*, con un estado de historial de *Fallido* | Selecciona *Historial de importaciones* para volver a intentar la importación. 
+
+
+| *Error* | Selecciona la acción pendiente, *Migrar*, para volver a intentar únicamente los recursos que han fallado. 
+|===
+Si la detección falla y sales del asistente, selecciona *Volver a detectar* para la ejecución.
+
+
+
+[[historical-data-you-can-import-from-unified-manager]]
+[[historical-data-you-can-import]]
+== Datos históricos que puedes importar desde Unified Manager
+
+Una vez que la migración se complete correctamente, podrás importar 90 días de historial de capacidad y rendimiento de los clústeres que hayas migrado, para que los gráficos de la implementación local de NetApp Console muestren tendencias anteriores a la migración.
+
+No puedes importar estos datos directamente desde el asistente. Descarga una herramienta de exportación desde la implementación local de NetApp Console, ejecútala en el host de Unified Manager y carga el archivo que crea.
+
+Ten en cuenta lo siguiente antes de importar datos históricos:
+
+* La implementación local de NetApp Console solo importa datos de los 90 días anteriores. En cuanto al historial de capacidad, importa un punto de datos por cada día de los 30 días más recientes y un punto de datos por cada semana de los 60 días restantes. En cuanto al historial de rendimiento, importa muestras de 5 minutos de los 30 días más recientes y resúmenes por hora de los 60 días restantes.
+* Si Unified Manager no tiene registros de un periodo determinado, los gráficos de la implementación local de NetApp Console muestran un hueco. La implementación local de NetApp Console no rellena los huecos con un valor de cero.
+
+
+link:reference-aiqum-metrics-mapping.html["Descubre qué gráficos muestran el historial importado y qué datos no se conservan"].
+
+link:task-aiqum-migrate-console.html["Descubre cómo migrar de Unified Manager a la implementación local de NetApp Console"].

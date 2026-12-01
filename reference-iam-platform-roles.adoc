@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: reference-iam-platform-roles.html 
-keywords: predefined roles, iam roles, Organization admin, Folder or fleet admin, Super admin, Federation admin, platform roles, role, iam, identity and access management, netapp console local 
-summary: Asigna roles de la plataforma a los usuarios para conceder permisos para gestionar la implementación local de NetApp Console, asignar roles, añadir usuarios y gestionar federaciones. 
+keywords: resource organization, delegated administration, centralized governance, regional autonomy, secure user access, least privilege, Organization admin, Folder or fleet admin, Federation admin, Federation viewer, Super admin, Super viewer, administration roles, platform roles 
+summary: Las funciones de administración en la implementación local de NetApp Console permiten delegar la organización de recursos, el acceso de los miembros y la gestión de los servicios de directorio. 
 ---
-= NetApp roles de acceso a la plataforma de implementación local de NetApp Console
+= Permisos del rol de administrador para la implementación local de NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,34 +14,32 @@ summary: Asigna roles de la plataforma a los usuarios para conceder permisos par
 
 
 [role="lead"]
-Asigna roles de la plataforma a los usuarios para conceder permisos para gestionar la implementación local de la NetApp Console, asignar roles, añadir usuarios, crear flotas y gestionar la autenticación de usuarios.
+Los roles de administrador de la organización, administrador de Folder o de flota, de Federation y Super en la implementación local de NetApp Console delegan la organización de recursos, el acceso de los miembros y la gestión del servicio de directorio.
 
-.Ejemplo de funciones organizativas para una gran empresa multinacional
-XYZ Corporation organiza el acceso al almacenamiento de datos por regiones—América del Norte, Europa y Asia-Pacífico—, proporcionando control regional con supervisión centralizada.
+link:concept-iam-choose-roles.html#platform-role-examples["Descubre cómo elegir los roles de administración"].
 
-El *administrador de la organización* en la implementación local de la Console de XYZ Corporation crea una organización inicial y carpetas independientes para cada región. El *administrador de carpetas o flotas* de cada región organiza las flotas (con los recursos asociados) dentro de la carpeta de la región.
-
-Los administradores regionales con el rol de *Administrador de carpetas o flotas* gestionan activamente sus carpetas añadiendo recursos y usuarios. Estos administradores regionales también pueden añadir, eliminar o renombrar las carpetas y flotas que gestionan. El *Administrador de la organización* hereda los permisos para cualquier recurso nuevo, manteniendo la visibilidad del uso del almacenamiento en toda la organización.
-
-Dentro de la misma organización, a un usuario se le asigna el rol de *Federation admin* para gestionar la federación de la organización con su IdP corporativo. Este usuario puede añadir o eliminar organizaciones federadas, pero no puede gestionar usuarios ni recursos dentro de la organización. El *Organization admin* asigna a un usuario el rol de *Federation viewer* para que compruebe el estado de la federación y vea las organizaciones federadas.
-
-Las siguientes tablas indican las acciones que puede realizar cada rol de la plataforma de implementación local de Console.
+Las siguientes tablas indican las acciones que puede realizar cada uno de estos roles.
 
 
 
-[[organization-administration-roles]]
+[[organization-admin-and-folder-or-fleet-admin-permissions]]
 [[organization-admin-roles]]
-== Funciones de administración de la organización
+== Permisos de administrador de la organización y de administrador de carpeta o flota
+
+Compara las funciones de los administradores de la organización y las de los administradores de carpetas o flotas para decidir quién gestiona toda la organización y quién gestiona únicamente una carpeta o flota asignada.
 
 [cols="2,1,1"]
 |===
-| Tarea | Administrador de la organización | Administrador de carpetas o de flotas 
+| Tarea | [[organization-admin]]Administrador de la organización | [[administrador-de-carpetas-o-de-flota]]Administrador de carpetas o de flota 
 
 
-| Crear, modificar o eliminar sistemas desde la implementación local de la NetApp Console (añadir o descubrir sistemas) | Sí | Sí 
+| Descubrir o modificar sistemas | Sí | Sí 
 
 
-| Crear carpetas y flotas, incluida la eliminación | Sí | No 
+| Eliminar un sistema de una flota o borrarlo definitivamente | Sí | No 
+
+
+| Crear o eliminar carpetas y flotas | Sí | Sí 
 
 
 | Cambiar el nombre de las carpetas y flotas existentes | Sí | Sí 
@@ -69,54 +67,41 @@ Las siguientes tablas indican las acciones que puede realizar cada rol de la pla
 |===
 
 
+[[federation-admin-and-federation-viewer-permissions]]
 [[federation-roles]]
-== Funciones de la federación
+== Permisos de Federation admin y Federation viewer
+
+Compara los permisos de Federation admin y Federation viewer para decidir quién configura las integraciones de servicios de directorio y quién solo puede verlas.
 
 [cols="2,1,1"]
 |===
-| Tarea | Administrador de la federación | Visor de la federación 
+| Tarea | [[federation-admin]]Administrador de la federación | [[federation-viewer]]Visor de la federación 
 
 
-| Crear y actualizar integraciones de servicios de directorio | Sí | No 
+| Crear, actualizar, activar, desactivar o eliminar integraciones de servicios de directorio | Sí | No 
 
 
 | Ver federaciones y sus detalles | Sí | Sí 
 |===
 
 
-[[super-admin-and-viewer-roles]]
+[[super-admin-and-super-viewer-permissions]]
 [[super-admin-roles]]
-== Roles de superadministrador y de visualizador
+== Permisos de superadministrador y de superlector
 
 El rol de *Super admin* ofrece acceso completo para gestionar las funciones de Console, el almacenamiento y los servicios de datos. Este rol es adecuado para quienes supervisan la administración y la gobernanza. Por el contrario, el rol de *Super viewer* ofrece acceso de solo lectura, ideal para auditores o partes interesadas que necesitan visibilidad sin realizar cambios.
 
 Las organizaciones deben utilizar el acceso de *Super admin* con moderación para minimizar los riesgos de seguridad y alinearse con el principio del privilegio mínimo. La mayoría de las organizaciones deberían asignar roles detallados con solo los permisos necesarios para reducir el riesgo y mejorar la auditabilidad.
 
-.Ejemplo de superroles
-ABC Corporation cuenta con un pequeño equipo de cinco personas que utiliza la NetApp Console para servicios de datos y gestión del almacenamiento. En lugar de distribuir múltiples roles, asignan el rol de *Super admin* a dos miembros sénior del equipo, quienes se encargan de todas las tareas administrativas, incluida la gestión de usuarios y la configuración de recursos. A los tres miembros restantes del equipo se les asigna el rol de *Super viewer*, lo que les permite supervisar la salud del almacenamiento y el estado de los servicios de datos sin poder modificar la configuración.
+El rol de *Super admin* incluye todos los permisos de administrador documentados, y el rol de *Super viewer* incluye todos los permisos de visualizador documentados.
 
-[cols="2,1"]
+[cols="1,2"]
 |===
-| Función | Roles heredados 
+| Función | Acceso 
 
 
- a| 
-Súper administrador
- a| 
-* Administrador de la organización
-* Administrador de carpetas o de flotas
-* Superadministrador de backup and recovery
-* Administrador de almacenamiento
+| [[super-admin]]Superadministrador | Incluye todos los permisos del rol de administrador. 
 
 
-
-
- a| 
-Súper visualizador
- a| 
-* Visor de organización
-* Visor de copias de seguridad
-* Visor de almacenamiento
-
-
+| [[super-viewer]]Súper visor | Incluye todos los permisos del rol de visor. 
 |===

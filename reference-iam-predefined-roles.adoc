@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: reference-iam-predefined-roles.html 
-keywords: predefined roles, iam roles, Organization admin, Folder or fleet admin, Super admin, storage roles, analyst roles, backup and recovery roles, role categories, rbac, identity and access management, access roles, netapp console local 
-summary: NetApp Console la gestión de identidades y accesos en la implementación local incluye roles predefinidos que puedes asignar a los miembros de tu organización. 
+keywords: access governance, least privilege, separation of duties, delegated administration, operational oversight, data protection accountability, predefined roles, platform roles, application roles, data service roles, role assignment scope, role permissions 
+summary: Los roles predefinidos en NetApp Console para implementaciones locales otorgan permisos de administración, almacenamiento y servicios de datos en el ámbito de la organización, la carpeta o la flota. 
 ---
-= NetApp roles de acceso para la implementación local de NetApp Console
+= Roles de acceso para la implementación local de NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,106 +14,95 @@ summary: NetApp Console la gestión de identidades y accesos en la implementaci�
 
 
 [role="lead"]
-La gestión de identidades y accesos (IAM) en la implementación local de NetApp Console ofrece roles predefinidos que puedes asignar a los miembros de tu organización en los distintos niveles de la jerarquía de recursos. Antes de asignar estos roles, debes entender los permisos que incluye cada rol. Los roles se clasifican en las siguientes categorías: plataforma, aplicación y servicio de datos.
+Los roles predefinidos en la implementación local de NetApp Console otorgan permisos para la administración y los servicios de almacenamiento y de datos en el ámbito de la organización, la carpeta o la flota.
 
+Para acceder a ese servicio de datos, un miembro necesita el rol de un servicio de datos, como Backup and Recovery, o un rol con permisos más amplios, como Super admin.
 
-
-[[platform-roles]]
-== Funciones de la plataforma
-
-Los roles de la plataforma otorgan permisos de administración de la implementación local de NetApp Console, incluyendo la asignación de roles y la gestión de usuarios. La implementación local de NetApp Console cuenta con varios roles de la plataforma.
+link:concept-iam-choose-roles.html["Aprende a elegir los roles de acceso"].
 
 [cols="1,2"]
 |===
-| Función de la plataforma | Responsabilidades 
-
-
-| link:reference-iam-platform-roles.html#organization-admin-roles["Administrador de la organización"] | Permite a un usuario acceder sin restricciones a todas las flotas y carpetas de una organización, añadir miembros a cualquier flota o carpeta, así como realizar cualquier tarea y utilizar cualquier servicio de datos que no tenga un rol explícito asociado. Los usuarios con el rol de Org admin también pueden configurar integraciones de LLM, la configuración del servidor de correo electrónico y añadir webhooks. Los usuarios con este rol gestionan tu organización creando carpetas y flotas, asignando roles, añadiendo usuarios y gestionando sistemas si tienen las credenciales adecuadas. 
-
-
-| link:reference-iam-platform-roles.html#organization-admin-roles["Administrador de carpetas o de flotas"] | Permite a un usuario acceso sin restricciones a las flotas y carpetas asignadas. Puede añadir miembros a las carpetas o flotas que gestiona, además de realizar cualquier tarea y usar cualquier servicio de datos o aplicación en los recursos dentro de la carpeta o flota que tenga asignada. 
-
-
-| link:reference-iam-platform-roles.html#federation-roles["Administrador de la federación"] | Permite a un usuario crear y gestionar federaciones de servicios de directorio con la Console para que los usuarios puedan autenticarse con sus credenciales de directorio existentes. 
-
-
-| link:reference-iam-platform-roles.html#federation-roles["Visor de la federación"] | Permite a un usuario ver las federaciones de servicios de directorio existentes con la Console. No puede crear ni gestionar federaciones. 
-
-
-| link:reference-iam-platform-roles.html#super-admin-roles["Súper administrador"] | Otorga al usuario todos los roles de administrador. Este rol está pensado para organizaciones más pequeñas que quizá no necesiten repartir las responsabilidades de la consola entre varios usuarios. 
-
-
-| link:reference-iam-platform-roles.html#super-admin-roles["Súper visualizador"] | Otorga al usuario todos los roles de visualización. Este rol está pensado para organizaciones más pequeñas que quizá no necesiten distribuir las responsabilidades de la Console entre varios usuarios. 
-|===
-
-
-[[application-roles]]
-== Funciones de la aplicación
-
-A continuación se muestra una lista de roles de la categoría de aplicaciones. Cada rol otorga permisos específicos dentro de su ámbito designado. Los usuarios que no tengan el rol de aplicación o de plataforma requerido no pueden acceder a la aplicación correspondiente.
-
-[cols="1,2"]
-|===
-| Función de la aplicación | Responsabilidades 
-
-
-| link:reference-iam-analyst-roles.html["Analista de soporte de operaciones"] | Ofrece acceso a alertas y herramientas de supervisión, como la página Audit. 
-
-
-| link:reference-iam-storage-roles.html["Administrador de almacenamiento"] | Administra las funciones de estado y gobernanza del almacenamiento, descubre recursos de almacenamiento, así como modifica y elimina sistemas existentes. 
-
-
-| link:reference-iam-storage-roles.html["Visor de almacenamiento"] | Consulta el estado del almacenamiento y las funciones de gobernanza, así como los recursos de almacenamiento detectados anteriormente. No puedes detectar, modificar ni eliminar sistemas de almacenamiento existentes. 
-
-
-| link:reference-iam-storage-roles.html["Especialista en estado del sistema"] | Administra las funciones de almacenamiento, estado y gobernanza, y tiene todos los permisos del administrador de almacenamiento, excepto que no puede modificar ni eliminar sistemas existentes. 
-|===
-
-
-[[console-assistant-access]]
-== Acceso al asistente de la consola
-
-Un administrador o superadministrador de la organización debe configurar una integración con un modelo de lenguaje grande (LLM) para que los miembros puedan utilizar el asistente de la consola. Cada miembro solo puede ver o modificar los recursos que le permiten sus roles asignados y el ámbito de la organización, la carpeta o la flota. link:reference-console-assistant-operations.html["Conoce las operaciones compatibles con el asistente de la consola."]
-
-
-
-[[data-service-roles]]
-== Roles de servicios de datos
-
-A continuación se muestra una lista de roles en la categoría de servicio de datos. Cada rol otorga permisos específicos dentro de su ámbito designado. Los usuarios que no tengan el rol de servicio de datos requerido o un rol de plataforma no podrán acceder al servicio de datos.
-
-[cols="1,2"]
-|===
-| Función de servicio de datos | Responsabilidades 
-
-
-| link:reference-iam-backup-rec-roles.html["Superadministrador de backup and recovery"] | Realiza cualquier acción en NetApp Backup and Recovery. 
+| Función | Responsabilidades 
 
 
 | link:reference-iam-backup-rec-roles.html["Administrador de copias de seguridad y recuperación"] | Realiza copias de seguridad en instantáneas locales, replica en almacenamiento secundario y haz copias de seguridad en almacenamiento de objetos. 
 
 
-| link:reference-iam-backup-rec-roles.html["Administrador de backup and recovery y restauración"] | Restaura cargas de trabajo en Backup and Recovery. 
+| link:reference-iam-backup-rec-roles.html["Visor de copias de seguridad y recuperación"] | Ver información en NetApp Backup and Recovery sin realizar ninguna acción. 
 
 
-| link:reference-iam-backup-rec-roles.html["Administrador de backup, recovery y clonación"] | Clona aplicaciones y datos en Backup and Recovery. 
+| link:reference-iam-backup-rec-roles.html["Administrador de backup, recovery y clonación"] | Clona aplicaciones y datos con NetApp Backup and Recovery. 
 
 
-| link:reference-iam-backup-rec-roles.html["Visor de copias de seguridad y recuperación"] | Ver información sobre NetApp Backup and Recovery. 
+| link:reference-iam-backup-rec-roles.html["Administrador de backup and recovery y restauración"] | Restaura las cargas de trabajo con NetApp Backup and Recovery. 
 
 
-| Visor de clasificación | Permite a los usuarios ver los resultados del escaneo de NetApp Data Classification. Los usuarios con este rol pueden ver información de cumplimiento y generar informes para los recursos a los que tienen permiso de acceso. Estos usuarios no pueden activar ni desactivar la exploración de volúmenes, buckets o esquemas de bases de datos. Data Classification no tiene un rol de administrador. 
+| link:reference-iam-backup-rec-roles.html["Superadministrador de backup and recovery"] | Realiza cualquier acción en NetApp Backup and Recovery. 
 
 
-| Administrador de SnapCenter | Ofrece la posibilidad de realizar copias de seguridad de instantáneas de clústeres ONTAP locales usando NetApp Backup and Recovery for applications. Un miembro que tenga este rol puede realizar las siguientes acciones: * Realizar cualquier acción desde Backup and Recovery > Applications * Gestionar todos los sistemas de las flotas y carpetas para las que tenga permisos * Utilizar todos los servicios de NetApp Console SnapCenter no tiene un rol de visualizador. 
+| link:reference-iam-console-operations-roles.html["Administrador de operaciones de NetApp Console"] | Configura los ajustes en la página NetApp Console > Configuraciones del sistema, como el envío de notificaciones, el proxy y la migración, y consulta las alertas de configuración y migración de NetApp Console. 
+
+
+| link:reference-iam-console-operations-roles.html["Visor de operaciones de NetApp Console"] | Consulta la configuración en la página NetApp Console > System configurations, como el correo electrónico, el proxy y la migración, así como las alertas de migración de NetApp Console. 
+
+
+| link:reference-iam-disaster-rec-roles.html#disaster-recovery-admin["Administrador de recuperación ante desastres"] | Realiza cualquier acción en NetApp Disaster Recovery. 
+
+
+| link:reference-iam-disaster-rec-roles.html#disaster-recovery-application-admin["Administrador de aplicaciones de recuperación ante desastres"] | Crear y modificar planes de replicación e iniciar conmutaciones por error de prueba en NetApp Disaster Recovery. 
+
+
+| link:reference-iam-disaster-rec-roles.html#disaster-recovery-failover-admin["Administrador de conmutación por error para la recuperación ante desastres"] | Realiza conmutaciones por error y migraciones en NetApp Disaster Recovery. 
+
+
+| link:reference-iam-disaster-rec-roles.html#disaster-recovery-viewer["Visor de recuperación ante desastres"] | Ver la información de NetApp Disaster Recovery sin realizar ninguna acción. 
+
+
+| link:reference-iam-platform-roles.html#federation-roles["Administrador de la federación"] | Crear y gestionar integraciones con servicios de directorio. 
+
+
+| link:reference-iam-platform-roles.html#federation-roles["Visor de la federación"] | Ver las integraciones de servicios de directorio sin modificarlas. 
+
+
+| link:reference-iam-platform-roles.html#organization-admin-roles["Administrador de carpetas o de flotas"] | Gestiona las carpetas y flotas asignadas, incluidos sus miembros y recursos, sin necesidad de tener acceso a toda la organización. 
+
+
+| link:reference-iam-labels-roles.html["Administrador de etiquetas"] | Crear y gestionar el catálogo de etiquetas y las reglas de etiquetado, y aplicar etiquetas a los recursos de almacenamiento. Solo se asigna a nivel de organización. 
+
+
+| link:reference-iam-labels-roles.html["Etiquetar usuario"] | Aplica las etiquetas existentes durante la detección del sistema, durante el aprovisionamiento o desde el inventario. No puedes crear ni gestionar etiquetas ni reglas de etiquetado. 
+
+
+| link:reference-iam-analyst-roles.html["Analista de apoyo a las operaciones"] | Supervisa las alertas, las notificaciones y la actividad de auditoría. 
+
+
+| link:reference-iam-platform-roles.html#organization-admin-roles["Administrador de la organización"] | Gestiona todas las carpetas, flotas, miembros y recursos de la organización. Configura las integraciones de LLM, la entrega de notificaciones y los servicios sin un rol de acceso explícito. 
+
+
+| Visor de organización | Acceso de solo lectura a la organización y a sus recursos sin posibilidad de realizar cambios. El rol Super viewer incluye este rol. 
+
+
+| link:reference-iam-storage-roles.html["Administrador de almacenamiento"] | Gestiona el estado y la gobernanza del almacenamiento, detecta recursos de almacenamiento y modifica los sistemas existentes. 
+
+
+| link:reference-iam-storage-roles.html["Visor de almacenamiento"] | Consulta el estado del almacenamiento y las funciones de gobernanza, así como los recursos de almacenamiento detectados anteriormente. No puedes detectar, modificar ni eliminar sistemas de almacenamiento existentes. 
+
+
+| link:reference-iam-platform-roles.html#super-admin-roles["Súper administrador"] | Concede todos los permisos del rol de administrador. Usa este rol cuando una organización pequeña no distribuya las responsabilidades de implementación local de NetApp Console entre distintos especialistas. 
+
+
+| link:reference-iam-platform-roles.html#super-admin-roles["Súper visualizador"] | Concede todos los permisos del rol de visor. Utiliza este rol cuando un miembro necesite una amplia visibilidad sin permisos de modificación. 
+
+
+| link:reference-iam-storage-roles.html["Especialista en estado del sistema"] | Gestiona el estado y la gobernanza del almacenamiento y descubre sistemas sin modificarlos ni eliminarlos. 
 |===
 
 
 [[related-links]]
 == Enlaces relacionados
 
-* link:concept-identity-and-access-management.html["Conoce la gestión de identidades y accesos de NetApp Console"]
-* link:task-iam-fleet-mgmt-get-started.html["Empieza con la identidad y el acceso en NetApp Console"]
-* link:task-iam-manage-members-permissions.html["Agrega miembros y asigna roles en una organización de NetApp Console"]
+* link:concept-identity-and-access-management.html["Infórmate sobre la gestión de identidades y accesos en la implementación local de NetApp Console"]
+* link:task-iam-fleet-mgmt-get-started.html["Comienza con la gestión de identidades y accesos en la implementación local de NetApp Console"]
+* link:task-iam-manage-members-permissions.html["Agrega miembros y asigna roles en la implementación local de NetApp Console"]
 * https://docs.netapp.com/us-en/console-automation/tenancyv4/overview.html["Conoce la API para NetApp Console IAM"^]
 

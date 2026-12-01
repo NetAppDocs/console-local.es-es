@@ -1,0 +1,51 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-console-operations-roles.html 
+keywords: operational continuity, configuration oversight, controlled administration, migration readiness, network compliance, notification delivery, Console operations admin, Console operations viewer, proxy configuration, email configuration, migration configuration, Console alerts, platform roles 
+summary: Los roles de operaciones de NetApp Console separan la configuración del acceso de solo lectura a la configuración de correo electrónico, proxy, notificaciones y migración en la implementación local de NetApp Console. 
+---
+= Roles de operaciones de NetApp Console para la implementación local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Los roles de operaciones de Console controlan quién puede configurar y quién solo puede ver la configuración de correo electrónico, proxy, entrega de notificaciones y migración en la implementación local de NetApp Console.
+
+El primer usuario que inicie sesión en la implementación local de NetApp Console recibe automáticamente los roles de administrador de la organización y administrador de operaciones de NetApp Console, de modo que ese usuario puede configurar todo en la página NetApp Console > configuraciones del sistema, incluida la migración desde Active IQ Unified Manager. Para dar estos permisos a otro usuario, añade a ese usuario el rol de administrador de operaciones de NetApp Console. link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["Descubre cómo añadir un rol de acceso a un miembro ya existente"].
+
+link:concept-iam-choose-roles.html#platform-role-examples["Aprende a elegir los roles para administrar la implementación local de NetApp Console"].
+
+
+
+[[console-operations-role-permissions]]
+== Permisos del rol de operaciones de NetApp Console
+
+Compara los permisos de "Console operations admin" y "Console operations viewer" para decidir quién configura la página "Console > System configurations" y quién solo puede verla.
+
+[cols="2,1,1"]
+|===
+| Permiso | [[console-operations-admin]]Administrador de operaciones de NetApp Console | [[console-operations-viewer]]Visor de operaciones de NetApp Console 
+
+
+| Ver la configuración del correo electrónico y del proxy | Sí | Sí 
+
+
+| Configurar el envío de notificaciones y los ajustes del proxy | Sí | No 
+
+
+| Ver alertas de configuración de NetApp Console | Sí | No 
+
+
+| Ver alertas de migración de NetApp Console | Sí | Sí 
+
+
+| Ver la configuración de la migración | Sí | Sí 
+
+
+| Configurar la configuración de migración | Sí | No 
+|===

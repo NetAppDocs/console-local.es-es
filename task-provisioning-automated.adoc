@@ -27,5 +27,5 @@ El aprovisionamiento automatizado normalmente selecciona la ubicación más adec
 == Antes de empezar
 
 * Asegúrate de que se detecte al menos un clúster ONTAP en la flota de destino.
-* Si deseas obtener resultados basados en clases, asegúrate de que la clase de almacenamiento exista y esté asociada a la flota.
+* Si quieres resultados basados en clases, asegúrate de que la clase de almacenamiento exista.
 

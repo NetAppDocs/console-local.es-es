@@ -1,0 +1,67 @@
+---
+sidebar: sidebar 
+permalink: task-remove-systems.html 
+keywords: remove storage systems, delete storage systems, permanently delete, fleet, storage management, ONTAP, StorageGRID, E-Series, netapp console local 
+summary: Eliminar un sistema de almacenamiento de una flota o eliminarlo de forma permanente de una implementación local de NetApp Console. 
+---
+= Eliminar sistemas de almacenamiento de la implementación local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Elimina un sistema de almacenamiento de una flota cuando ya no sea necesario gestionarlo dentro del ámbito de esa flota, o elimina definitivamente un sistema de la organización cuando ya no quieras que la implementación local de NetApp Console lo gestione en absoluto.
+
+.Rol de acceso requerido
+Administrador de la organización o superadministrador. link:reference-iam-platform-roles.html#organization-admin-roles["Más información sobre los permisos de administrador de la organización"]. link:reference-iam-platform-roles.html#super-admin-roles["Más información sobre los permisos de Super admin"].
+
+Un Organization admin o Super admin puede quitar un sistema de una flota o eliminarlo definitivamente de la organización.
+
+
+
+[[remove-a-system-from-a-fleet]]
+== Eliminar un sistema de una flota
+
+Limitar el alcance de una flota sin afectar al propio sistema de almacenamiento ni a su pertenencia a otras flotas.
+
+.Pasos
+. Selecciona *Almacenamiento > Flotas*.
+. Selecciona *Sistemas*.
+. Utiliza el filtro *flota* para seleccionar la flota que contiene el sistema que quieres eliminar.
+. Selecciona el sistema y, a continuación, en el menú de acciones image:icon-action.png["Un icono formado por tres puntos alineados"], selecciona *Eliminar sistema*.
+. Selecciona *Eliminar de la flota*.
++
+El sistema se quita de la flota seleccionada. Si el sistema pertenece a otras flotas, sigue visible en esas flotas y el propio sistema de almacenamiento subyacente no se ve afectado. Para volver a añadir el sistema a la flota más adelante, selecciona *Associate system* en la página Systems.
+
+
+
+
+
+[[permanently-delete-a-system-from-the-organization]]
+== Eliminar definitivamente un sistema de la organización
+
+Elimina definitivamente un sistema cuando ya no quieras gestionarlo en ningún lugar de la organización, sabiendo que tendrás que volver a añadirlo para gestionarlo.
+
+
+NOTE: Esta opción solo está disponible cuando el sistema pertenece a una única flota y tienes el rol de Organization admin o Super admin.
+
+.Pasos
+. Selecciona *Almacenamiento > Flotas*.
+. Selecciona *Sistemas*.
+. Utiliza el filtro *flota* para seleccionar la flota que contiene el sistema que quieres eliminar.
+. Selecciona el sistema y, a continuación, en el menú de acciones image:icon-action.png["Un icono formado por tres puntos alineados"], selecciona *Eliminar sistema*.
+. Selecciona la casilla *Eliminar este sistema de la flota y de la organización. Los datos se eliminarán cuando expire el periodo de retención.*
+. Selecciona *Eliminar de la organización*.
++
+El sistema se retira de la flota y de la organización. La implementación local de NetApp Console elimina los datos del sistema cuando vence el periodo de retención. Si vuelves a añadir el sistema antes de que venza ese plazo, se restauran sus datos y su historial.
+
++
+** link:task-add-systems.html["Aprende a añadir sistemas de almacenamiento"]
+** link:task-update-system-credentials.html["Aprende a actualizar las credenciales del sistema de almacenamiento"]
+
+
+

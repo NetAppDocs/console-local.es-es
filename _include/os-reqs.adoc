@@ -24,15 +24,15 @@ El agente de Console necesita este espacio en `/var` porque Docker o Podman est�
 --
 
 
-* CPU: 16 núcleos o 16 vCPU (reservados)
-* RAM: 64 GB (reservados)
-* Espacio en disco: 596 GB (se recomienda el aprovisionamiento completo)
+* CPU: las vCPUs correspondientes al tamaño de tu implementación (reservadas)
+* RAM: la memoria correspondiente al tamaño de tu implementación (reservada)
+* Espacio en disco: 900 GB (se recomienda el aprovisionamiento completo)
 * vSphere 7.0u3 o superior, con hardware virtual versión 19 o superior
 
 
 [NOTE]
 ====
-* La CPU y la memoria se reservan en el host ESXi cuando se enciende la VM, no solo se asignan. Asegúrate de que el host de destino tenga al menos 16 núcleos de CPU y 64 GB disponibles como capacidad reservada. Las reservas de VM existentes en el host reducen la capacidad disponible.
+* La CPU y la memoria se reservan en el host ESXi cuando se enciende la VM, no solo se asignan. Asegúrate de que el host de destino tenga, como capacidad reservada, al menos las vCPUs y la memoria necesarias para el tamaño de tu implementación. Las reservas de VM existentes en el host reducen la capacidad disponible.
 * El almacén de datos debe cumplir unos requisitos mínimos de rendimiento de escritura en disco: latencia de escritura fsync p99 ≤ 20 ms e IOPS de escritura aleatoria de 4K ≥ 200. Una latencia superior a 50 ms o un valor de IOPS inferior a 30 provocan un error en la implementación.
 * IPv6 no es compatible. Se requiere una dirección IPv4 estática.
 * Instala NetApp Console local deployment en un entorno vCenter en lugar de directamente en un host ESXi.
@@ -42,9 +42,7 @@ El agente de Console necesita este espacio en `/var` porque Docker o Podman est�
 
 NOTE: El agente de Console reserva el rango de UID y GID comprendido entre 19000 y 19200. Este rango es fijo y no se puede modificar. Si algún software de terceros en tu host utiliza UID o GID dentro de este rango, la instalación del agente fallará. NetApp recomienda usar un host que esté libre de software de terceros para evitar conflictos.
 
-NetApp Console local deployment utiliza un espacio de direcciones fijo para la comunicación entre servicios. El rango de direcciones IP 10.42.0.0/16 y 10.43.0.0/16 se usa para la red interna. Antes de implementar Console local deployment, asegúrate de que estos rangos de IP no estén asignados a otras instancias de VM, ámbitos DHCP, registros DNS o grupos VIP del balanceador de carga en las VLAN disponibles para Console local deployment.
-
-link:https://kb.netapp.com/Cloud/ncds/ncld/ncld_kbs/What_are_the_IP_ranges_NetApp_Console_Local_reserves_for_Kubernetes["Descubre cómo cambiar la dirección IP de las interfaces de la VM."^]
+De forma predeterminada, la implementación local de NetApp Console usa los rangos 10.42.0.0/16 y 10.43.0.0/16 para sus redes internas de pods y servicios. Antes de realizar la implementación, asegúrate de que estos rangos no estén asignados a otras máquinas virtuales, ámbitos de DHCP, registros de DNS o grupos de VIP del equilibrador de carga en las VLAN que usa la implementación local de Console. Si es así, implementa la implementación local de Console y, a continuación, cambia los CIDR de las redes de pods y servicios. link:task-console-local-vm-config.html#change-pod-service-network-cidrs["Descubre cómo cambiar los rangos CIDR de la red del pod y del servicio"].
 
 Hipervisor:: Se requiere un hipervisor bare metal o alojado que esté certificado para ejecutar un sistema operativo compatible.
 

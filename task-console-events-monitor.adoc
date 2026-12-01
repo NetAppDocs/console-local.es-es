@@ -1,0 +1,51 @@
+---
+sidebar: sidebar 
+permalink: task-console-events-monitor.html 
+keywords: events, events feed, event types, operational events, netapp console local 
+summary: Consulta el feed de eventos en tiempo real en la implementación local de NetApp Console para ver incidencias operativas concretas en todo tu entorno. 
+---
+= Ver eventos en la implementación local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Utiliza la pestaña «Eventos» en una implementación local de NetApp Console para ver un resumen en tiempo real de los sucesos operativos puntuales que se producen en todo tu entorno, independientemente de las alertas con estado que se muestran en la pestaña «Alertas».
+
+.Rol de acceso requerido
+Todos los roles. Los eventos solo se muestran para los recursos que estás autorizado a ver. link:reference-iam-predefined-roles.html["Conoce los roles de acceso"].
+
+Un evento registra que algo ha ocurrido en un momento específico, como el cambio automático del tamaño de un volumen o una acción de Autonomous Engine sobre un volumen. A diferencia de una alerta, un evento no tiene estado abierto ni resuelto: no hay nada que confirmar ni cerrar en la pestaña Eventos. Cuando se resuelve una alerta, no aparece como un evento, sino que se registra en el propio historial de la alerta.
+
+
+NOTE: La pestaña «Eventos» conserva los registros durante un periodo móvil de 3 días. Este periodo no se puede configurar. Los eventos de más de 3 días de antigüedad se eliminan automáticamente.
+
+
+
+[[view-the-events-feed]]
+== Ver el feed de eventos
+
+Consulta los eventos recientes, como los cambios automáticos en el tamaño de los volúmenes, para saber qué ha cambiado en tus recursos en los últimos 3 días.
+
+.Pasos
+. Selecciona *Salud > Alertas > Resumen*.
+. Selecciona la pestaña *Eventos*.
+. Revisa el feed. Cada fila muestra el nombre del evento, el servicio, la fuente (el recurso afectado, con un enlace a sus detalles), la categoría y la gravedad (Informativo, Advertencia o Crítico).
+. Si lo deseas, puedes usar los filtros de las columnas *Servicio*, *Categoría* o *Gravedad* para reducir la lista, o usar el icono de búsqueda para encontrar un evento concreto.
+. Selecciona el enlace de origen en una fila para ver los detalles del recurso afectado.
+
+
+
+
+[[related-information]]
+== Información relacionada
+
+* link:concept-console-alerts.html["Más información sobre alertas y eventos"]
+* link:concept-alert-event-rules.html["Más información sobre los monitores de alertas y eventos"]
+* link:task-alerts-monitor.html["Supervisa e investiga las alertas"]
+* link:task-alert-rules-manage.html["Crear y gestionar reglas de notificación"]
+

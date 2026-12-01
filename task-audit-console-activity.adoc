@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-audit-console-activity.html 
-keywords: administer, monitor, timeline, notifications, alerts, events, notification center, email, audit page, audit action 
-summary: 'Puedes auditar la actividad de los usuarios (tanto desde la interfaz de usuario como desde la API) desde la página de Auditoría, y puedes supervisar el estado de las operaciones que la Console está realizando para ver si hay algún problema que debas resolver. Puedes ver el estado desde la página de Auditoría o configurar los registros de auditoría para que se envíen a tu propio servidor syslog.' 
+keywords: administer, monitor, audit log, audit logs, activity log, audit trail, who changed, compliance, request ID, CSV export, view audit logs, audit activity, auditable actions, services, search, filter, API request, Console assistant workflows, correlation ID, ONTAP audit, SIEM, Splunk, CSV, download audit logs, export audit logs, webhook, webhook destination, select destinations, deactivate destination 
+summary: Busca registros de auditoría, revisa solicitudes de API y flujos de trabajo del asistente de NetApp Console, rastrea acciones hasta ONTAP y exporta registros en la implementación local de NetApp Console. 
 ---
-= Audita la actividad de implementación local de NetApp Console
+= Buscar, rastrear y exportar registros de auditoría en la implementación local de NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,61 +14,193 @@ summary: 'Puedes auditar la actividad de los usuarios (tanto desde la interfaz d
 
 
 [role="lead"]
-Documenta la actividad administrativa durante las revisiones de cumplimiento para verificar los cambios de acceso y conservar un registro de las acciones en la implementación local de NetApp Console.
+Averigua quién cambió recursos en una implementación local de NetApp Console mediante la búsqueda, el seguimiento, la descarga y la exportación de registros de auditoría para ayudar en las investigaciones de incidentes y las revisiones de cumplimiento.
 
 .Roles requeridos
-Superadministrador, administrador de la organización, administrador de carpetas y flotas, analista de soporte de operaciones, supervisor, visor de la organización o visor de carpetas y flotas. link:reference-iam-predefined-roles.html["Conoce los roles de acceso"].
-
-Puedes consultar la actividad de auditoría en la implementación local de la NetApp Console y descargar un archivo CSV con los registros de auditoría.
+Superadministrador, administrador de la organización, administrador de carpetas o de flota, analista de soporte de operaciones, supervisor o visor de la organización. link:reference-iam-predefined-roles.html["Conoce los roles de acceso"].
 
 
 
+[[what-the-audit-logs-record]]
+== Qué registran los registros de auditoría
+
+Los registros de auditoría recogen la actividad de tu organización, incluidas las acciones que realizan los usuarios, las API, las cuentas de servicio y el asistente de NetApp Console.
+
+Los eventos de implementación local de NetApp Console abarcan los siguientes tipos de actividad:
+
+* Gestión de identidades y accesos (IAM): gestionar tu organización, como añadir usuarios, crear flotas y asociar recursos.
+* Gestión del almacenamiento: gestión de los recursos de almacenamiento, incluido el aprovisionamiento manual, automatizado y asistido por IA (agéntico).
+* Administración de NetApp Console: gestión de los ajustes del sistema, configuración de integraciones y otras tareas administrativas.
+
+
+link:reference-audit-actions-services.html["Infórmate sobre los servicios, las acciones y las columnas de la página «Auditoría»"].
+
+
+
+[[search-and-filter-audit-activity]]
 [[audit-user-activity-from-the-audit-page]]
-== Audita la actividad de los usuarios desde la página Auditoría
+== Buscar y filtrar la actividad de auditoría
 
-Supervisa la actividad administrativa para realizar un seguimiento de los cambios en tu implementación local de NetApp Console cuando resuelvas incidencias o verifiques la responsabilidad operativa.
+Limita la página Auditoría a los eventos que necesites, como los cambios en la gestión de identidades y accesos, para confirmar quién modificó los recursos y facilitar las investigaciones de seguridad.
 
-La página «Auditoría» muestra las acciones que los usuarios han realizado dentro de tu organización. Por ejemplo, puedes comprobar quién añadió a un miembro a una organización, confirmar que un usuario eliminó una flota o consultar otras acciones de gestión del almacenamiento que los usuarios realizan en tu organización.
-
-Los registros de auditoría muestran la actividad de los siguientes servicios:
-
-* Tenancy: acciones relacionadas con la gestión de tu organización, como añadir usuarios, crear flotas y asociar recursos.
-* Gestión del almacenamiento: acciones relacionadas con la gestión de tus recursos de almacenamiento.
-* Federación: acciones relacionadas con la gestión de federaciones, como crear federaciones y agregar o eliminar organizaciones federadas.
-
+Por ejemplo, configura el filtro *Servicio* en *Tenencia* para mostrar las acciones de gestión de identidades y accesos, el filtro *Recurso* para mostrar las acciones en un recurso específico, o el filtro *Usuario* para mostrar las acciones de una cuenta de usuario específica.
 
 .Pasos
 . Selecciona *Administración > Auditoría*.
-. Utiliza los filtros situados encima de la tabla para filtrar la actividad de auditoría por intervalo de tiempo, servicio, acción, recurso, usuario o estado.
-
-
-Las entradas de auditoría muestran el usuario que realizó la acción cuando es posible identificar a dicho usuario. Si no es posible identificar al usuario, la entrada muestra el  `auth0Id` del usuario en lugar de su nombre.
-
-+ Por ejemplo, puedes utilizar el filtro *Servicio* para mostrar las acciones relacionadas con un servicio concreto, o el filtro *Usuario* para mostrar las acciones relacionadas con una cuenta de usuario concreta.
-
-
-
-[[filter-audit-logs-for-identity-and-access-management-actions]]
-=== Filtra los registros de auditoría para las acciones de gestión de identidades y acceso
-
-Revisa los cambios en la gestión de accesos para confirmar quién modificó los recursos de la organización y apoyar investigaciones de seguridad precisas.
-
-.Pasos
-. Selecciona *Administración > Auditoría*.
-. Utiliza los filtros para acotar los resultados. Selecciona *Service* y luego selecciona *Tenancy*.
-. Utiliza cualquiera de los demás filtros para refinar aún más los resultados.
+. Utiliza los filtros situados encima de la tabla para filtrar las actividades por *Tiempo*, *Servicio*, *Acción*, *Recurso*, *Usuario* o *Estado*.
 +
-Por ejemplo, utiliza el filtro *Usuario* para mostrar las acciones de IAM realizadas por una cuenta de usuario concreta.
+La tabla se actualiza a medida que cambias los filtros.
+
++
+Algunas columnas están ocultas por defecto. Utiliza el selector de columnas situado al final del encabezado de la tabla para mostrar u ocultar columnas.
 
 
 
 
 
-[[download-audit-logs-from-the-audit-page]]
-=== Descarga los registros de auditoría desde la página de Auditoría
+[[review-the-api-request-for-an-action]]
+== Revisa la solicitud de API para una acción
 
-Mantén un registro independiente de las acciones de la organización para respaldar las revisiones de cumplimiento y futuras investigaciones de incidentes. El archivo CSV descargado incluye todas las columnas del registro de auditoría, incluso si aplicas filtros o cambias las columnas que se muestran.
+Revisa la solicitud de API que hay detrás de una acción para confirmar qué le pidió un usuario o un servicio a la implementación local de NetApp Console.
 
 .Pasos
-. En la página *Audit*, selecciona el icono de descarga situado en la esquina superior derecha de la tabla.
+. Selecciona *Administración > Auditoría*.
+. En la tabla, busca la acción, como *AddWorkingEnvironment* o *Actualizar usuario*.
+. Coloca el puntero sobre la fila y, a continuación, selecciona el icono de detalles situado en el extremo derecho de la fila.
++
+La fila se amplía para mostrar la solicitud de la API, incluido el método, la URL y el cuerpo.
+
+
+
+
+
+[[review-console-assistant-workflows]]
+== Revisa los flujos de trabajo del asistente de NetApp Console
+
+Busca un flujo de trabajo del asistente de NetApp Console en la tabla de auditoría y revisa las acciones que llevó a cabo el asistente, incluidas las recomendaciones del sistema, para que puedas ver qué propuso el asistente.
+
+La página «Auditoría» no muestra las preguntas de solo lectura que le haces al asistente de NetApp Console.
+
+.Pasos
+. Selecciona *Administración > Auditoría*.
+. En la tabla, busca la fila *Flujo de trabajo del asistente de NetApp Console*.
++
+Para acotar la tabla, establece *Service* en *Console Assistant* o *Action* en *Console assistant workflow*.
+
+. Selecciona la flecha situada junto a la fila.
++
+El flujo de trabajo se expande para mostrar las acciones que realizó el asistente, como *Ejecutó la herramienta de gestión del almacenamiento*.
+
+. Para consultar los detalles de una acción, pasa el cursor por encima de su fila y selecciona el icono de detalles situado en el extremo derecho de la fila.
+
+
+
+
+[[trace-an-action-in-netapp-console-local-deployment-to-ontap-with-a-correlation-id]]
+[[trace-console-action-to-ontap]]
+== Rastrea una acción en la implementación local de NetApp Console en ONTAP con un ID de correlación
+
+Identifica al usuario y el evento de auditoría detrás de un cambio en un sistema ONTAP, y relaciónalos entre el registro de auditoría y los registros de auditoría de ONTAP.
+
+Cada operación tiene un ID de correlación. Este mismo ID aparece en el evento de auditoría y en los registros de auditoría de ONTAP, y la implementación local de NetApp Console lo añade al comentario del objeto de ONTAP que la operación crea o actualiza. Ambos registros de auditoría indican el nombre del usuario que ejecutó la operación, no un usuario genérico. Usa el ID en tu herramienta de gestión de información y eventos de seguridad (SIEM), como Splunk, para crear una sola línea temporal de la operación.
+
+Por ejemplo, cuando creas un volumen llamado `vol_01`, el evento de auditoría y el comentario `vol_01` muestran el mismo ID, como `correlationId:8bcf2f56-a56f-4e24-bd62-55aeed13b74f`.
+
+.Pasos
+. Selecciona *Administración > Auditoría*.
+. En la tabla, busca el evento que quieres rastrear.
+. Utiliza el selector de columnas situado al final del encabezado de la tabla para mostrar la columna *Correlation ID* y, a continuación, copia el ID del evento.
++
+La columna *ID de correlación* está oculta de forma predeterminada. No puedes filtrar la tabla por ID de correlación, pero tanto el archivo CSV como la API lo incluyen.
+
+. En tu herramienta SIEM o en los registros de auditoría de ONTAP, busca  `correlationId:<ID>`, sustituyendo  `<ID>` por el ID que hayas copiado. link:https://docs.netapp.com/us-en/ontap/system-admin/ontap-implements-audit-logging-concept.html["Más información sobre el registro de auditoría de ONTAP"^].
+
+
+
+NOTE: La implementación local de NetApp Console conserva el texto del comentario existente y le añade el ID de correlación al crear o actualizar un objeto. No modifica el comentario al leer o eliminar un objeto.
+
+
+
+[[download-audit-logs-as-a-csv-file]]
+== Descargar los registros de auditoría en formato CSV
+
+Mantén un registro independiente de las acciones de la organización para las revisiones de cumplimiento y las investigaciones de incidentes.
+
+.Pasos
+. Selecciona *Administración > Auditoría*.
+. Aplica filtros a los eventos que deseas descargar.
+. Selecciona el icono de descarga situado encima de la tabla.
++
+El archivo CSV contiene los eventos que se ajustan a tus filtros e incluye todas las columnas.
+
+
+
+
+
+[[export-audit-logs-to-external-applications]]
+== Exportar registros de auditoría a aplicaciones externas
+
+Exporta los registros de auditoría a aplicaciones que avisen a tu equipo o inicien flujos de trabajo de revisión cuando los cambios de configuración u otras acciones registradas requieran atención.
+
+
+
+[[create-a-webhook-destination]]
+=== Crear un destino de webhook
+
+Crea el primer destino de webhook para que una aplicación externa pueda responder a la actividad registrada.
+
+.Pasos
+. Selecciona *Administración > Auditoría > Webhooks*.
+. Selecciona *Configurar webhook*.
++
+Este botón solo aparece cuando no hay ningún webhook. Si hay webhooks, selecciónalos como destinos en su lugar.
+
+. Introduce los datos de la aplicación receptora, prueba el webhook y guárdalo. link:task-console-configure-notifications-delivery.html#configure-a-webhook["Aprende a configurar un webhook"].
+
+
+.Resultado
+Vuelves a la página *Webhooks* y el nuevo webhook aparece en la tabla como activado.
+
+
+
+[[select-existing-webhook-destinations]]
+=== Selecciona destinos de webhook existentes
+
+Exporta los registros de auditoría a aplicaciones que ya tienen webhooks para que sus flujos de trabajo puedan actuar en función de la actividad registrada.
+
+.Pasos
+. Selecciona *Administración > Auditoría > Webhooks*.
+. Selecciona *Seleccionar destinos*.
+. Selecciona la casilla de comprobación junto a cada destino de webhook que quieras usar.
+. Confirma tu selección.
+
+
+.Resultado
+Los webhooks seleccionados aparecen en la tabla de destinos de webhooks.
+
+
+
+[[deactivate-a-webhook-destination]]
+=== Desactivar un destino de webhook
+
+Deja de exportar los registros de auditoría a una aplicación cuando su flujo de trabajo ya no los necesite.
+
+.Pasos
+. Selecciona *Administración > Auditoría > Webhooks*.
+. En la fila correspondiente al destino, desactiva el interruptor *Enabled*.
+
+
+.Resultado
+La implementación local de NetApp Console deja de exportar los registros de auditoría al destino.
+
+
+
+[[edit-refresh-or-remove-a-webhook-destination]]
+=== Editar, actualizar o eliminar un destino de webhook
+
+Cambia el destino de un webhook, comprueba su estado de entrega o deja de enviar registros de auditoría a ese destino.
+
+* link:task-console-configure-notifications-delivery.html#edit-a-webhook["Editar un destino de webhook"]
+* link:task-console-configure-notifications-delivery.html#refresh-a-webhook-destination["Actualizar un destino de webhook"]
+* link:task-console-configure-notifications-delivery.html#remove-a-webhook-destination-from-audit-log-export["Eliminar un destino de webhook de la exportación del registro de auditoría"]
 

@@ -152,6 +152,9 @@ El tipo de gráfico influye en la rapidez con la que puedes interpretar las tend
 
 Las plantillas de rendimiento se centran en las señales de latencia, rendimiento y utilización que indican presión de la carga de trabajo.
 
+
+NOTE: Si migraste desde Active IQ Unified Manager, algunos gráficos muestran tu historial importado. link:reference-aiqum-metrics-mapping.html["Descubre qué gráficos muestran el historial importado y qué parte del historial no se transfiere."]
+
 [cols="25,20,55"]
 |===
 | Plantilla | Tipo de gráfico | Descripción 

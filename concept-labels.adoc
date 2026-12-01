@@ -1,0 +1,56 @@
+---
+sidebar: sidebar 
+permalink: concept-labels.html 
+keywords: labels, metadata, label catalog, labeling rules, inheritance, labels API, business context, netapp console local 
+summary: Descubre cómo las etiquetas en la implementación local de NetApp Console te permiten asociar contexto empresarial, como el sitio, el entorno y la aplicación, a los objetos de almacenamiento. 
+---
+= Más información sobre las etiquetas en la implementación local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Una etiqueta es un par clave-valor, por ejemplo `Site=Bangalore`, `Environment=Production` o `Application=ERP`, que adjuntas a un sistema, una SVM, un volumen o un LUN para registrar el contexto empresarial detrás de ese almacenamiento. Las etiquetas se gestionan de forma centralizada en *Administración* y se comparten en toda tu organización, lo que da a la implementación local de NetApp Console y a las personas que la usan un vocabulario compartido para responder preguntas que los detalles de la infraestructura por sí solos no pueden responder, como qué aplicación admite un volumen, a qué sitio pertenece o quién es su propietario.
+
+
+
+[[what-labels-solve]]
+== Qué problemas resuelven las etiquetas
+
+Sin etiquetas, la información sobre a qué aplicación, sitio, entorno o propietario pertenece un objeto de almacenamiento suele estar fuera de la implementación local de NetApp Console, en convenciones de nomenclatura, hojas de cálculo o conocimiento institucional. Las etiquetas hacen que ese contexto forme parte del propio objeto de almacenamiento, lo que significa que está disponible allí donde trabajes en la implementación local de NetApp Console:
+
+* *Los objetos de almacenamiento tienen su propio contexto.* Cuando detectas un sistema o creas un volumen o un LUN, puedes aplicarle etiquetas como  `Application=ERP` o  `Environment=Dev` como parte de ese flujo de trabajo.
+* *Las reglas de etiquetado se aplican a ese contexto a escala.* En lugar de etiquetar los recursos uno por uno, puedes definir condiciones, como el rango de direcciones IP de un sistema o los protocolos permitidos de una SVM, de modo que los recursos que cumplan dichos criterios se etiquetan automáticamente, con excepciones cuando sea necesario.
+
+
+
+
+[[how-labels-work]]
+== Cómo funcionan las etiquetas
+
+Las etiquetas en la implementación local de NetApp Console se basan en varios conceptos relacionados:
+
+* *Catálogo de etiquetas*: el vocabulario de claves de etiqueta disponible en tu implementación. Cada clave tiene un conjunto definido de valores. No puedes editar ni eliminar una clave o un valor mientras se use en una regla de etiquetado, una asignación de objetos o un filtro; primero debes eliminar esas dependencias.
+* *Reglas de etiquetado*: reglas automatizadas que aplican una etiqueta a los recursos de un tipo determinado (sistema, SVM, volumen o LUN) en función de condiciones específicas de ese tipo de recurso, por ejemplo, el nombre del sistema o la dirección IP en el caso de los sistemas, o los protocolos permitidos y el sistema principal en el caso de las SVM. Una regla puede ejecutarse una sola vez o de forma continua, y puedes obtener una vista previa de los recursos a los que afectará una regla antes de guardarla.
+* *Herencia*: una configuración opcional en una regla de etiquetado, denominada *Aplicar a objetos secundarios*, que copia la etiqueta de la regla del objeto coincidente a sus objetos secundarios; por ejemplo, desde un sistema hasta las SVMs, los volúmenes y los LUNs que están debajo de él. La herencia solo se produce a través de una regla; las etiquetas que aplicas manualmente, durante el descubrimiento o durante el aprovisionamiento, se quedan en ese único objeto. Un objeto secundario puede reemplazar un valor heredado con su propio valor, y el valor del objeto secundario tiene prioridad. link:task-labels-manage.html["Aprende a crear una regla de etiquetado"].
+* *API de etiquetas*: una API para crear, leer, actualizar y consultar etiquetas, que usan otras funciones e integraciones de implementación local de NetApp Console para leer y escribir etiquetas.
+
+
+Defines y gestionas el catálogo de etiquetas y las reglas de etiquetado en *Administration*. El rol Label admin es el responsable de esta configuración, se asigna solo a nivel de organización y puede aplicar etiquetas a los recursos de almacenamiento. El rol Label user puede aplicar etiquetas existentes a los recursos de almacenamiento, pero no puede crear ni gestionar etiquetas ni reglas de etiquetado. Se puede asignar a nivel de organización, carpeta o flota para delimitar qué almacenamiento puede etiquetar. Organization admin asigna los roles Label admin y Label user a los miembros, pero no obtiene derechos sobre el catálogo ni para aplicar etiquetas solo por tener el rol Organization admin. link:reference-iam-labels-roles.html["Más información sobre los roles de acceso a las etiquetas"].
+
+
+
+[[where-labels-appear-in-console-local-deployment]]
+== Dónde aparecen las etiquetas en la implementación local de NetApp Console
+
+Una vez definidas y aplicadas las etiquetas, hay varias áreas de la implementación local de NetApp Console que las utilizan:
+
+* *Inventario*: ver las etiquetas de un recurso, incluidas las aplicadas durante la detección o el aprovisionamiento, y añadir o eliminar etiquetas manuales en un recurso dentro del ámbito.
+* *Detección y aprovisionamiento del sistema*: aplica etiquetas a un sistema recién detectado o a un volumen o LUN recién creado como paso opcional.
+
+
+Aplicas etiquetas a la implementación local de NetApp Console a través de la interfaz de usuario o de la API de Labels. La implementación local de NetApp Console no vuelve a escribir las etiquetas en ONTAP, Unified Manager ni en otros sistemas de origen.

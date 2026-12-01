@@ -80,10 +80,10 @@ La implementación local de Console incluye políticas definidas por el sistema 
 | Nombre | Tipo | Reserva de espacio | Modo Autogrow | Política de tiering | Tipo de volumen (NAS) | Resumen 
 
 
-| por defecto | Definido por el sistema | Valor predeterminado del sistema | Valor predeterminado del sistema | ninguna | Valor predeterminado del sistema | Úsalo para cargas de trabajo generales en las que el comportamiento predeterminado de la plataforma en cuanto a capacidad resulte aceptable. 
+| Predeterminado | Definido por el sistema | Valor predeterminado del sistema | Crecer | Ninguno | Valor predeterminado del sistema | Úsalo para cargas de trabajo generales en las que el comportamiento predeterminado de la plataforma en cuanto a capacidad resulte aceptable. 
 
 
-| producción | Definido por el sistema | Valor predeterminado del sistema | crecer | ninguna | Valor predeterminado del sistema | Úsalo para cargas de trabajo de producción que deban ampliarse automáticamente para evitar fallos por falta de espacio. 
+| Producción | Definido por el sistema | Valor predeterminado del sistema | Crecer | Ninguno | Valor predeterminado del sistema | Úsalo para cargas de trabajo de producción. 
 |===
 
 
@@ -95,13 +95,13 @@ La implementación local de Console incluye políticas definidas por el sistema 
 | Nombre | Tipo | Cifrado | Protección contra ransomware | FIPS | Resumen 
 
 
-| por defecto | Definido por el sistema | cualquier | cualquier | cualquier | Utilízalo para cargas de trabajo donde el comportamiento de seguridad predeterminado de la plataforma sea aceptable. 
+| Predeterminado | Definido por el sistema | Cualquiera | Cualquiera | Cualquiera | Utilízalo para cargas de trabajo donde el comportamiento de seguridad predeterminado de la plataforma sea aceptable. 
 
 
-| anti-ransomware | Definido por el sistema | cualquier | en | cualquier | Úsalo para cargas de trabajo que contengan datos confidenciales o datos críticos para el negocio y que requieran protección activa contra el ransomware. 
+| Antiransomware | Definido por el sistema | Cualquiera | En | Cualquiera | Úsalo para cargas de trabajo que contengan datos confidenciales o datos críticos para el negocio y que requieran protección activa contra el ransomware. 
 
 
-| producción | Definido por el sistema | habilitado | cualquier | cualquier | Úsalo para cargas de trabajo de producción donde se requiera el cifrado para el cumplimiento. 
+| Producción | Definido por el sistema | Cualquiera | Cualquiera | Cualquiera | Úsalo para cargas de trabajo de producción. 
 |===
 
 
@@ -113,8 +113,8 @@ La implementación local de Console incluye políticas definidas por el sistema 
 | Nombre | Tipo | Instantáneas por hora | Instantáneas diarias | Instantáneas semanales | Instantáneas mensuales | Resumen 
 
 
-| por defecto | Definido por el sistema | 6 | 2 | 2 | 0 | Úsalo para cargas de trabajo estándar que requieren puntos de recuperación a corto plazo sin la sobrecarga de retención a largo plazo. 
+| Predeterminado | Definido por el sistema | 6 | 2 | 2 | 0 | Úsalo para cargas de trabajo estándar que requieren puntos de recuperación a corto plazo sin la sobrecarga de retención a largo plazo. 
 
 
-| 3 meses - por horas | Definido por el sistema | 23 | 6 | 4 | 3 | Úsalo para cargas de trabajo reguladas o críticas para el negocio que requieren puntos de recuperación intradía granulares y una retención histórica de tres meses. 
+| 3 meses-cada hora | Definido por el sistema | 23 | 6 | 4 | 3 | Úsalo para cargas de trabajo reguladas o críticas para el negocio que requieren puntos de recuperación intradía granulares y una retención histórica de tres meses. 
 |===

@@ -1,0 +1,196 @@
+---
+sidebar: sidebar 
+permalink: task-labels-manage.html 
+keywords: labels, label catalog, labeling rules, netapp console local 
+summary: Crear y gestionar el catálogo de etiquetas y las reglas de etiquetado en la implementación local de NetApp Console. 
+---
+= Gestionar etiquetas en la implementación local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Gestiona las etiquetas en la implementación local de NetApp NetApp Console para asociar contexto empresarial, como el sitio, el entorno y la aplicación, a sistemas, SVMs, volúmenes y LUNs. Puedes definir las claves y los valores disponibles en tu organización y automatizar cómo se aplican las etiquetas mediante reglas de etiquetado.
+
+
+
+[[before-you-begin]]
+== Antes de empezar
+
+* Además de tu rol de acceso actual, asegúrate de que tengas asignado el rol Label admin o Label user para aplicar etiquetas. El rol Label admin también es necesario para crear o gestionar el catálogo de etiquetas y las reglas de etiquetado. link:reference-iam-labels-roles.html["Más información sobre los roles de acceso a las etiquetas"].
+* Detecta al menos un sistema ONTAP para que haya recursos para etiquetar.
+
+
+
+
+[[manage-the-label-catalog]]
+== Gestionar el catálogo de etiquetas
+
+El catálogo de etiquetas define qué claves están disponibles para usar en toda tu organización. Cada clave tiene su propio conjunto de valores.
+
+
+
+[[create-a-label]]
+=== Crear una etiqueta
+
+Define una clave de etiqueta y sus valores para que tu equipo pueda describir los recursos de almacenamiento utilizando términos empresariales coherentes.
+
+.Pasos
+. Selecciona *Administración > Etiquetas*.
+. Selecciona *Catálogo de etiquetas*.
+. Selecciona *Crear etiqueta*.
+. En el cuadro de diálogo *Crear etiqueta*, introduce lo siguiente:
++
+** *Nombre de la clave*: introduce un nombre único para la clave de la etiqueta, por ejemplo `Environment`.
+** *Descripción*: (opcional) introduce una descripción de la clave de la etiqueta.
+** *Valores*: selecciona o introduce uno o varios valores para esta clave, por ejemplo `Dev`, `Test` y `Production`.
+
+
+. Selecciona *Crear*.
+
+
+
+
+[[edit-or-delete-a-label]]
+=== Editar o eliminar una etiqueta
+
+Mantén actualizado tu catálogo de etiquetas modificando los valores o retirando las etiquetas que tu organización ya no usa.
+
+Puedes editar o eliminar una etiqueta siempre que no la esté usando en ese momento una regla de etiquetado ni esté asociada a un recurso de almacenamiento. Al editar una etiqueta, también puedes añadir o eliminar valores concretos de esa etiqueta.
+
+.Pasos
+. Selecciona *Administración > Etiquetas*.
+. Selecciona *Catálogo de etiquetas*.
+. Para la etiqueta que quieras actualizar, selecciona el menú de acciones image:icon-action.png["Un icono formado por tres puntos alineados"] y, a continuación, selecciona *Editar* o *Eliminar*.
++
+** Al seleccionar *Editar* se abre el cuadro de diálogo *Editar etiqueta*, donde puedes actualizar la descripción o la lista de valores (añadir nuevos valores o eliminar aquellos que ya no sean necesarios). El nombre de la clave no se puede modificar una vez creada la etiqueta.
+** Al seleccionar *Eliminar*, eliminas toda la etiqueta, incluidos todos sus valores.
+
+
+. Confirma tus cambios.
++
+
+NOTE: No puedes eliminar una etiqueta a la que haga referencia una regla de etiquetado o que esté asociada actualmente a un recurso de almacenamiento. Quita primero la referencia de la regla o del recurso y, después, elimina la etiqueta. Tampoco puedes eliminar un valor concreto mientras una regla de etiquetado lo use, ni puedes eliminar el último valor restante de una etiqueta; en su lugar, elimina la etiqueta. Los nombres de las claves no distinguen entre mayúsculas y minúsculas, así que no puedes crear una nueva etiqueta que se diferencie de una ya existente solo por las mayúsculas y minúsculas.
+
+
+
+
+
+[[download-the-label-catalog]]
+=== Descarga el catálogo de etiquetas
+
+Guarda una copia de las claves y los valores de tus etiquetas para poder revisarlos fuera de la implementación local de NetApp Console.
+
+.Pasos
+. Selecciona *Administración > Etiquetas*.
+. Selecciona *Catálogo de etiquetas*.
+. (Opcional) Busca las filas que quieras incluir.
+. (Opcional) Abre la lista de columnas situada a la derecha del encabezado de la tabla, selecciona las columnas que quieras incluir y haz clic en *Aplicar*.
+. Selecciona el icono de descarga.
++
+El archivo CSV contiene las filas y columnas que se muestran en la tabla.
+
+
+
+
+
+[[manage-labeling-rules]]
+== Gestionar las reglas de etiquetado
+
+Una regla de etiquetado aplica automáticamente una etiqueta a los recursos de un tipo determinado (sistema, SVM, volumen o LUN) que coinciden con las condiciones que definas. Cada tipo de recurso tiene su propio conjunto de condiciones de coincidencia, por ejemplo:
+
+* *Sistemas*: tipo de sistema, sistema, dirección IP y versión del sistema.
+* *SVMs*: nombre, sistema y protocolos permitidos.
+* *Volúmenes*: nombre, capacidad total de datos, máquina virtual de almacenamiento, sistema y nivel local.
+* *LUNs*: tipo de sistema principal, nombre, capacidad total y sistema.
+
+
+Puedes añadir varias condiciones a una regla para limitar su alcance, por ejemplo, una regla que coincida con sistemas en los que *Tipo de sistema* sea *On-premises ONTAP* para etiquetar todos tus sistemas On-premises ONTAP. También puedes excluir recursos específicos de la regla mediante excepciones, incluso si esos recursos cumplen las condiciones de la regla.
+
+
+
+[[create-a-labeling-rule]]
+=== Crear una regla de etiquetado
+
+Aplica automáticamente una etiqueta a todos los recursos que cumplan tus condiciones para que no tengas que etiquetarlos uno por uno.
+
+.Pasos
+. Selecciona *Administración > Etiquetas*.
+. Selecciona *Reglas*.
+. Selecciona *Crear regla*.
+. Introduce lo siguiente:
++
+** *Nombre de la regla*: introduce un nombre único para la regla.
+** *Recursos de almacenamiento*: selecciona el tipo de recurso al que se aplica esta regla (sistema, SVM, volumen o LUN).
+** *Aplicar a objetos secundarios*: (opcional) aplica también la etiqueta de esta regla a los recursos que se encuentran por debajo del recurso coincidente. En el caso de un sistema, esto se aplica en cascada a sus SVM, a sus volúmenes y a los LUN de esos volúmenes (para ONTAP), o directamente a sus LUN (para E-Series). Un sistema StorageGRID no tiene elementos secundarios a los que se pueda asignar una etiqueta, por lo que esta configuración no tiene ningún efecto para StorageGRID. Esta configuración no está disponible para una regla en un LUN, ya que un LUN siempre está al final de la jerarquía.
+** *Frecuencia de la regla*: selecciona *Ejecutar automáticamente* para aplicar la etiqueta a todos los recursos que cumplan los criterios ahora y a cualquier recurso que los cumpla en el futuro, o *Ejecutar una vez* para aplicar la etiqueta solo a los recursos que cumplan los criterios en ese momento. Una regla de *Ejecutar una vez* deja de aplicar etiquetas tras su ejecución, hasta que la vuelvas a ejecutar.
+** *Condiciones*: añade una o varias condiciones, específicas del tipo de recurso, que el recurso debe cumplir para que se aplique la regla.
+** *Etiqueta que se aplicará*: selecciona la clave y el valor de la etiqueta a los que se aplica esta regla en los recursos que coincidan, por ejemplo `Site=RTP`.
+** *Excepciones*: (opcional) excluye recursos específicos de la regla, aunque cumplan las condiciones, utilizando el mismo tipo de condiciones.
+
+
+. Selecciona *Probar regla* para obtener una vista previa de los recursos a los que afectará la regla, junto con la nueva etiqueta y cualquier otra etiqueta que ya tengan asignada esos recursos.
+. Selecciona *Crear*.
+
+
+
+
+[[manage-an-existing-labeling-rule]]
+=== Gestiona una regla de etiquetado existente
+
+Mantén precisas las etiquetas a las que se aplica una regla a medida que cambia tu entorno ajustando, pausando o eliminando la regla.
+
+.Pasos
+. Selecciona *Administración > Etiquetas*.
+. Selecciona *Reglas*.
+. Para la regla que quieras actualizar, selecciona el menú de acciones image:icon-action.png["Un icono formado por tres puntos alineados"] y luego selecciona una de las siguientes opciones:
++
+** *Editar* o *Eliminar*.
+** *Activar* o *Desactivar*: al desactivar una regla de *Ejecución automática*, dejas de aplicar etiquetas nuevas, pero las etiquetas que ya asignaste no cambian.
+** *Ejecutar de nuevo*: disponible para las reglas de *Ejecutar una vez*. Vuelve a aplicar la regla a los recursos que actualmente cumplen sus condiciones.
+
+
+. Confirma tus cambios.
++
+
+NOTE: No puedes cambiar el tipo de recurso de una regla ni la configuración de *Aplicar a objetos secundarios* después de crearla. Para cambiar cualquiera de las dos, elimina la regla y crea una nueva con la configuración que quieras. Eliminar una regla quita las etiquetas que aplicó esa regla, incluidas las que aplicó a los objetos secundarios. Al editar el nombre, las condiciones, las excepciones o la etiqueta de una regla, la regla se vuelve a ejecutar: los recursos que ya no coincidan pierden la etiqueta de esa regla, y los nuevos que coincan la obtienen. Las etiquetas aplicadas por otras reglas o manualmente no se ven afectadas.
+
+
+
+
+
+[[download-labeling-rules]]
+=== Descargar las normas de etiquetado
+
+Guarda una copia de tus reglas de etiquetado para poder comprobar qué etiquetas se aplican automáticamente.
+
+.Pasos
+. Selecciona *Administración > Etiquetas*.
+. Selecciona *Reglas*.
+. (Opcional) Busca las filas que quieras incluir.
+. (Opcional) Abre la lista de columnas situada a la derecha del encabezado de la tabla, selecciona las columnas que quieras incluir y haz clic en *Aplicar*.
+. Selecciona el icono de descarga.
++
+El archivo CSV contiene las filas y columnas que se muestran en la tabla.
+
+
+
+
+
+[[manage-labels-from-inventory]]
+== Gestiona etiquetas desde Inventory
+
+Mantén actualizadas las etiquetas de un recurso añadiéndolas, modificándolas o eliminándolas directamente desde tu vista de inventario.
+
+Puedes añadir, actualizar o eliminar etiquetas directamente desde *Inventory*, sin salir de la página. Esto funciona tanto si un recurso ya tiene etiquetas como si se incorporó antes de que existieran las etiquetas o si aún no tiene ninguna. Solo puedes añadir, actualizar o eliminar etiquetas aplicadas manualmente. Una etiqueta aplicada por una regla de etiquetado es visible, pero está bloqueada y solo puedes eliminarla si editas o eliminas esa regla. Si no tienes el rol Label admin o Label user, pero puedes abrir el recurso, igualmente puedes ver su columna de etiquetas, usar el filtro de etiquetas y leer sus chips de etiquetas, pero no puedes añadirlas, actualizarlas ni eliminarlas.
+
+.Pasos
+. Selecciona *Almacenamiento > Flotas*.
+. Selecciona *Inventario*.
+. Busca el sistema, la SVM, el volumen o el LUN que quieras etiquetar.
+. Selecciona las etiquetas de ese recurso y, a continuación, añade, actualiza o elimina las claves y los valores de las etiquetas según sea necesario.
+

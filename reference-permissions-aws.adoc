@@ -1,0 +1,104 @@
+---
+sidebar: sidebar 
+permalink: reference-permissions-aws.html 
+keywords: aws, permissions, iam, amazon s3, backup and recovery, search and restore, datalock 
+summary: Revisa los permisos de AWS que necesita el usuario de IAM para NetApp Backup and Recovery en la implementación local de NetApp Console. 
+---
+= Permisos de AWS para NetApp Backup and Recovery en la implementación local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Otorga los permisos de AWS que NetApp Backup and Recovery necesita para que la implementación local de NetApp Console pueda gestionar tus recursos de Backup and Recovery en Amazon S3.
+
+Asigna los permisos al usuario de IAM cuyo ID de clave de acceso y clave de acceso secreta añadas a la implementación local de NetApp Console. La VM de la implementación local de NetApp Console utiliza estas credenciales para realizar solicitudes a la API de AWS.
+
+Backup and Recovery también requiere permisos de S3 para el clúster ONTAP. Para conocer la política de ONTAP y los requisitos actuales del destino, consulta https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html#set-up-s3-permissions["Configura los permisos de S3 para NetApp Backup and Recovery"^].
+
+
+
+[[required-aws-permissions-for-backup-and-recovery]]
+== Permisos de AWS necesarios para Backup and Recovery
+
+Concede estos permisos para las operaciones estándar de Backup and Recovery:
+
+* s3:GetBucketLocation
+* s3:ListAllMyBuckets
+* s3:ListBucket
+* s3:CreateBucket
+* s3:GetLifecycleConfiguration
+* s3:PutLifecycleConfiguration
+* s3:PutBucketTagging
+* s3:ListBucketVersions
+* s3:GetBucketAcl
+* s3:PutBucketPublicAccessBlock
+* s3:GetObject
+* ec2:DescribeVpcEndpoints
+* kms:ListAliases
+* s3:PutEncryptionConfiguration
+
+
+
+
+[[additional-aws-permissions-for-search-and-restore]]
+== Permisos adicionales de AWS para Search and Restore
+
+Concede estos permisos adicionales cuando utilices Search and Restore:
+
+* s3:CreateBucket
+* s3:DeleteObject
+* s3:DeleteObjectVersion
+* s3:GetBucketAcl
+* s3:ListBucket
+* s3:ListBucketVersions
+* s3:ListBucketMultipartUploads
+* s3:PutObject
+* s3:PutBucketAcl
+* s3:PutLifecycleConfiguration
+* s3:PutBucketPublicAccessBlock
+* s3:AbortMultipartUpload
+* s3:ListMultipartUploadParts
+
+
+
+
+[[additional-aws-permissions-for-datalock]]
+== Permisos adicionales de AWS para DataLock
+
+Concede estos permisos adicionales cuando utilices DataLock:
+
+* s3:GetObjectVersionTagging
+* s3:GetBucketObjectLockConfiguration
+* s3:GetObjectVersionAcl
+* s3:PutObjectTagging
+* s3:DeleteObject
+* s3:DeleteObjectTagging
+* s3:GetObjectRetention
+* s3:DeleteObjectVersionTagging
+* s3:PutObject
+* s3:GetObject
+* s3:PutBucketObjectLockConfiguration
+* s3:GetLifecycleConfiguration
+* s3:ListBucketByTags
+* s3:GetBucketTagging
+* s3:DeleteObjectVersion
+* s3:ListBucketVersions
+* s3:ListBucket
+* s3:PutBucketTagging
+* s3:GetObjectTagging
+* s3:PutBucketVersioning
+* s3:PutObjectVersionTagging
+* s3:GetBucketVersioning
+* s3:GetBucketAcl
+* s3:BypassGovernanceRetention
+* s3:PutObjectRetention
+* s3:GetBucketLocation
+* s3:GetObjectVersion
+
+
+Una vez que hayas configurado los permisos, link:task-adding-aws-accounts.html["añade las credenciales de AWS a la implementación local de NetApp Console"].

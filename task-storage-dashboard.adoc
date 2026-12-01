@@ -18,7 +18,7 @@ Utiliza el panel de control de la página de inicio en la implementación local 
 
 El panel de control de la página de inicio se limita automáticamente solo a las flotas y sistemas que estás autorizado a ver. También puedes añadir un panel de control personalizado a la página de inicio para el monitoreo específico de tu rol.
 
-Utiliza las tarjetas como un flujo de trabajo de clasificación por niveles. Empieza por *Fleet health* y *Alerts* para detectar puntos de riesgo. Utiliza *System health status* y *Recommended remediations* para identificar los recursos afectados. Utiliza *Capacity usage*, *Latency*, *Throughput* e *IOPS* para investigar las causas raíz.
+Usa las tarjetas como un flujo de trabajo de triaje por capas. Empieza con *Estado de la flota* y *Alertas* para encontrar puntos críticos de riesgo. Usa *Grupos de alertas remediables* para identificar los recursos afectados. Usa *Uso de la capacidad*, *Latencia*, *Rendimiento* e *IOPS* para investigar las causas raíz.
 
 
 
@@ -29,10 +29,10 @@ La ficha *Estado de la flota* muestra un resumen a grandes rasgos del estado de 
 
 
 
-[[recommended-remediations]]
-== Medidas correctivas recomendadas
+[[remediable-alert-groups]]
+== Grupos de alertas que se pueden solucionar
 
-La ficha *Medidas correctivas recomendadas* recoge los problemas activos y las acciones sugeridas. La ficha prioriza las medidas correctivas en función de la presión sobre la capacidad, los recursos fuera de línea y los riesgos relacionados con la protección.
+La lista *Grupos de alertas que se pueden solucionar* muestra los grupos de alertas que puedes solucionar. Despliega un grupo para leer su descripción y selecciona *Revisar y corregir*. Selecciona *Ver* para abrir la lista completa de *Alertas que se pueden solucionar*.
 
 
 
@@ -82,13 +82,6 @@ La tarjeta *IOPS* muestra las tasas de operaciones de entrada/salida a lo largo 
 == Tarjeta del panel de control (ejemplo de tarjeta de métricas)
 
 La zona inferior del *Dashboard* puede mostrar un dashboard personalizado seleccionado por el usuario, como la latencia media de un ámbito de producción concreto. Utiliza estas tarjetas para realizar un seguimiento específico por equipo, carga de trabajo u objetivo.
-
-
-
-[[system-health-status]]
-== Estado de salud del sistema
-
-La ficha *Estado de salud del sistema* muestra una lista de los sistemas individuales junto con su estado de salud actual. Utiliza esta ficha para identificar rápidamente los sistemas que no funcionan correctamente y relacionar los cambios de estado con las alertas y las señales de rendimiento.
 
 
 

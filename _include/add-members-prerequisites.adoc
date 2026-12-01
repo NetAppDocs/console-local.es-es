@@ -1,0 +1,6 @@
+= 
+:allow-uri-read: 
+
+
+
+NOTE: Antes de añadir miembros, configura un servidor de correo electrónico, ya que la implementación local de NetApp Console envía las invitaciones a través de él. Para añadir usuarios o grupos del directorio, integra también tu servicio de directorio. link:task-console-configure-notifications-delivery.html#configure-an-email-server["Aprende a configurar un servidor de correo electrónico"]. link:task-iam-active-directory-integrate.html["Descubre cómo integrar con tu servicio de directorio"].

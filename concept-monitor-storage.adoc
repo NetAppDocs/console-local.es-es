@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-monitor-storage.html 
 keywords: monitor, health, performance, alerts, workload analyzer, remediation, netapp console local, console local 
-summary: NetApp Console la implementación local ofrece paneles de estado para toda la flota, análisis detallados de volúmenes, alertas configurables y medidas correctivas guiadas o automatizadas, así puedes identificar y resolver problemas de almacenamiento antes de que afecten las cargas de trabajo. 
+summary: Supervisa el almacenamiento en la implementación local de NetApp Console con paneles de control del estado de toda la flota, análisis de volúmenes, alertas configurables y corrección guiada o automatizada. 
 ---
 = Supervisión del almacenamiento en la implementación local de NetApp Console
 :hardbreaks:

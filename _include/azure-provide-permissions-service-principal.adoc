@@ -2,19 +2,20 @@
 :allow-uri-read: 
 
 
+.Pasos
 . Selecciona *Administración > Credenciales*.
-. Selecciona *Add Credentials* y sigue los pasos del asistente.
+. Selecciona *Credenciales de la nube*.
+. Selecciona *Add Credentials*.
+. Selecciona *Microsoft Azure* y la implementación local de NetApp Console como ubicación de las credenciales.
+. Introduce un nombre de credencial y la siguiente información sobre la entidad de servicio:
 +
-.. *Ubicación de las credenciales*: selecciona *Microsoft Azure > Agente*.
-.. *Definir credenciales*: Introduce la información sobre la entidad de servicio de Microsoft Entra que concede los permisos necesarios:
-+
-*** ID de la aplicación (cliente)
-*** ID de directorio (tenant)
-*** Secreto del cliente
+** ID de la aplicación (cliente)
+** ID de directorio (tenant)
+** Secreto de cliente
 
 
-.. *Suscripción a Marketplace*: vincula una suscripción a Marketplace con estas credenciales suscribiéndote ahora o seleccionando una suscripción ya existente.
-.. *Revisar*: Comprueba los datos de las nuevas credenciales y selecciona *Add*.
+. Revisa la información y selecciona *Add*.
 
 
-
+.Resultado
+La implementación local de NetApp Console almacena las credenciales. No muestra el secreto del cliente después de que añadas las credenciales.

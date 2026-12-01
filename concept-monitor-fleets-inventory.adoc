@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: concept-monitor-fleets-inventory.html 
-keywords: inventory, fleet inventory, systems, volumes, capacity, security, performance, monitoring, ONTAP, clusters, fleet visibility, capacity planning, storage governance, netapp console local 
+keywords: inventory, fleet inventory, systems, volumes, capacity, security, performance, protection, health, monitoring, ONTAP, clusters, fleet visibility, capacity planning, storage governance, netapp console local 
 summary: Utiliza el inventario para supervisar el estado de la flota y analizar los recursos de almacenamiento en una implementación local de NetApp Console. 
 ---
 = Supervisa flotas utilizando el inventario en la implementación local de NetApp Console
@@ -14,9 +14,9 @@ summary: Utiliza el inventario para supervisar el estado de la flota y analizar 
 
 
 [role="lead"]
-En una implementación local de NetApp Console, utiliza el inventario para supervisar el estado de la flota e investigar los recursos de almacenamiento en todo tu entorno. El inventario ofrece vistas de capacidad, seguridad y rendimiento que te ayudan a identificar problemas, comprender el uso de la capacidad y hacer un seguimiento de los sistemas de almacenamiento gestionados.
+En una implementación local de NetApp Console, utiliza el inventario para supervisar el estado de la flota e investigar los recursos de almacenamiento en todo tu entorno. El inventario ofrece vistas de capacidad, seguridad, rendimiento, protección y estado que te ayudan a identificar problemas, comprender la utilización de los recursos y realizar un seguimiento de los sistemas de almacenamiento gestionados.
 
-«Inventario» es, ante todo, un espacio de trabajo informativo y de diagnóstico. Desde «Inventario», puedes revisar los sistemas, volúmenes y otros objetos de almacenamiento de todas tus flotas y realizar acciones habituales como el aprovisionamiento de recursos de almacenamiento. Para operaciones avanzadas de gestión del almacenamiento, la implementación local de NetApp Console te redirige a System Manager.
+Inventario es principalmente un espacio de trabajo informativo y de diagnóstico. Desde Inventario, puedes revisar sistemas, volúmenes y otros objetos de almacenamiento en todas tus flotas y realizar acciones comunes, como aprovisionar recursos de almacenamiento. Para operaciones avanzadas de gestión del almacenamiento, la implementación local de NetApp Console te redirige a System Manager.
 
 
 
@@ -40,11 +40,13 @@ Dependiendo de dónde accedas a *Inventory*, el ámbito que se muestre puede ser
 *Inventario* ofrece varias vistas que te ayudan a analizar diferentes aspectos de tu entorno de almacenamiento.
 
 Capacidad:: Consulta el uso de la capacidad e identifica los sistemas, volúmenes y otros objetos de almacenamiento que consumen recursos de almacenamiento.
+Protection:: Revisa la cobertura de protección y el estado de las relaciones en todos los recursos de almacenamiento gestionados.
+Salud:: Revisa los fallos de hardware y el estado operativo de los recursos de almacenamiento gestionados.
 Seguridad:: Revisa la información relacionada con la seguridad y el estado de cumplimiento en los recursos de almacenamiento gestionados.
 Rendimiento:: Analiza los indicadores relacionados con el rendimiento e identifica los recursos que puedan requerir un análisis más detallado.
 
 
-La información que se muestra varía en función de la vista seleccionada y del tipo de objeto.
+La información que se muestra varía en función de la dimensión seleccionada y de la pestaña del objeto.
 
 
 
@@ -58,6 +60,8 @@ Utiliza *Inventario* para:
 * Supervisa los sistemas de almacenamiento gestionados
 * Identifica los volúmenes y otros objetos que consumen capacidad
 * Investiga posibles problemas de seguridad o rendimiento
+* Revisar la cobertura de protección y el estado de la relación
+* Detectar fallos de hardware y otros problemas relacionados con el estado operativo
 * Localiza los recursos que requieren atención administrativa
 
 

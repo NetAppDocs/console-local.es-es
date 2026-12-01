@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-manage-storage.html 
 keywords: fleet management, folders, fleets, storage management, storage classes, provisioning, netapp console local 
-summary: Descubre cómo funcionan la gestión de flotas y la gestión de almacenamiento en NetApp Console en una implementación local, incluyendo la jerarquía, el control de acceso, los estándares y los métodos de aprovisionamiento. 
+summary: Descubre cómo funcionan la gestión de flotas y la gestión del almacenamiento en una implementación local de NetApp Console, incluida la jerarquía, el control de acceso, los estándares y el aprovisionamiento. 
 ---
 = Conoce la gestión de flotas en la implementación local de NetApp Console
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: Descubre cómo funcionan la gestión de flotas y la gestión de almacen
 
 
 [role="lead"]
-La gestión de flotas en la implementación local de NetApp Console es la práctica de organizar los sistemas de almacenamiento en grupos lógicos para que puedas aplicar políticas coherentes, controlar el acceso y supervisar el estado de los clústeres relacionados. En lugar de gestionar cada clúster de forma independiente, la gestión de flotas te permite tratar tu flota como un conjunto común de recursos para cumplir tus objetivos de almacenamiento de datos.
+Organiza los sistemas de almacenamiento en flotas en la implementación local de NetApp Console para que puedas aplicar políticas coherentes, controlar el acceso y supervisar el estado de los clústeres relacionados, en lugar de gestionar cada clúster de forma independiente.
 
 A medida que tu entorno de almacenamiento crece, gestionar clústeres individuales deja de ser práctico. La gestión de flotas resuelve esto dándote una forma estructurada de agrupar sistemas relacionados, delegar responsabilidades y asegurarte de que cada clúster opere bajo los mismos estándares.
 
@@ -81,11 +81,11 @@ La implementación local de la consola permite la supervisión del estado y el r
 [[how-storage-management-works]]
 == Cómo funciona la gestión del almacenamiento
 
-La gestión del almacenamiento consiste en definir normas de almacenamiento, aplicarlas de forma coherente y gestionar las cargas de trabajo para que se mantengan alineadas a lo largo del tiempo. En la implementación local de Console, dichas normas se expresan como políticas de clase de almacenamiento y clases de almacenamiento, se aplican a flotas y se hacen cumplir mediante flujos de trabajo de aprovisionamiento regidos por RBAC y el registro de auditoría.
+La gestión del almacenamiento consiste en definir estándares de almacenamiento, aplicarlos de forma coherente y gestionar las cargas de trabajo para que se mantengan alineadas con el tiempo. En la implementación local de NetApp Console, esos estándares se expresan como políticas de clase de almacenamiento y clases de almacenamiento, y los aplicas al aprovisionar un volumen o un LUN, o al asociar una clase con un volumen que ya existe. El aprovisionamiento se mantiene dentro de las flotas a las que puedes acceder y está gobernado por RBAC y el registro de auditoría.
 
 La implementación local de NetApp Console integra cuatro conceptos en un único flujo de trabajo:
 
-* Las *flotas* definen el ámbito en el que gestionas el almacenamiento. Una flota agrupa sistemas para que puedas controlar el acceso, aplicar normas de forma coherente y gestionar los recursos como una unidad.
+* Las *flotas* definen el ámbito en el que gestionas el almacenamiento. Una flota agrupa sistemas para que puedas controlar el acceso y gestionarlos como una unidad.
 * Las *políticas de clase de almacenamiento* definen los estándares como módulos reutilizables (rendimiento, capacidad, seguridad, protección de datos).
 * *Las clases de almacenamiento* expresan la finalidad de la carga de trabajo. Una clase de almacenamiento es una plantilla con nombre compuesta por una o más políticas.
 * *Los flujos de trabajo de aprovisionamiento* crean almacenamiento dentro de unos límites preestablecidos. Los distintos flujos de trabajo toman decisiones de configuración de forma diferente, pero todos pueden aplicar clases de almacenamiento y siguen estando gobernados por RBAC y el registro de auditoría.
@@ -99,8 +99,10 @@ La implementación local de NetApp Console integra cuatro conceptos en un único
 La implementación local de NetApp Console admite tres métodos de aprovisionamiento, todos ellos regulados por RBAC, el registro de auditoría y las normas de clase de almacenamiento:
 
 * *Aprovisionamiento manual* - Tú seleccionas el sistema de destino y especificas directamente los detalles de configuración. Usa esto cuando necesites un control explícito sobre la selección y la configuración del sistema.
+
+
 * *Aprovisionamiento automatizado* - tú proporcionas los datos de la carga de trabajo y, si lo deseas, seleccionas una clase de almacenamiento. La implementación local de NetApp Console recomienda la ubicación más adecuada y aplica ajustes basados en las clases para reducir las decisiones manuales.
-* *Aprovisionamiento asistido por IA (agente)*: describes lo que necesitas en lenguaje natural. La implementación local de NetApp Console propone un plan sujeto a las restricciones de RBAC y clases de almacenamiento, y solo realiza el aprovisionamiento después de que lo revises y apruebes.
+* *Aprovisionamiento asistido por IA (agéntico)* - describes lo que necesitas en lenguaje natural. La implementación local de NetApp Console propone un plan sujeto a restricciones de RBAC y clases de almacenamiento, y luego lo aprovisiona. Tú eliges si quieres aprobar primero el plan o dejar que el asistente continúe sin preguntarte.
 
 
 

@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-console-configure-notifications-delivery.html 
-keywords: console local, SMTP, email server, webhook,  notifications delivery, alert routing, incident response, operational awareness, third-party integration, SIEM 
-summary: Configura los canales de entrega de notificaciones para la implementación local de NetApp Console. 
+keywords: console local, SMTP, email server, webhook, webhook destination, audit logs, export audit logs, edit webhook, refresh webhook destination, remove webhook destination, notifications delivery, alert routing, incident response, operational awareness, third-party integration, SIEM 
+summary: Configura el correo electrónico y los webhooks para las notificaciones de alertas y la exportación del registro de auditoría, y edita, actualiza o elimina destinos de webhook en la implementación local de NetApp Console. 
 ---
-= Configura los canales de entrega de notificaciones en la implementación local de NetApp Console
+= Configura la entrega de correo electrónico y webhook para las notificaciones y los registros de auditoría en la implementación local de NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,10 +14,10 @@ summary: Configura los canales de entrega de notificaciones para la implementaci
 
 
 [role="lead"]
-En una implementación local de NetApp Console, puedes configurar varios canales para las notificaciones de alertas, incluyendo correo electrónico y webhooks.
+Configura los canales de correo electrónico y webhook en la implementación local de NetApp Console para que las notificaciones de alertas y los registros de auditoría lleguen a las personas y herramientas que actúan en consecuencia.
 
 .Roles de acceso necesarios
-Superadministrador o administrador de la organización. link:reference-iam-predefined-roles.html["Conoce los roles de acceso"].
+Superadministrador, administrador de la organización o administrador de operaciones de NetApp Console. link:reference-iam-console-operations-roles.html["Más información sobre los roles de operaciones de NetApp Console"].
 
 De forma predeterminada, la implementación local de Console muestra las notificaciones a través de su sistema de notificaciones integrado. Configurar canales de entrega adicionales te permite recibir notificaciones de la forma que mejor se adapte a tu flujo de trabajo.
 
@@ -83,10 +83,14 @@ Si la prueba falla, vuelve a verificar la configuración que introdujiste y aseg
 
 Configura webhooks para enviar notificaciones desde la implementación local de Console a otras herramientas o servicios. Puedes configurar varios webhooks, cada uno apuntando a un endpoint diferente. Por ejemplo, uno para un SIEM y otro para un servicio de avisos de guardia.
 
+Los webhooks también pueden recibir registros de auditoría. link:task-audit-console-activity.html#export-audit-logs-to-external-applications["Descubre cómo exportar registros de auditoría a un webhook"].
+
 Después de crear un webhook, los usuarios con el rol de Storage admin pueden asignarlo a reglas de alerta específicas. Por ejemplo, pueden enviar alertas críticas por correo electrónico mientras envían todas las alertas a una herramienta de monitorización de terceros a través de un webhook.
 
 
-NOTE: La implementación local de la consola no aplica control de acceso a los endpoints de webhook. Cualquier usuario o sistema que pueda acceder a la URL del endpoint recibe los datos de la alerta. Asegúrate de que el acceso a la aplicación receptora esté restringido a los usuarios autorizados mediante los propios controles de acceso de esa aplicación.
+NOTE: La implementación local de NetApp Console no aplica control de acceso en los endpoints de webhook. Cualquier usuario o sistema que pueda acceder a la URL del endpoint recibe la alerta o los datos de auditoría. Asegúrate de que el acceso a la aplicación receptora esté restringido a los usuarios autorizados mediante los propios controles de acceso de esa aplicación.
+
+Las credenciales de los webhooks, como los encabezados de autenticación y los tokens, se almacenan en el almacén de secretos de la implementación local de NetApp Console. Solo los usuarios con el rol de Super admin o Organization admin pueden ver los valores de las credenciales; los demás roles solo ven el nombre del webhook, el endpoint y el estado de entrega. Rotar una credencial de webhook es una acción manual iniciada por el administrador; la implementación local de NetApp Console no rota las credenciales automáticamente.
 
 .Antes de empezar
 Confirma que la implementación local de Console pueda comunicarse con la aplicación receptora a través de la red y recopila la URL del endpoint, el método HTTP y cualquier detalle de autenticación o certificado que requiera esa aplicación.
@@ -98,6 +102,7 @@ Confirma que la implementación local de Console pueda comunicarse con la aplica
 . Introduce los datos necesarios para el webhook:
 +
 ** Un nombre descriptivo para el webhook.
+** *Descripción*: para qué sirve el webhook, por ejemplo, para el enrutamiento de notificaciones o de registros de auditoría.
 ** La URL del punto final proporcionada por la aplicación receptora.
 ** Método HTTP
 ** Opcional: un certificado autofirmado en formato PEM.
@@ -114,3 +119,61 @@ Utiliza JSON para webhooks de uso general y puntos finales REST personalizados. 
 Una vez que guardes el webhook, estará disponible para que los usuarios lo seleccionen donde se admitan webhooks, como en las opciones de entrega de alertas. link:task-alert-rules-manage.html["Descubre cómo crear reglas de alerta y asignar webhooks para el envío de alertas."]
 
 
+
+Cada webhook configurado muestra la hora de su última entrega correcta, su último fallo con un resumen del error y su tasa de éxito en las entregas de las últimas 24 horas, lo que te permite comprobar que el webhook funciona sin salir de la página Configuration.
+
+
+
+[[edit-a-webhook-destination]]
+[[edit-a-webhook]]
+=== Editar un destino de webhook
+
+Actualiza el punto final, el certificado, los encabezados o el formato de un webhook para que la aplicación receptora siga recibiendo los registros de auditoría.
+
+.Pasos
+. Selecciona *Administración > Auditoría > Webhooks*.
+. Al final de la fila del webhook, selecciona el menú *...* y, a continuación, selecciona *Editar destino*.
+. Modifica la URL del endpoint, el certificado, los encabezados o el formato.
++
+No puedes cambiar el nombre ni el método HTTP.
+
+. Para comprobar que se puede acceder a la aplicación receptora, selecciona *Probar webhook*.
+. Selecciona *Guardar*.
+
+
+.Resultado
+Vuelves a la página *Webhooks* y la implementación local de NetApp Console muestra el mensaje *Se ha actualizado la configuración del webhook.*
+
+
+
+[[refresh-a-webhook-destination]]
+=== Actualizar un destino de webhook
+
+Comprueba que un destino de webhook esté recibiendo los registros de auditoría al actualizar su estado. La página *Webhooks* muestra el *estado de la conexión*, la *última puesta en cola correcta* y el *último error de cola* para cada destino.
+
+.Pasos
+. Selecciona *Administración > Auditoría > Webhooks*.
+. Al final de la fila correspondiente al webhook, selecciona el menú *...* y, a continuación, selecciona *Actualizar destino*.
+
+
+.Resultado
+La implementación local de NetApp Console muestra el mensaje *Se ha actualizado el destino del webhook.* y actualiza el estado del destino.
+
+
+
+[[remove-a-webhook-destination-from-audit-log-export]]
+=== Eliminar un destino de webhook de la exportación del registro de auditoría
+
+Deja de enviar registros de auditoría a un destino de webhook que ya no utilices, sin eliminar el webhook.
+
+
+CAUTION: Los registros de auditoría dejan de enviarse al destino inmediatamente. Los eventos que se produzcan mientras se elimina el destino no se enviarán, aunque lo vuelvas a añadir más adelante.
+
+.Pasos
+. Selecciona *Administración > Auditoría > Webhooks*.
+. Al final de la fila del webhook, selecciona el menú *...* y luego selecciona *Eliminar destino*.
+. En el cuadro de diálogo *Eliminar destino*, selecciona *Eliminar*.
+
+
+.Resultado
+El destino ya no recibe registros de auditoría. El webhook no se elimina y puedes link:task-audit-console-activity.html#select-existing-webhook-destinations["selecciónalo de nuevo como destino"].

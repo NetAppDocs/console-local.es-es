@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: reference-iam-storage-roles.html 
-keywords: storage roles, Storage admin, Storage viewer, System health specialist, ONTAP management, storage governance, identity and access management, access roles, rbac, netapp console local 
-summary: Puedes asignar los siguientes roles a los usuarios para darles acceso a las funciones de gestión del almacenamiento en la implementación local de NetApp Console. Puedes asignar a los usuarios un rol administrativo para gestionar el almacenamiento o un rol de visualización para monitorear. 
+keywords: storage governance, system health oversight, controlled system changes, operational visibility, delegated storage management, least privilege, Storage admin, Storage viewer, System health specialist, storage system discovery, storage system permissions, system credentials, application roles 
+summary: Los roles de almacenamiento controlan quién gestiona los sistemas de almacenamiento, supervisa el estado de los sistemas o consulta la información de almacenamiento en una implementación local de NetApp Console. 
 ---
-= Roles de acceso al almacenamiento para la implementación local de NetApp Console
+= Roles de almacenamiento para la implementación local de NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,13 +14,15 @@ summary: Puedes asignar los siguientes roles a los usuarios para darles acceso a
 
 
 [role="lead"]
-Puedes asignar los siguientes roles a los usuarios para darles acceso a las funciones de gestión del almacenamiento en la implementación local de NetApp Console. Puedes asignar a los usuarios un rol administrativo para gestionar el almacenamiento o un rol de visualización para monitorear.
+Las funciones de almacenamiento en la implementación local de NetApp Console separan las responsabilidades de administración del sistema, gestión del estado y supervisión.
+
+link:concept-iam-choose-roles.html#application-role-examples["Descubre cómo elegir los roles para la gestión y la supervisión del almacenamiento"].
 
 Los administradores pueden asignar roles de almacenamiento a los usuarios para los siguientes recursos de almacenamiento y funciones:
 
 Recursos de almacenamiento:
 
-* Clústeres de ONTAP locales
+* Sistemas de almacenamiento compatibles
 
 
 Servicios y funciones de la consola:
@@ -28,18 +30,16 @@ Servicios y funciones de la consola:
 * Funciones de estado del almacenamiento
 
 
-.Ejemplo de roles de almacenamiento en una implementación local de NetApp Console
-XYZ Corporation, una empresa multinacional, cuenta con un amplio equipo de ingenieros y administradores de almacenamiento. Permiten a este equipo gestionar los activos de almacenamiento de sus regiones mientras limitan el acceso a tareas principales de implementación local de Console como la gestión de usuarios y la gestión de licencias.
 
-Dentro de un equipo de 12 personas, a dos usuarios se les asigna el rol de *Storage viewer*, que les permite supervisar los recursos de almacenamiento asociados a las flotas de implementación local de Console a las que están asignados. A los nueve restantes se les asigna el rol de *Storage admin*, que incluye la capacidad de gestionar actualizaciones de software, acceder a ONTAP System Manager a través de la implementación local de Console, así como descubrir recursos de almacenamiento (añadir sistemas). A una persona del equipo se le asigna el rol de *System health specialist* para que pueda gestionar el estado de los recursos de almacenamiento de su región, pero sin poder modificar ni eliminar ningún sistema. Esta persona también puede realizar actualizaciones de software en los recursos de almacenamiento de las flotas a las que está asignada.
 
-La organización cuenta con dos usuarios adicionales con el rol de *Organization admin* que pueden gestionar todos los aspectos de la implementación local de la Console, incluida la gestión de usuarios y de licencias, así como varios usuarios con el rol de *Folder or fleet admin* que pueden realizar tareas de administración de la implementación local de la Console para las carpetas y flotas a las que están asignados.
+[[storage-role-permissions]]
+== Permisos de los roles de almacenamiento
 
-La siguiente tabla muestra las acciones que realiza cada rol de almacenamiento.
+Compara los permisos de Storage admin, System health specialist y Storage viewer para decidir quién gestiona los sistemas, quién se encarga de la detección y el estado, y quién solo puede ver el almacenamiento.
 
 [cols="40,20a,20a,20a"]
 |===
-| Función y acción | Administrador de almacenamiento | Especialista en estado del sistema | Visor de almacenamiento 
+| Función y acción | [[storage-admin]]Administrador de almacenamiento | [[system-health-specialist]]Especialista en estado del sistema | [[storage-viewer]]Visor de almacenamiento 
 
 
 4+| *Gestión del almacenamiento*: 
@@ -54,17 +54,26 @@ No
 
 
 
-| Ver sistemas añadidos  a| 
+| Ver los sistemas añadidos en el ámbito asignado  a| 
 Sí
  a| 
 Sí
  a| 
-No
+Sí
 
 
 
 | Eliminar sistemas desde la consola  a| 
 Sí
+ a| 
+No
+ a| 
+No
+
+
+
+| Eliminar sistemas de una flota  a| 
+No
  a| 
 No
  a| 
@@ -91,4 +100,44 @@ Sí
  a| 
 No
 
+
+
+4+| *Notificaciones* 
+
+
+| Ver notificaciones  a| 
+Sí
+ a| 
+No
+ a| 
+Sí
+
+
+
+| Crear reglas de notificación de alertas  a| 
+Sí
+ a| 
+No
+ a| 
+No
+
+
+
+| Modificar las reglas de notificación de alertas  a| 
+Sí
+ a| 
+No
+ a| 
+No
+
+
+
+| Eliminar reglas de notificación de alertas  a| 
+Sí
+ a| 
+No
+ a| 
+No
+
 |===
+Necesitas el rol de administrador de la organización o de superadministrador para eliminar un sistema de una flota.
