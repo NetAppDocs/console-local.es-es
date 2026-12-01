@@ -43,13 +43,13 @@ Ahora puedes habilitar un usuario administrador local para mantener el acceso de
 
 ==== Enruta el tráfico saliente a través de un proxy
 
-Ahora puedes configurar un servidor proxy explícito o transparente para que el tráfico de Internet saliente desde una implementación local de NetApp Console siga las políticas de red de tu organización. https://docs.netapp.com/us-en/console-local/task-proxy-configure.html["Más información sobre la configuración de un servidor proxy"^].
+Ahora puedes configurar un servidor proxy explícito o transparente para el tráfico de salida a Internet desde una implementación local de NetApp Console, de modo que el tráfico se ajuste a las políticas de red de tu organización https://docs.netapp.com/us-en/console-local/task-proxy-configure.html["Más información sobre la configuración de un servidor proxy"^].
 
 
 
 ==== Protege las conexiones con un certificado firmado por una CA
 
-Ahora puedes instalar un certificado HTTPS firmado por una CA para la implementación local de NetApp Console, de modo que las conexiones cumplan con las políticas de seguridad de tu organización. https://docs.netapp.com/us-en/console-local/task-install-ca-cert.html["Más información sobre los certificados HTTPS firmados por una autoridad de certificación (CA)"^].
+Ahora puedes instalar un certificado firmado por una CA para la implementación local de NetApp Console y así cumplir con las políticas de seguridad de tu organización. https://docs.netapp.com/us-en/console-local/task-install-ca-cert.html["Más información sobre los certificados HTTPS firmados por una autoridad de certificación (CA)"^].
 
 
 
@@ -71,15 +71,15 @@ Ahora puedes exportar registros de auditoría desde una implementación local de
 
 
 
-==== Cambia cuándo AutoSupport envía registros y alertas a NetApp Support
+==== Activa AutoSupport y envía los registros al servicio de asistencia de NetApp
 
-Ahora puedes revisar la configuración de AutoSupport en la implementación local de NetApp Console y cambiar cuándo envía los registros y las alertas del sistema de almacenamiento a NetApp Support. AutoSupport está activado de forma predeterminada. https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html["Más información sobre la configuración de AutoSupport"^].
+AutoSupport ya está disponible y activado de forma predeterminada. Puedes activarlo o desactivarlo y elegir el día de la semana y la hora a la que se envían los registros a NetApp Support. También puedes enviar un mensaje de AutoSupport bajo demanda. https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html["Más información sobre la configuración de AutoSupport"^].
 
 
 
 ==== Mueve las conexiones fuera de los puertos de entrada bloqueados antes de actualizar
 
-La versión 5.1.0 bloquea todo el tráfico entrante a la implementación local de NetApp Console, excepto en los puertos TCP 22, 443 y 6443. Las integraciones que usan otros puertos, como el puerto TCP 9083 para la interfaz web, dejan de funcionar después de instalar o actualizar, así que muévelas a un puerto permitido, como HTTPS en el puerto 443, antes de actualizar. https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["Obtén información sobre los puertos de red para la implementación local de NetApp Console"^].
+La versión 5.1.0 bloquea todo el tráfico entrante a la implementación local de NetApp Console, excepto en los puertos TCP 22, 443 y 6443. Las integraciones que usan otros puertos, como el puerto TCP 9083 para la interfaz web, dejan de funcionar después de instalar o actualizar, así que muévelas a un puerto permitido, como HTTPS en el puerto 443, antes de actualizar. Mantener abiertos solo los puertos mínimos necesarios mejora significativamente tu nivel de seguridad. https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["Obtén información sobre los puertos de red para la implementación local de NetApp Console"^].
 
 
 
@@ -89,9 +89,9 @@ Ahora puedes migrar tus clústeres, usuarios y configuraciones de Active IQ Unif
 
 
 
-==== Elige un tamaño de implementación y amplíalo más adelante
+==== Elige una opción de implementación en función de la magnitud de tu entorno de NetApp
 
-Ahora puedes elegir un tamaño de implementación pequeño, mediano o grande al instalar la implementación local de NetApp Console, según el número de sistemas de almacenamiento que tengas previsto gestionar. Puedes aumentar el tamaño a medida que crezca tu entorno, pero no puedes volver a un tamaño inferior. https://docs.netapp.com/us-en/console-local/task-install-console-local-ova.html["Más información sobre cómo instalar desde un archivo OVA"^] y https://docs.netapp.com/us-en/console-local/task-console-local-increase-vm-size.html["Más información sobre cómo aumentar el tamaño de la máquina virtual"^].
+Ahora puedes elegir un tamaño de implementación Small, Medium o Large (Preview) cuando instalas la implementación local de NetApp Console, según el número de sistemas de almacenamiento que planeas gestionar. Puedes aumentar el tamaño a medida que tu entorno crece, pero no puedes volver a un tamaño más pequeño. https://docs.netapp.com/us-en/console-local/task-install-console-local-ova.html["Más información sobre cómo instalar desde un archivo OVA"^] y https://docs.netapp.com/us-en/console-local/task-console-local-increase-vm-size.html["Más información sobre cómo aumentar el tamaño de la máquina virtual"^].
 
 
 
