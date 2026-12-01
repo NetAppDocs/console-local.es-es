@@ -23,6 +23,7 @@ Decide qué recursos quieres transferir desde Active IQ Unified Manager (Unified
 
 * Un usuario que tenga el rol de Super admin o de administrador de operaciones de NetApp Console puede ejecutar una migración. link:task-aiqum-migrate-console.html#before-you-begin["Descubre cómo conseguir el rol que necesitas"].
 * La implementación local de NetApp Console admite la migración desde Unified Manager 9.13 o posterior, así como la migración de clústeres que ejecutan ONTAP 9.12 o posterior.
+* El número de sistemas en Unified Manager debe ser inferior al límite de tamaño de tu implementación local de NetApp Console. link:task-console-local-increase-vm-size.html["Más información sobre los tamaños de las implementaciones"].
 
 
 
