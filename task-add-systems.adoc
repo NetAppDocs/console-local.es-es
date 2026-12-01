@@ -91,9 +91,17 @@ Instala un certificado válido en un sistema StorageGRID que hayas añadido sin 
 
 Si continúas sin un certificado, el panel derecho muestra una advertencia. El botón *Enter system* no se muestra mientras el sistema está Pending y no está disponible cuando el sistema está Degraded.
 
-Los usuarios con el rol de Super admin, Organization admin o Storage admin pueden abrir Grid Manager desde la implementación local de Console. .Pasos . Selecciona el sistema StorageGRID en la página *Systems* y, a continuación, selecciona *Enter system* en el panel derecho. . Instala un certificado válido en Grid Manager. Para obtener instrucciones, consulta https://docs.netapp.com/us-en/storagegrid/admin/configuring-custom-server-certificate-for-grid-manager-tenant-manager.html#add-a-custom-management-interface-certificate["Agrega un certificado personalizado para la interfaz de gestión"^].
+Los usuarios con el rol de Super admin, Organization admin o Storage admin pueden abrir Grid Manager desde la implementación local de Console.
 
-+ Selecciona *Configuración* y, a continuación, selecciona *Certificados*. . Selecciona *Volver* para regresar a la implementación local de NetApp Console. . En el panel derecho, selecciona el enlace *actualizar el certificado* en la advertencia o abre el menú (⋮) y selecciona *Actualizar certificado*. Luego, selecciona *Actualizar*.
+.Pasos
+. Selecciona el sistema StorageGRID en la página *Systems* y, a continuación, selecciona *Enter system* en el panel derecho.
+. Instala un certificado válido en Grid Manager. Para obtener instrucciones, consulta https://docs.netapp.com/us-en/storagegrid/admin/configuring-custom-server-certificate-for-grid-manager-tenant-manager.html#add-a-custom-management-interface-certificate["Agrega un certificado personalizado para la interfaz de gestión"^].
++
+Selecciona *Configuración* y luego selecciona *Certificados*.
+
+. Selecciona *Volver* para regresar a la implementación local de NetApp Console.
+. En el panel derecho, selecciona el enlace *actualizar el certificado* en la advertencia o abre el menú (⋮) y selecciona *Actualizar certificado*. Luego, selecciona *Actualizar*.
+
 
 
 
