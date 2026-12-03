@@ -30,10 +30,10 @@ La implementación local en la consola envía las solicitudes de LLM únicamente
 
 Al habilitar la integración con LLM, la implementación local de Console ofrece estas funciones a través del asistente de Console:
 
-* *Aprovisionamiento de almacenamiento* Describe los requisitos de la carga de trabajo en un lenguaje sencillo. La implementación local de NetApp Console recomienda un plan basado en tus clases de almacenamiento. Tú eliges si revisar el volumen antes de crearlo o dejar que se ejecute el cambio.
-* *Métricas y análisis* Haz preguntas sobre la capacidad de almacenamiento, el rendimiento y otras métricas compatibles en el estado actual de tu fleet. Esta función es de solo lectura.
-* *Gestión de ONTAP* Pídele al asistente que consulte o realice operaciones de gestión compatibles en los sistemas ONTAP registrados.
-* *Búsqueda y orientación* Plantea tus dudas sobre tu entorno de almacenamiento o la administración de ONTAP. La implementación local de NetApp Console ofrece respuestas contextualizadas basadas en la documentación y el estado actual del parque de equipos.
+* *Aprovisionamiento de almacenamiento*: describe los requisitos de la carga de trabajo en un lenguaje sencillo. La implementación local de NetApp Console recomienda un plan a partir de tus clases de almacenamiento. Tú eliges si revisar el volumen antes de que se cree o dejar que se ejecute el cambio.
+* *Métricas y análisis*: plantea preguntas sobre la capacidad de almacenamiento, el rendimiento y otras métricas compatibles en el estado actual de tu flota. Esta función es de solo lectura.
+* *Gestión de ONTAP*: pide al asistente que consulte o realice operaciones de gestión compatibles en los sistemas ONTAP registrados.
+* *Búsqueda y orientación*: plantea tus dudas sobre tu entorno de almacenamiento o la administración de ONTAP. La implementación local de NetApp Console ofrece respuestas contextuales basadas en la documentación y el estado actual de la flota.
 
 
 

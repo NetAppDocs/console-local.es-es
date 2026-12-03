@@ -718,7 +718,6 @@
   <block id="4f9d5100edf765a8f2ae1c53a1a257cc" category="paragraph">La gestión asistida por IA permite a los usuarios describir las solicitudes en lenguaje sencillo mientras que la implementación local de NetApp Console aplica tus políticas de almacenamiento.</block>
   <block id="60fbe3f23efb906d26a4c4bbd9ca4833" category="paragraph">La implementación local en la consola envía las solicitudes de LLM únicamente al endpoint que configures.</block>
   <block id="cab4ccf93d529848163ed08f0ada7f06" category="section-title">Qué puedes hacer con la gestión del almacenamiento asistida por IA</block>
-  <block id="39602a23041c5f7b663f3da5d0e00558" category="list-text">*Búsqueda y orientación* Plantea tus dudas sobre tu entorno de almacenamiento o la administración de ONTAP. La implementación local de NetApp Console ofrece respuestas contextualizadas basadas en la documentación y el estado actual del parque de equipos.</block>
   <block id="5f7253fc639860a02e10fa7f2828ed5c" category="section-title">Selecciona el acceso de solo lectura o de lectura/escritura para el asistente de NetApp Console</block>
   <block id="bbe76109c7fbe5aecb4f4a81f82d5417" category="paragraph">Los usuarios eligen un modo de acceso asistente en función del resultado que quieren:</block>
   <block id="16b0540580ea8308b554fe60b549af3f" category="section-title">Entiende qué controla las acciones del asistente de NetApp Console</block>
@@ -2018,14 +2017,12 @@
   <block id="a3013708d2cf8c341a84dca962344504" category="list-text">Introduce los nuevos datos de conexión de tu servidor de correo electrónico.</block>
   <block id="21023e438743ec26a85fc29888772fe0" category="list-text">Después de que la prueba se realice con éxito, selecciona *Guardar* para guardar la nueva configuración.</block>
   <block id="6a254a34bb4844c3f68630aa0250b116" category="section-title">Configura un webhook</block>
-  <block id="f19efafccb40e70e49d027a90324485e" category="paragraph">Configura webhooks para enviar notificaciones desde la implementación local de Console a otras herramientas o servicios. Puedes configurar varios webhooks, cada uno apuntando a un endpoint diferente. Por ejemplo, uno para un SIEM y otro para un servicio de avisos de guardia.</block>
   <block id="40654a9753bb71b1c30d40fe1fcb0377" category="paragraph">Después de crear un webhook, los usuarios con el rol de Storage admin pueden asignarlo a reglas de alerta específicas. Por ejemplo, pueden enviar alertas críticas por correo electrónico mientras envían todas las alertas a una herramienta de monitorización de terceros a través de un webhook.</block>
   <block id="c76ed5bb2c235cb306a09b26dd9c4d3b" category="paragraph">Confirma que la implementación local de Console pueda comunicarse con la aplicación receptora a través de la red y recopila la URL del endpoint, el método HTTP y cualquier detalle de autenticación o certificado que requiera esa aplicación.</block>
   <block id="932e8d77de28ff9bd7d0da9a495ef9af" category="list-text">En la sección *Integración de webhooks*, selecciona *Configurar*.</block>
   <block id="4a36456d1fa99ad38c72dfb91c86863b" category="list-text">Introduce los datos necesarios para el webhook:</block>
   <block id="b4daad23334b6e013506d0fa4d94c56c" category="list-text">Un nombre descriptivo para el webhook.</block>
   <block id="d426db0290c87b64679b95c913ab1863" category="list-text">La URL del punto final proporcionada por la aplicación receptora.</block>
-  <block id="3ded167f4ad4afb85c6ace5862e27ba0" category="list-text">Método HTTP</block>
   <block id="7334ecec9262f1c23cd2e7579113f118" category="list-text">Opcional: un certificado autofirmado en formato PEM.</block>
   <block id="a01e9c972911d8de846a4bd2d462a4cd" category="list-text">Cualquier encabezado o secreto requerido (credenciales de autenticación).</block>
   <block id="5897fc546789fbb4cfe11b945ac46027" category="list-text">El formato que se debe utilizar al enviar el webhook. Se admiten JSON y OTEL (OpenTelemetry).</block>
@@ -2160,9 +2157,7 @@
   <block id="f2b5e92952531dba522ce88cb4c16dae" category="inline-link-macro">Conoce la jerarquía de recursos en NetApp Console</block>
   <block id="72551437f64d2aa4e99e202dbc428cc4" category="paragraph">La implementación local de NetApp Console crea una flota predeterminada cuando creas una organización. Puedes añadir más flotas y agruparlas en carpetas. <block ref="3ff8a71797cdccee53e5a806a28529f8" category="inline-link-macro-rx"></block>.</block>
   <block id="5a439f074f070478120794cc08a51e55" category="section-title">Uso de carpetas y flotas para organizar los recursos</block>
-  <block id="a3f16600f154c19d4296cbdd7587b7c9" category="paragraph">Las carpetas y las flotas son los dos pilares fundamentales que te permiten adaptar tu organización para que se ajuste a la forma en que trabajan realmente tus equipos. Por ejemplo, una carpeta por región con una flota de producción y una de desarrollo dentro de cada una.</block>
   <block id="efad463356d7f14d553d60fd708a8349" category="list-text">Las carpetas agrupan flotas relacionadas y permiten la administración delegada y la herencia de roles.</block>
-  <block id="6eb888aa40831b7f3eba2e94053e986b" category="list-text">Las flotas son donde asocias recursos para la gestión y donde das acceso operativo a los usuarios.</block>
   <block id="04a7fb9ca5964ac56041f7a8bd9dca8a" category="paragraph">Puedes crear primero carpetas y flotas y añadir recursos y acceso de los miembros más adelante. Esto te permite planificar la jerarquía de recursos antes de añadir usuarios y recursos en la implementación local de NetApp Console. Si ya tienes definida la estructura, puedes añadir recursos y asignar acceso cuando crees la flota. Puedes actualizar las flotas en cualquier momento.</block>
   <block id="4764a4374085287149fa09996d3405ef" category="paragraph">Por ejemplo, pon los clústeres de producción en una flota de producción y los clústeres de prueba en una flota de prueba, y da a cada equipo acceso solo a la flota que le pertenece.</block>
   <block id="0967fd6f556c050ca5171b737952fec6" category="paragraph">Las carpetas organizan las flotas según la estructura de la empresa, como por unidad de negocio, región o equipo. Puedes anidar carpetas para reflejar tu organización.</block>
@@ -2741,7 +2736,6 @@
   <block id="a0f815fa331e417e035c94057c02da63" category="paragraph"><block ref="9cb01a50e3be9e51b4836d3b61b3a330" category="inline-link-macro-rx"></block>.</block>
   <block id="12818197bdccc6b71577f79083f87ab9" category="summary">Descubre cómo la implementación local de NetApp Console se integra con los proveedores de LLM para facilitar la gestión de almacenamiento, el análisis y las operaciones asistidas por IA.</block>
   <block id="86bd9186f70e386755999e81499ded00" category="paragraph">Al habilitar la integración con LLM, la implementación local de Console ofrece estas funciones a través del asistente de Console:</block>
-  <block id="3bbe97361de9c8c53c88bf2d9e8c64a0" category="list-text">*Métricas y análisis* Haz preguntas sobre la capacidad de almacenamiento, el rendimiento y otras métricas compatibles en el estado actual de tu fleet. Esta función es de solo lectura.</block>
   <block id="59772d058082216c0ad36e64556c225e" category="list-text">El asistente utiliza el alcance del usuario que ha iniciado sesión cuando accede a flotas, sistemas y recursos de almacenamiento.</block>
   <block id="70215a79da775b85263f210fed046e9d" category="paragraph"><block ref="1a3a7e8df14b08dab1953f3a058a454f" category="inline-link-macro-rx"></block>.</block>
   <block id="d49c8ce9358d0437778308c33e11e8d7" category="inline-link-macro">conecta tu LLM para activar el asistente de NetApp Console</block>
@@ -3406,8 +3400,6 @@
   <block id="909d356557908e2c8f708bb76de96e41" category="list-text">*Detección y aprovisionamiento del sistema*: aplica etiquetas a un sistema recién detectado o a un volumen o LUN recién creado como paso opcional.</block>
   <block id="e38454bfda63b6f7b05e53bcce665f36" category="paragraph">Aplicas etiquetas a la implementación local de NetApp Console a través de la interfaz de usuario o de la API de Labels. La implementación local de NetApp Console no vuelve a escribir las etiquetas en ONTAP, Unified Manager ni en otros sistemas de origen.</block>
   <block id="81120de5e40ba65f49e35331b6d424f4" category="paragraph">Decide si deseas conectar un modelo de lenguaje grande (LLM) a una implementación local de NetApp Console para que los usuarios puedan solicitar orientación sobre almacenamiento, análisis, aprovisionamiento y operaciones compatibles en lenguaje sencillo.</block>
-  <block id="9372627ad8fe06b1916eed4ddbafae8d" category="list-text">*Aprovisionamiento de almacenamiento* Describe los requisitos de la carga de trabajo en un lenguaje sencillo. La implementación local de NetApp Console recomienda un plan basado en tus clases de almacenamiento. Tú eliges si revisar el volumen antes de crearlo o dejar que se ejecute el cambio.</block>
-  <block id="f1410d5be155487928ee6c53e16ac962" category="list-text">*Gestión de ONTAP* Pídele al asistente que consulte o realice operaciones de gestión compatibles en los sistemas ONTAP registrados.</block>
   <block id="5c2e7ec1ecbc4f206cf0336a4e130d84" category="list-text">Modo *solo lectura* para orientación e investigación sin realizar cambios en la infraestructura.</block>
   <block id="454a8a92e450222f2f3364a26713ea31" category="list-text">Modo *lectura/escritura* cuando el asistente debe poder modificar el almacenamiento. La aprobación depende del nivel de autonomía de cada capacidad.</block>
   <block id="a72896bdfe6f7f96d7f9e592e7bf3711" category="list-text">El nivel de autonomía de cada capacidad controla si el asistente te pide aprobación antes de hacer un cambio en el almacenamiento. Cuando *Gestionar almacenamiento* está configurado en *Permitir*, una escritura se realiza sin aprobación. <block ref="d321112095cc37984a9997960fd99653" category="inline-link-macro-rx"></block>.</block>
@@ -3949,7 +3941,6 @@
   <block id="f35421bce8bee080cb9c57ed22aee736" category="cell">Firmware de la unidad no verificado</block>
   <block id="0a84ce5d9606239c1aacc9202a48afa2" category="cell">Se ha detectado una versión anterior del firmware de la unidad</block>
   <block id="893ed59e5d8956c3ec0459685bd6cacc" category="cell">La tecnología flash de la unidad no es compatible</block>
-  <block id="35a0674b82c72d6756fb4d2b1a588012" category="cell">La tecnología flash de la unidad no es compatible con este sistema. Por ejemplo, una unidad NVMe QLC en un sistema que no admite unidades QLC, o una unidad que no sea QLC en un sistema que requiere unidades QLC.</block>
   <block id="cbebf3c6a2766c5866dc94a35be0215f" category="cell">Alineación incompatible para la unidad de emulación</block>
   <block id="b6dacb46c025b4bbeb800c434af4eb32" category="cell">Alineación incompatible para la unidad de emulación</block>
   <block id="b0b4eb82c15deb0f80dc334ed20e5e01" category="cell">Unidad incompatible debido a una configuración no válida</block>
@@ -5525,7 +5516,6 @@
   <block id="519475341c147daf5e8caabf3e90f66d" category="list-text">Sube un archivo de certificado en formato PEM para el servidor proxy transparente.</block>
   <block id="9f4e240a79fd8d5f792046baf3a7e4bc" category="section-title">Actualizar el proxy utilizado para la implementación local de NetApp Console</block>
   <block id="1ba0131e464bb2a4506d68c5c4ca9a79" category="paragraph">Mantén el acceso a internet de la implementación local de NetApp Console y la entrega de AutoSupport cuando cambien los ajustes del proxy, actualizando la configuración para que se adapte a tu red.</block>
-  <block id="39600ee3e8771cf6e9261a687fc21875" category="paragraph">Si cambia la configuración del proxy de tu red, es posible que tu implementación local de NetApp Console pierda el acceso a internet y no pueda enviar mensajes de AutoSupport. Por ejemplo, si alguien cambia la contraseña del servidor proxy o actualiza el certificado.</block>
   <block id="4c77e98918d6d304ad23355ad01f917e" category="list-text">Actualiza el tipo de proxy, la dirección del servidor, el puerto o los datos de autenticación según sea necesario.</block>
   <block id="75b01958c6e05268ce4d2df4330a0a23" category="list-text">Selecciona *Guardar* para aplicar los cambios.</block>
   <block id="ac805856cd521af8945374201df6d649" category="summary">Configura la implementación local de NetApp Console instalando el software, creando tu organización, configurando las integraciones y configurando los servicios de datos.</block>
@@ -5746,4 +5736,14 @@
   <block id="d25e6dc50b048f62be088974e11243f9" category="paragraph">Selecciona *Configuración* y luego selecciona *Certificados*.</block>
   <block id="e4326c3e64913f4f36fe0d1538b16ba8" category="list-text">Selecciona *Volver* para regresar a la implementación local de NetApp Console.</block>
   <block id="7175d90d7985689e77d4f73a280995fc" category="list-text">En el panel derecho, selecciona el enlace *actualizar el certificado* en la advertencia o abre el menú (⋮) y selecciona *Actualizar certificado*. Luego, selecciona *Actualizar*.</block>
+  <block id="ac70a9f59d1a8b838806087d4e8d6482" category="list-text">*Aprovisionamiento de almacenamiento*: describe los requisitos de la carga de trabajo en un lenguaje sencillo. La implementación local de NetApp Console recomienda un plan a partir de tus clases de almacenamiento. Tú eliges si revisar el volumen antes de que se cree o dejar que se ejecute el cambio.</block>
+  <block id="4430d4354233b6a0034044169614a703" category="list-text">*Métricas y análisis*: plantea preguntas sobre la capacidad de almacenamiento, el rendimiento y otras métricas compatibles en el estado actual de tu flota. Esta función es de solo lectura.</block>
+  <block id="80906c93581d0363088c3b042a12752c" category="list-text">*Gestión de ONTAP*: pide al asistente que consulte o realice operaciones de gestión compatibles en los sistemas ONTAP registrados.</block>
+  <block id="c718aaf4c1f079efa16b2fbfc7777649" category="list-text">*Búsqueda y orientación*: plantea tus dudas sobre tu entorno de almacenamiento o la administración de ONTAP. La implementación local de NetApp Console ofrece respuestas contextuales basadas en la documentación y el estado actual de la flota.</block>
+  <block id="056612d0b462e450540d0123497fc361" category="cell">La tecnología flash de la unidad no es compatible con este sistema. Por ejemplo, esta alerta aparece si usas una unidad NVMe QLC en un sistema que no admite unidades QLC, o una unidad que no es QLC en un sistema que requiere unidades QLC.</block>
+  <block id="7d2048ffdcc084cead185a017c7179cb" category="paragraph">Configura webhooks para enviar notificaciones desde la implementación local de NetApp Console a otras herramientas o servicios. Puedes configurar varios webhooks, cada uno de ellos apuntando a un endpoint diferente. Por ejemplo, podrías configurar uno para un SIEM y otro para un servicio de avisos de guardia.</block>
+  <block id="3433dba6c9bf90e2dbe99f5e93b297ca" category="list-text">El método HTTP que debes utilizar.</block>
+  <block id="a67c625a6ba36da509abece1a3601fdf" category="paragraph">Las carpetas y las flotas son los dos pilares que te permiten adaptar tu organización para que se ajuste a la forma en que trabajan realmente tus equipos. Por ejemplo, puedes crear una carpeta por región, con una flota de producción y una flota de desarrollo dentro de cada una.</block>
+  <block id="60d43aa158bff85c7f4217d4fe3dc180" category="list-text">Las flotas son donde asocias recursos para su gestión y concedes a los usuarios acceso operativo.</block>
+  <block id="5682789bb8b99646ba9acb22bdc72370" category="paragraph">Si cambia la configuración del proxy de tu red, es posible que tu implementación local de NetApp Console pierda el acceso a internet y no pueda enviar mensajes de AutoSupport. Por ejemplo, alguien podría cambiar la contraseña del servidor proxy o actualizar el certificado.</block>
 </blocks>

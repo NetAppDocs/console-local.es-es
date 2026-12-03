@@ -81,7 +81,7 @@ Por ejemplo: netapp%92proxy
 
 Mantén el acceso a internet de la implementación local de NetApp Console y la entrega de AutoSupport cuando cambien los ajustes del proxy, actualizando la configuración para que se adapte a tu red.
 
-Si cambia la configuración del proxy de tu red, es posible que tu implementación local de NetApp Console pierda el acceso a internet y no pueda enviar mensajes de AutoSupport. Por ejemplo, si alguien cambia la contraseña del servidor proxy o actualiza el certificado.
+Si cambia la configuración del proxy de tu red, es posible que tu implementación local de NetApp Console pierda el acceso a internet y no pueda enviar mensajes de AutoSupport. Por ejemplo, alguien podría cambiar la contraseña del servidor proxy o actualizar el certificado.
 
 .Pasos
 . Selecciona *Administración > Consola*.

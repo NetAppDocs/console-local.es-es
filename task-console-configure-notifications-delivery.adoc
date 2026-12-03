@@ -81,7 +81,7 @@ Si la prueba falla, vuelve a verificar la configuración que introdujiste y aseg
 [[configure-a-webhook]]
 == Configura un webhook
 
-Configura webhooks para enviar notificaciones desde la implementación local de Console a otras herramientas o servicios. Puedes configurar varios webhooks, cada uno apuntando a un endpoint diferente. Por ejemplo, uno para un SIEM y otro para un servicio de avisos de guardia.
+Configura webhooks para enviar notificaciones desde la implementación local de NetApp Console a otras herramientas o servicios. Puedes configurar varios webhooks, cada uno de ellos apuntando a un endpoint diferente. Por ejemplo, podrías configurar uno para un SIEM y otro para un servicio de avisos de guardia.
 
 Los webhooks también pueden recibir registros de auditoría. link:task-audit-console-activity.html#export-audit-logs-to-external-applications["Descubre cómo exportar registros de auditoría a un webhook"].
 
@@ -104,7 +104,7 @@ Confirma que la implementación local de Console pueda comunicarse con la aplica
 ** Un nombre descriptivo para el webhook.
 ** *Descripción*: para qué sirve el webhook, por ejemplo, para el enrutamiento de notificaciones o de registros de auditoría.
 ** La URL del punto final proporcionada por la aplicación receptora.
-** Método HTTP
+** El método HTTP que debes utilizar.
 ** Opcional: un certificado autofirmado en formato PEM.
 ** Cualquier encabezado o secreto requerido (credenciales de autenticación).
 ** El formato que se debe utilizar al enviar el webhook. Se admiten JSON y OTEL (OpenTelemetry).

@@ -26,10 +26,10 @@ La implementación local de NetApp Console crea una flota predeterminada cuando 
 [[using-folders-and-fleets-to-organize-resources]]
 == Uso de carpetas y flotas para organizar los recursos
 
-Las carpetas y las flotas son los dos pilares fundamentales que te permiten adaptar tu organización para que se ajuste a la forma en que trabajan realmente tus equipos. Por ejemplo, una carpeta por región con una flota de producción y una de desarrollo dentro de cada una.
+Las carpetas y las flotas son los dos pilares que te permiten adaptar tu organización para que se ajuste a la forma en que trabajan realmente tus equipos. Por ejemplo, puedes crear una carpeta por región, con una flota de producción y una flota de desarrollo dentro de cada una.
 
 * Las carpetas agrupan flotas relacionadas y permiten la administración delegada y la herencia de roles.
-* Las flotas son donde asocias recursos para la gestión y donde das acceso operativo a los usuarios.
+* Las flotas son donde asocias recursos para su gestión y concedes a los usuarios acceso operativo.
 
 
 Puedes crear primero carpetas y flotas y añadir recursos y acceso de los miembros más adelante. Esto te permite planificar la jerarquía de recursos antes de añadir usuarios y recursos en la implementación local de NetApp Console. Si ya tienes definida la estructura, puedes añadir recursos y asignar acceso cuando crees la flota. Puedes actualizar las flotas en cualquier momento.

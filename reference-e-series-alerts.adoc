@@ -160,7 +160,7 @@ Estas alertas indican que hay una unidad, una batería, un pool o una configurac
 | Firmware de la unidad no verificado | Advertencia | Se ha detectado una versión anterior del firmware de la unidad 
 
 
-| La tecnología flash de la unidad no es compatible | Crítico | La tecnología flash de la unidad no es compatible con este sistema. Por ejemplo, una unidad NVMe QLC en un sistema que no admite unidades QLC, o una unidad que no sea QLC en un sistema que requiere unidades QLC. 
+| La tecnología flash de la unidad no es compatible | Crítico | La tecnología flash de la unidad no es compatible con este sistema. Por ejemplo, esta alerta aparece si usas una unidad NVMe QLC en un sistema que no admite unidades QLC, o una unidad que no es QLC en un sistema que requiere unidades QLC. 
 
 
 | Alineación incompatible para la unidad de emulación | Crítico | Alineación incompatible para la unidad de emulación 
