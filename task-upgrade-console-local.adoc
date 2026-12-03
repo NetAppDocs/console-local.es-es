@@ -54,7 +54,7 @@ NOTE: Configuraste la contraseña de mantenimiento al implementar el archivo OVA
 Descarga la imagen ISO de actualización para que la consola de mantenimiento pueda verificar y aplicar la nueva versión.
 
 .Pasos
-. Descarga la imagen ISO de implementación local de NetApp Console desde https://mysupport.netapp.com/site/products/all/details/cloud-manager/downloads-tab["Sitio de soporte de NetApp"^].
+. Descarga la imagen ISO de implementación local de NetApp Console desde https://mysupport.netapp.com/site/products/all/details/ncl/downloads-tab["Sitio de soporte de NetApp"^].
 
 
 

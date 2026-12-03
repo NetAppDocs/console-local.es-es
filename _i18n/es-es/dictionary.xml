@@ -5609,7 +5609,6 @@
   <block id="2335d92c3d588941dab48885ebdbfb73" category="list-text">Si planeas migrar desde Active IQ Unified Manager (Unified Manager) después de actualizar a la versión 5.1.0, planifica añadir el rol de administrador de operaciones de NetApp Console a un usuario que ya tiene el rol de administrador de la organización. <block ref="20804f5b214ac369d61cb792a50cf77c" category="inline-link-macro-rx"></block>.</block>
   <block id="905fd507583638d318a9b9993c6af714" category="section-title">Descarga la ISO de actualización de la implementación local de NetApp Console</block>
   <block id="43dc64ee99b5aeeb4f9367daa3d15081" category="paragraph">Descarga la imagen ISO de actualización para que la consola de mantenimiento pueda verificar y aplicar la nueva versión.</block>
-  <block id="c34d391a30c8ab75d741d448d18b5ac9" category="list-text">Descarga la imagen ISO de implementación local de NetApp Console desde<block ref="99637e01fa8caa34a544049093cac68c" category="inline-link-rx"></block>.</block>
   <block id="f7d5150066f0d06d7aed85882ec45b2e" category="section-title">Comprueba el tamaño de la VM y añade los discos antes de actualizarla</block>
   <block id="538788666158d0839dc05b1edc3159c7" category="paragraph">Comprueba el tamaño de la máquina virtual, aumenta la capacidad del disco del aprovisionador y añade el nuevo disco para que la actualización no se interrumpa.</block>
   <block id="ccf7632f2cbb6e659b4593260da693d3" category="list-text">Comprueba que la VM tenga al menos 16 vCPUs reservadas y 64 GB de memoria reservada, que es el tamaño de implementación Medium. Si no es así, <block ref="f40cc4d6cd582a950fa37ad69ed04b42" category="inline-link-macro-rx"></block>.</block>
@@ -5750,4 +5749,5 @@
   <block id="11a3ba8154115d89da9c5bd01b23a2ea" category="list-text">En *ONTAP images*, introduce una URL de imagen de ONTAP autoalojada para cada sistema. La URL debe ser un archivo .tgz. Si el origen de la imagen requiere autenticación, activa *Autenticación del origen de la imagen* e introduce las credenciales.</block>
   <block id="7c65263c8c9d9d8b3008a370b9de90c6" category="admonition">Las imágenes existentes con el mismo nombre se sobrescribirán durante la actualización. Si actualizas varios sistemas y una fuente de imágenes requiere credenciales diferentes, incluye esos sistemas en una actualización independiente.</block>
   <block id="42bfcf85094a94c9a1f4c81d54e1dffa" category="list-text">Selecciona *Siguiente* para pasar al paso *Revisión*.</block>
+  <block id="ce443b229646ee34f5684a766364c679" category="list-text">Descarga la imagen ISO de implementación local de NetApp Console desde<block ref="507683dced259d5417b8876aa25c58a0" category="inline-link-rx"></block>.</block>
 </blocks>
