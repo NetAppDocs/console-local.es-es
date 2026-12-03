@@ -26,6 +26,7 @@ Utiliza las actualizaciones de ONTAP en la implementación local de NetApp Conso
 * Consulta la distribución de las versiones de ONTAP y el estado de preparación para la actualización en todos los sistemas de tu flota.
 * Identifica qué sistemas están expuestos a vulnerabilidades conocidas (CVEs) y cuántos sistemas o flotas se ven afectados.
 * Comprueba si cada sistema está preparado para la actualización antes de llevarla a cabo y resuelve cualquier bloqueo.
+* Actualiza uno o varios sistemas a la vez, con hasta 10 actualizaciones de sistema en paralelo.
 * Realiza un seguimiento del estado de las actualizaciones en curso y consulta el historial de actualizaciones.
 
 

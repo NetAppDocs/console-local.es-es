@@ -188,7 +188,7 @@ Ahora puedes revisar los grupos de alertas que puedes corregir directamente desd
 
 ==== Planificar y supervisar las actualizaciones de ONTAP
 
-Ahora puedes ver el estado de preparación para las actualizaciones de toda la flota, la exposición a CVE y la distribución de versiones de ONTAP desde el panel de actualizaciones, y planificar actualizaciones de un solo sistema con comprobaciones previas y posteriores automatizadas. Haz un seguimiento de las actualizaciones en curso y revisa el historial de actualizaciones en toda tu flota. Las actualizaciones de ONTAP son una vista previa tecnológica en la implementación local de NetApp Console. https://docs.netapp.com/us-en/console-local/concept-ontap-upgrades.html["Conoce las actualizaciones de ONTAP"^] y https://docs.netapp.com/us-en/console-local/task-ontap-upgrades-monitor.html["Más información sobre las actualizaciones de supervisión"^].
+Ahora puedes consultar el estado de preparación para las actualizaciones de toda la flota, la exposición a CVE y la distribución de versiones de ONTAP desde el panel de Upgrades, así como planificar actualizaciones para hasta 10 sistemas en paralelo, con comprobaciones previas y posteriores automatizadas. Haz un seguimiento de las actualizaciones en curso y revisa el historial de actualizaciones de toda tu flota. Las actualizaciones de ONTAP son una versión preliminar de la tecnología en la implementación local de NetApp Console. https://docs.netapp.com/us-en/console-local/concept-ontap-upgrades.html["Conoce las actualizaciones de ONTAP"^] y https://docs.netapp.com/us-en/console-local/task-ontap-upgrades-monitor.html["Más información sobre las actualizaciones de supervisión"^].
 
 
 
