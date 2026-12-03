@@ -18,7 +18,7 @@ Supervisa e investiga las alertas en la implementación local de NetApp Console 
 
 Consulta las alertas activas en toda tu organización o en una flota concreta, priorízalas según su gravedad y el área de impacto, e investiga las causas fundamentales para poder resolver los problemas antes de que se agraven. Cuando una alerta incluye *Review and fix*, puedes pasar directamente de la investigación a la corrección.
 
-.Rol de acceso requerido
+.Roles de acceso necesarios
 Todos los roles. Las alertas solo se muestran para los recursos que estás autorizado a ver. Si no ves un recurso en la lista de recursos disponibles, no tienes permiso para ver sus alertas. link:reference-iam-predefined-roles.html["Conoce los roles de acceso"].
 
 En el caso de las alertas de ONTAP, puedes acceder a herramientas como System Manager y Workload Analyzer directamente desde la página de Alertas para investigar y resolver problemas.

@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: task-console-asst-use.html 
-keywords: console assistant, ai assistant, Console assistant, provision storage, natural language, netapp console local deployment, read-only, read-write, ask, allow, stop a task, performance, capacity 
+keywords: console assistant, ai assistant, provision storage, natural language, netapp console local deployment, read-only, read-write, ask, allow, stop a task, performance, capacity 
 summary: Usa el asistente de NetApp Console para obtener orientación sobre almacenamiento, resolver dudas sobre capacidad y rendimiento, realizar el aprovisionamiento y consultar las operaciones compatibles en la implementación local de NetApp Console. 
 ---
 = Utiliza el asistente de Console en la implementación local de NetApp Console

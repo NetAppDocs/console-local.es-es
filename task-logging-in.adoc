@@ -26,17 +26,14 @@ Si inicias sesión pero no ves ningún recurso, contacta al administrador de tu 
 . Dependiendo del método de autenticación asociado a tu inicio de sesión, se te pedirá que introduzcas tus credenciales.
 +
 ** Una cuenta de NetApp Console con tu dirección de correo electrónico y una contraseña
-
-
 +
 [NOTE]
 ====
-** Si la autenticación multifactorial (MFA) está activada: después de introducir tu contraseña, se te pedirá que ingreses un código TOTP (de tu sistema de autenticación) o que uses un código de recuperación.
-** Si vas a iniciar sesión con códigos de recuperación, utilízalos en el orden que se muestra en la interfaz de usuario durante la solicitud del código de recuperación.
+*** Si la autenticación multifactorial (MFA) está activada: después de introducir tu contraseña, se te pedirá que ingreses un código TOTP (de tu sistema de autenticación) o que uses un código de recuperación.
+*** Si vas a iniciar sesión con códigos de recuperación, utilízalos en el orden que se muestra en la interfaz de usuario durante la solicitud del código de recuperación.
 
 
 ====
-+
 ** Una cuenta de Active Directory con tu dirección de correo electrónico y contraseña
 
 

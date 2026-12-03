@@ -21,7 +21,7 @@ También puedes enviar manualmente mensajes de AutoSupport cuando lo necesites. 
 
 NOTE: La implementación local de NetApp Console habilita AutoSupport automáticamente. Utiliza esta tarea para revisar la configuración o cambiar cuándo se envían los mensajes.
 
-.Roles requeridos
+.Roles de acceso necesarios
 Super admin o administrador de operaciones de NetApp Console. link:reference-iam-console-operations-roles.html["Más información sobre los roles de operaciones de NetApp Console"].
 
 .Antes de empezar

@@ -16,7 +16,7 @@ summary: Busca registros de auditoría, revisa solicitudes de API y flujos de tr
 [role="lead"]
 Averigua quién cambió recursos en una implementación local de NetApp Console mediante la búsqueda, el seguimiento, la descarga y la exportación de registros de auditoría para ayudar en las investigaciones de incidentes y las revisiones de cumplimiento.
 
-.Roles requeridos
+.Roles de acceso necesarios
 Superadministrador, administrador de la organización, administrador de carpetas o de flota, analista de soporte de operaciones, supervisor o visor de la organización. link:reference-iam-predefined-roles.html["Conoce los roles de acceso"].
 
 

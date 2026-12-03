@@ -16,7 +16,7 @@ summary: Migrar clústeres, usuarios, configuraciones del servidor y niveles de 
 [role="lead"]
 Traslada la configuración de tus clústeres, usuarios, servidor de directorios y servidor de correo electrónico, así como los niveles de servicio de rendimiento, desde Active IQ Unified Manager (Unified Manager) a una implementación local de NetApp Console para que puedas gestionarlo todo desde un único lugar. Una vez completada la migración, importa 90 días de historial de capacidad y rendimiento para conservar tus datos de tendencias.
 
-.Roles requeridos
+.Roles de acceso necesarios
 Super admin o administrador de operaciones de NetApp Console. link:reference-iam-console-operations-roles.html["Más información sobre los roles de operaciones de NetApp Console"].
 
 

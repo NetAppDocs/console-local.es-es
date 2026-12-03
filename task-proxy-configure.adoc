@@ -32,8 +32,8 @@ Comprueba que tu tipo de proxy, protocolo y ubicación de alojamiento sean compa
 
 * Servidores proxy transparentes
 * Servidores proxy explícitos
-* HTTP y HTTPS.
-* El servidor proxy puede estar en la nube o en tu red.
+* HTTP y HTTPS
+* Servidores proxy en la nube o en tu red
 
 
 
@@ -53,21 +53,18 @@ Dirige el tráfico saliente a Internet de la implementación local de Route Cons
 .. Especifica el servidor proxy HTTP y el puerto.
 .. Sube un archivo de certificado en formato PEM si así lo requiere el servidor proxy.
 .. Indica un nombre de usuario y una contraseña si el servidor requiere autenticación básica.
-
-
 +
 Ten en cuenta lo siguiente:
 
 +
-+
-
-+
-** El usuario puede ser un usuario local o un usuario de dominio.
-** En el caso de un usuario de dominio, debes introducir el código ASCII correspondiente a \ de la siguiente manera: domain-name%92user-name
+*** El usuario puede ser un usuario local o un usuario de dominio.
+*** En el caso de un usuario de dominio, debes introducir el código ASCII correspondiente a \ de la siguiente manera: domain-name%92user-name
 +
 Por ejemplo: netapp%92proxy
 
-** NetApp Console no admite contraseñas que incluyan el carácter @.
+*** La implementación local de NetApp Console no admite contraseñas que incluyan el carácter @.
+
+
 
 
 . Si has seleccionado proxy transparente como tipo de proxy:
