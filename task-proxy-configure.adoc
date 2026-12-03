@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-proxy-configure.html 
-keywords: proxy, proxy server, proxy, internet, HTTP, http, https, console local, local deployment, transparent proxy, explicit proxy, proxy certificate 
-summary: Configura un servidor proxy explícito o transparente para la implementación local de NetApp Console a fin de enrutar el tráfico saliente de Internet a través de un proxy. 
+keywords: proxy, proxy server, internet, HTTP, HTTPS, console local, local deployment, transparent proxy, explicit proxy, proxy certificate, AutoSupport, endpoints 
+summary: Configura un servidor proxy explícito o transparente para la implementación local de NetApp Console a fin de enrutar el tráfico saliente de internet, incluido AutoSupport, a través de un proxy. 
 ---
 = Configurar la implementación local de NetApp Console para usar un servidor proxy
 :hardbreaks:
@@ -19,6 +19,10 @@ Configura un servidor proxy explícito o transparente para la implementación lo
 .Roles de acceso necesarios
 Superadministrador, administrador de la organización o administrador de operaciones de NetApp Console. link:reference-iam-console-operations-roles.html["Más información sobre los roles de operaciones de NetApp Console"].
 
+.Antes de empezar
+* Configura tu proxy para permitir el tráfico desde la implementación local de NetApp Console hacia los puntos finales que necesita, como `https://support.netapp.com` y `https://mysupport.netapp.com` para AutoSupport. link:reference-ports-on-prem.html#required-outbound-access["Infórmate sobre el acceso saliente requerido"].
+
+
 
 
 [[supported-proxy-configurations]]
@@ -34,8 +38,8 @@ Comprueba que tu tipo de proxy, protocolo y ubicación de alojamiento sean compa
 
 
 
-[[enable-an-explicit-proxy-for-netapp-console-local-deployment]]
-== Habilitar un proxy explícito para la implementación local de NetApp Console
+[[configure-an-explicit-or-transparent-proxy-for-netapp-console-local-deployment]]
+== Configurar un proxy explícito o transparente para la implementación local de NetApp Console
 
 Dirige el tráfico saliente a Internet de la implementación local de Route Console a través del proxy de tu organización para cumplir las políticas de red que exigen acceso mediante proxy.
 

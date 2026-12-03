@@ -7,7 +7,13 @@
 [[administration-features]]
 === Funciones de administración
 
-Las funciones de administración te ayudan a configurar, proteger y mantener una implementación local de NetApp Console, incluido el acceso, las conexiones de red, la auditoría, los datos de soporte, la migración y la máquina virtual. Antes de actualizar, revisa el cambio en el puerto de entrada, porque las conexiones en puertos bloqueados dejan de funcionar.
+Las funciones de administración te ayudan a configurar, proteger y mantener una implementación local de NetApp Console, incluido el acceso, las conexiones de red, la auditoría, los datos de soporte, la migración y la máquina virtual.
+
+
+
+==== Mueve las conexiones fuera de los puertos de entrada bloqueados antes de actualizar
+
+La versión 5.1.0 bloquea todo el tráfico entrante hacia una implementación local de NetApp Console, excepto en los puertos TCP 22, 443 y 6443. Las integraciones y los procesos de gestión que usan otros puertos, como el acceso a la interfaz web en el puerto TCP 9083, dejan de funcionar después de instalar o actualizar, y la actualización no te avisa. Muévelos a un puerto permitido, como HTTPS en el puerto 443, antes de actualizar. Mantener abiertos solo los puertos mínimos necesarios mejora significativamente tu nivel de seguridad https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["Obtén información sobre los puertos de red para la implementación local de NetApp Console"^].
 
 
 
@@ -74,12 +80,6 @@ Ahora puedes exportar registros de auditoría desde una implementación local de
 ==== Activa AutoSupport y envía los registros al servicio de asistencia de NetApp
 
 AutoSupport ya está disponible y activado de forma predeterminada. Puedes activarlo o desactivarlo y elegir el día de la semana y la hora a la que se envían los registros a NetApp Support. También puedes enviar un mensaje de AutoSupport bajo demanda. https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html["Más información sobre la configuración de AutoSupport"^].
-
-
-
-==== Mueve las conexiones fuera de los puertos de entrada bloqueados antes de actualizar
-
-La versión 5.1.0 bloquea todo el tráfico entrante a la implementación local de NetApp Console, excepto en los puertos TCP 22, 443 y 6443. Las integraciones que usan otros puertos, como el puerto TCP 9083 para la interfaz web, dejan de funcionar después de instalar o actualizar, así que muévelas a un puerto permitido, como HTTPS en el puerto 443, antes de actualizar. Mantener abiertos solo los puertos mínimos necesarios mejora significativamente tu nivel de seguridad. https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["Obtén información sobre los puertos de red para la implementación local de NetApp Console"^].
 
 
 

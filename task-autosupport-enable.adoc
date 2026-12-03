@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-autosupport-enable.html 
-keywords: AutoSupport, storage system health, system logs, alerts, support messages, message schedule, ASUP, netapp console local deployment 
-summary: Configura AutoSupport en la implementación local de NetApp Console para enviar los registros y las alertas del sistema de almacenamiento al servicio de asistencia de NetApp y cambiar la programación de los mensajes. 
+keywords: AutoSupport, storage system health, system logs, alerts, support messages, message schedule, ASUP, netapp console local deployment, proxy, endpoints 
+summary: Configura AutoSupport en la implementación local de NetApp Console para enviar los registros y las alertas del sistema de almacenamiento al servicio de asistencia de NetApp, cambiar la programación de los mensajes y permitir los endpoints que necesita AutoSupport, incluso en un servidor proxy. 
 ---
 = Configura AutoSupport
 :hardbreaks:
@@ -25,7 +25,7 @@ NOTE: La implementación local de NetApp Console habilita AutoSupport automátic
 Super admin o administrador de operaciones de NetApp Console. link:reference-iam-console-operations-roles.html["Más información sobre los roles de operaciones de NetApp Console"].
 
 .Antes de empezar
-* Permite que la máquina virtual de implementación local de NetApp Console acceda a `https://support.netapp.com/put/AsupPut` a través de HTTPS (TCP 443). link:reference-ports-on-prem.html#required-outbound-url-for-autosupport["Infórmate sobre la URL saliente necesaria para AutoSupport"].
+* Permite que la máquina virtual de implementación local de NetApp Console acceda a `https://support.netapp.com` y `https://mysupport.netapp.com` a través de HTTPS (TCP 443). link:reference-ports-on-prem.html#required-outbound-endpoints-for-autosupport["Infórmate sobre los endpoints de salida necesarios para AutoSupport"].
 
 
 .Pasos

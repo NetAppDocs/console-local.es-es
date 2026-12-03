@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: reference-ports-on-prem.html 
-keywords: networking, network requirements, ports, inbound ports, outbound ports, allowed ports, blocked ports, on-premises, TCP, UDP, firewall, SSH, HTTPS, NTP, proxy, connectivity requirements, Console local, netapp console local, outbound domains, allow domains, AWS credentials, Azure credentials, AutoSupport, ASUP, support.netapp.com, 5.1.0, 9083 
-summary: Los puertos de entrada que permite o bloquea la implementación local de NetApp Console, así como el puerto de salida, los dominios y la URL que necesita para NTP, las credenciales y AutoSupport. 
+keywords: networking, network requirements, ports, inbound ports, outbound ports, allowed ports, blocked ports, on-premises, TCP, UDP, firewall, SSH, HTTPS, NTP, proxy, connectivity requirements, Console local, netapp console local, endpoints, outbound domains, allow domains, mysupport.netapp.com, AWS credentials, Azure credentials, AutoSupport, ASUP, support.netapp.com, 5.1.0, 9083 
+summary: Los puertos de entrada que la implementación local de NetApp Console permite o bloquea, y los puertos de salida y endpoints que necesita para NTP, las credenciales y AutoSupport. 
 ---
 = Requisitos de red para la implementación local de NetApp Console
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: Los puertos de entrada que permite o bloquea la implementación local d
 
 
 [role="lead"]
-Revisa los puertos de entrada que la implementación local de NetApp Console permite o bloquea, así como el acceso de salida que necesita, para que puedas configurar el acceso a la red antes de la instalación o la actualización.
+Revisa los puertos de entrada que permite o bloquea la implementación local de NetApp Console, así como los puertos de salida y los endpoints que necesita, para que puedas configurar el acceso a la red antes de la instalación o la actualización.
 
 
 
@@ -66,23 +66,36 @@ Consulta link:reference-local-known-limitations.html["limitaciones conocidas par
 
 
 
-[[required-outbound-ntp-port-for-netapp-console-local-deployment]]
+[[required-outbound-access-for-netapp-console-local-deployment]]
+[[required-outbound-access]]
+== Acceso saliente necesario para la implementación local de NetApp Console
+
+Abre los puertos de salida de estas tablas y asegúrate de que la VM de implementación local de NetApp Console pueda llegar a los endpoints que se indican en ellas. Si configuras un servidor proxy para la implementación local de NetApp Console, permite también los endpoints en el proxy.
+
+
+
+[[time-synchronization]]
 [[required-outbound-ntp-port]]
-== Puerto NTP de salida necesario para la implementación local de NetApp Console
+=== Sincronización horaria
 
-Permite que la VM de implementación local de NetApp Console llegue a tus servidores Network Time Protocol (NTP) a través del puerto UDP 123 para la sincronización horaria.
+[cols="30,10,15,45"]
+|===
+| Destino | Puerto | Protocolo | Era necesario 
 
 
+| Tus servidores NTP | 123 | UDP | Sincroniza la hora 
+|===
 
-[[required-outbound-domains-for-aws-and-azure-credentials-in-netapp-console-local-deployment]]
+
+[[aws-and-azure-credentials]]
 [[required-outbound-domains-for-cloud-credentials]]
-== Dominios salientes necesarios para las credenciales de AWS y Azure en el despliegue local de NetApp Console
+=== Credenciales de AWS y Azure
 
-Permite las siguientes conexiones salientes desde la máquina virtual de la implementación local de NetApp Console para que puedas añadir credenciales de AWS o Azure. Si configuras un servidor proxy para la implementación local de NetApp Console, permite también los dominios en el proxy. Estas reglas de salida son independientes de los puertos de entrada que permite la implementación local de NetApp Console.
+Permite que la VM de implementación local de NetApp Console acceda a estos puntos finales para que puedas añadir credenciales de AWS o Azure.
 
 [cols="30,8,12,20,30"]
 |===
-| Dominio | Puerto | Protocolo | Era necesario | Se utiliza para 
+| Punto final | Puerto | Protocolo | Era necesario | Se utiliza para 
 
 
 | `sts.us-east-1.amazonaws.com` | 443 | TCP (HTTPS) | Agregar credenciales AWS | Comprobación de la clave de acceso y lectura del ID de la cuenta de AWS 
@@ -95,8 +108,19 @@ Permite las siguientes conexiones salientes desde la máquina virtual de la impl
 |===
 
 
-[[required-outbound-url-for-autosupport-in-netapp-console-local-deployment]]
-[[required-outbound-url-for-autosupport]]
-== URL de salida necesaria para AutoSupport en la implementación local de NetApp Console
+[[autosupport-endpoints]]
+[[required-outbound-endpoints-for-autosupport]]
+=== AutoSupport puntos de conexión
 
-Permite que la máquina virtual de implementación local de NetApp Console acceda a `https://support.netapp.com/put/AsupPut` por HTTPS (TCP 443) para que los mensajes de AutoSupport lleguen al soporte de NetApp. Si configuras un servidor proxy para la implementación local de NetApp Console, permite también la URL en el proxy.
+[[required-outbound-url-for-autosupport]]Permite que la máquina virtual de implementación local de NetApp Console acceda a estos endpoints para que los mensajes de AutoSupport lleguen al servicio de asistencia de NetApp.
+
+[cols="45,10,15,30"]
+|===
+| Punto final | Puerto | Protocolo | Era necesario 
+
+
+| `https://support.netapp.com` | 443 | TCP (HTTPS) | Enviar mensajes de AutoSupport 
+
+
+| `https://mysupport.netapp.com` | 443 | TCP (HTTPS) | Enviar mensajes de AutoSupport 
+|===
