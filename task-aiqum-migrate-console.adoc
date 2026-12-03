@@ -40,7 +40,7 @@ Recopila los siguientes datos para poder conectar la implementación local de Co
 
 Asegúrate de que la implementación local de NetApp Console pueda acceder a tu instancia de Unified Manager y a tus clústeres.
 
-Asegúrate de que el número de sistemas en Unified Manager esté por debajo del límite para el tamaño de implementación local de NetApp Console. link:task-console-local-increase-vm-size.html["Más información sobre los tamaños de las implementaciones"].
+Asegúrate de que los sistemas que ya están en la implementación local de NetApp Console, junto con los sistemas que selecciones para migrar, estén por debajo del límite para el tamaño de tu implementación: menos de 10 para Small, menos de 40 para Medium y menos de 80 para Large (Preview). link:task-console-local-increase-vm-size.html["Más información sobre los tamaños de las implementaciones"].
 
 La implementación local de NetApp Console admite la migración desde Unified Manager 9.13 o posterior, así como la migración de clústeres que ejecutan ONTAP 9.12 o posterior.
 
@@ -74,7 +74,7 @@ La implementación local de NetApp Console se conecta a Unified Manager y detect
 +
 Si la detección falla y sales del asistente, selecciona *Detectar de nuevo* en la entrada correspondiente de la tabla *Migración* para volver a detectar los recursos.
 
-. En la página *Revisar y validar recursos*, revisa cada sección y actualiza las selecciones según sea necesario. De forma predeterminada, la implementación local de Console selecciona todos los recursos elegibles. Si el número de sistemas en Unified Manager alcanza el límite para el tamaño de tu implementación local de Console, el asistente muestra un error.
+. En la página *Revisar y validar recursos*, revisa cada sección y actualiza las selecciones según sea necesario. De forma predeterminada, la implementación local de NetApp Console selecciona todos los recursos elegibles. Si los sistemas que ya están en la implementación local de NetApp Console, junto con los sistemas que selecciones, alcanzan el límite del tamaño de tu implementación, la sección *Clusters* muestra un error y bloquea *Validate* y *Next*. Desmarca la casilla de comprobación de los clústeres hasta que el total quede por debajo del límite y luego selecciona *Validate*.
 +
 .. En *Clusters*, introduce la contraseña de administrador de ONTAP para cada clúster que quieras migrar. El nombre de usuario predeterminado es `admin`. Si el nombre de usuario está vacío, introdúcelo. Desmarca la casilla de comprobación de cualquier clúster que no quieras migrar.
 +
