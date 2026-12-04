@@ -29,8 +29,8 @@ Puedes generar una solicitud de firma de certificado (CSR) en NetApp Console o i
 Cuando generas una solicitud de firma de certificado (CSR) en la NetApp Console, se almacena el par de claves en la implementación local de NetApp Console y se recupera la clave privada al instalar el certificado.
 
 .Pasos
-. Selecciona *Administración > Consola*.
-. En la página *Configuración*, selecciona *Editar* en el mosaico *Certificado*.
+. Selecciona *Administración > NetApp Console > Configuración*.
+. En la página *Configuraciones del sistema*, selecciona *Configurar* en el mosaico *Certificado de seguridad*.
 . En la página *Configurar certificado de seguridad*, introduce el nombre de host o DNS del host de implementación local de NetApp Console (su Common Name) y, a continuación, selecciona *Generar CSR*.
 +
 NetApp Console muestra una solicitud de firma de certificado.
@@ -51,8 +51,8 @@ Asegúrate de que el certificado que instales esté en formato X.509 codificado 
 Si has generado el CSR fuera de NetApp Console, facilita el certificado y la clave privada almacenada externamente al instalarlo.
 
 .Pasos
-. Selecciona *Administración > Consola*.
-. En la página *Configuración*, selecciona *Editar* en el mosaico *Certificado*.
+. Selecciona *Administración > NetApp Console > Configuración*.
+. En la página *Configuraciones del sistema*, selecciona *Configurar* en el mosaico *Certificado de seguridad*.
 . En la página *Configurar certificado de seguridad*, selecciona *Instalar certificado firmado por una CA*.
 +
 Asegúrate de que el certificado que instales esté en formato X.509 codificado en Base-64 según el estándar Privacy Enhanced Mail (PEM).
@@ -68,8 +68,8 @@ Asegúrate de que el certificado que instales esté en formato X.509 codificado 
 Renueva el certificado antes de que caduque para evitar que aparezca una advertencia cuando los usuarios accedan a la implementación local de NetApp Console.
 
 .Pasos
-. Selecciona *Administración > Consola*.
-. En la página *Configuración*, selecciona *Editar* en el mosaico *Certificado*.
+. Selecciona *Administración > NetApp Console > Configuración*.
+. En la página *Configuraciones del sistema*, selecciona *Configurar* en el mosaico *Certificado de seguridad*.
 +
 Detalles sobre la visualización del certificado, incluida la fecha de caducidad.
 
@@ -84,8 +84,8 @@ Detalles sobre la visualización del certificado, incluida la fecha de caducidad
 Puedes consultar los detalles del certificado firmado por la CA para comprobar la fecha de caducidad y otra información relevante.
 
 .Pasos
-. Selecciona *Administración > Consola*.
-. En la página *Configuración*, selecciona *Ver* en el mosaico *Certificado*.
+. Selecciona *Administración > NetApp Console > Configuración*.
+. En la página *Configuraciones del sistema*, selecciona *Ver certificado* en el mosaico *Certificado de seguridad*.
 +
 Detalles sobre la visualización del certificado, incluida la fecha de caducidad.
 

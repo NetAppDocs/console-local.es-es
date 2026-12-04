@@ -36,9 +36,8 @@ Una vez que hayas configurado los canales de envío de notificaciones, puedes co
 Cuando configuras un servidor de correo electrónico, la implementación local de Console envía notificaciones, alertas e invitaciones a usuarios a través de él. La implementación local de Console es compatible con servidores de correo electrónico SMTP, que pueden ser tu servidor de correo corporativo existente o un servicio de correo electrónico de terceros.
 
 .Pasos
-. Selecciona *Administración > Consola*.
-. Selecciona *Configuración* para abrir la página de configuraciones del sistema.
-. En la sección *Servidor de correo electrónico*, selecciona *Configurar*.
+. Selecciona *Administración > NetApp Console > Configuración*.
+. En la página *Configuraciones del sistema*, selecciona *Configurar* en la tarjeta *Servidor de correo electrónico*.
 . Introduce los datos de conexión de tu servidor de correo electrónico:
 +
 ** Agrega un nombre de remitente y una dirección de correo electrónico de remitente.
@@ -64,9 +63,8 @@ Si la prueba falla, vuelve a verificar la configuración que introdujiste y aseg
 Puedes actualizar la configuración de un servidor de correo electrónico ya existente si quieres usar otro servidor de correo electrónico.
 
 .Pasos
-. Selecciona *Administración > Consola*.
-. Selecciona *Configuración* para abrir la página de configuraciones del sistema.
-. En la sección *Servidor de correo electrónico*, selecciona *Configurar*.
+. Selecciona *Administración > NetApp Console > Configuración*.
+. En la página *Configuraciones del sistema*, selecciona *Editar* en el mosaico *Servidor de correo electrónico*.
 . Selecciona *Borrar campos* para borrar la configuración actual.
 . Introduce los nuevos datos de conexión de tu servidor de correo electrónico.
 . Selecciona *Test email* para enviar un correo de prueba al destinatario que indiques.
@@ -96,13 +94,11 @@ Las credenciales de los webhooks, como los encabezados de autenticación y los t
 Confirma que la implementación local de Console pueda comunicarse con la aplicación receptora a través de la red y recopila la URL del endpoint, el método HTTP y cualquier detalle de autenticación o certificado que requiera esa aplicación.
 
 .Pasos
-. Selecciona *Administración > Consola*.
-. Selecciona *Configuración* para abrir la página de configuraciones del sistema.
-. En la sección *Integración de webhooks*, selecciona *Configurar*.
+. Selecciona *Administración > NetApp Console > Configuración*.
+. En la página *Configuraciones del sistema*, selecciona *Configurar* en el mosaico *Webhooks*.
 . Introduce los datos necesarios para el webhook:
 +
 ** Un nombre descriptivo para el webhook.
-** *Descripción*: para qué sirve el webhook, por ejemplo, para el enrutamiento de notificaciones o de registros de auditoría.
 ** La URL del punto final proporcionada por la aplicación receptora.
 ** El método HTTP que debes utilizar.
 ** Opcional: un certificado autofirmado en formato PEM.
@@ -119,8 +115,6 @@ Utiliza JSON para webhooks de uso general y puntos finales REST personalizados. 
 Una vez que guardes el webhook, estará disponible para que los usuarios lo seleccionen donde se admitan webhooks, como en las opciones de entrega de alertas. link:task-alert-rules-manage.html["Descubre cómo crear reglas de alerta y asignar webhooks para el envío de alertas."]
 
 
-
-Cada webhook configurado muestra la hora de su última entrega correcta, su último fallo con un resumen del error y su tasa de éxito en las entregas de las últimas 24 horas, lo que te permite comprobar que el webhook funciona sin salir de la página Configuration.
 
 
 

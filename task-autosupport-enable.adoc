@@ -29,9 +29,10 @@ Super admin o administrador de operaciones de NetApp Console. link:reference-iam
 
 
 .Pasos
-. Selecciona *Administración > NetApp Console* para ver la página de configuraciones de sistemas.
-. Selecciona *Editar* en el mosaico *mensajes de AutoSupport* para abrir la página de configuración de AutoSupport.
+. Selecciona *Administración > NetApp Console > Configuración*.
+. En la página *Configuraciones del sistema*, selecciona *Editar* en el mosaico *AutoSupport* para abrir la página *Configurar AutoSupport*.
 . Revisa la configuración de AutoSupport.
 . Para cambiar la configuración, actualiza la casilla de comprobación que activa los mensajes AutoSupport o el día y la hora para enviarlos.
 . Selecciona *Guardar* para guardar la configuración de AutoSupport.
+. Para desactivar los mensajes de AutoSupport, selecciona *Eliminar* en el mosaico *AutoSupport* y, a continuación, selecciona *Eliminar* en la confirmación. Esto desactiva los mensajes de AutoSupport y elimina la programación semanal.
 

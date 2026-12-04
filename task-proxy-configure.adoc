@@ -44,13 +44,12 @@ Comprueba que tu tipo de proxy, protocolo y ubicación de alojamiento sean compa
 Dirige el tráfico saliente a Internet de la implementación local de Route Console a través del proxy de tu organización para cumplir las políticas de red que exigen acceso mediante proxy.
 
 .Pasos
-. Selecciona *Administración > Consola*.
-. En la página *Configuraciones del sistema*, selecciona *Editar* en el mosaico *Proxy*.
+. Selecciona *Administración > NetApp Console > Configuración*.
+. En la página *Configuraciones del sistema*, selecciona *Configurar* en el mosaico *proxy*.
 . Selecciona un tipo de proxy. Puedes elegir entre explícito o transparente. El tipo que elijas determinará los pasos de configuración posteriores.
 . Si has seleccionado proxy explícito como tipo de proxy:
 +
-.. Selecciona *Activar proxy*.
-.. Especifica el servidor proxy HTTP y el puerto.
+.. Indica el proxy de red y el puerto.
 .. Sube un archivo de certificado en formato PEM si así lo requiere el servidor proxy.
 .. Indica un nombre de usuario y una contraseña si el servidor requiere autenticación básica.
 +
@@ -72,7 +71,7 @@ Por ejemplo: netapp%92proxy
 .. Sube un archivo de certificado en formato PEM para el servidor proxy transparente.
 
 
-. Selecciona *Guardar*.
+. Selecciona *Configurar*.
 
 
 
@@ -85,8 +84,8 @@ Mantén el acceso a internet de la implementación local de NetApp Console y la 
 Si cambia la configuración del proxy de tu red, es posible que tu implementación local de NetApp Console pierda el acceso a internet y no pueda enviar mensajes de AutoSupport. Por ejemplo, alguien podría cambiar la contraseña del servidor proxy o actualizar el certificado.
 
 .Pasos
-. Selecciona *Administración > Consola*.
-. En la página *Configuraciones del sistema*, selecciona *Editar* en el mosaico *Proxy*.
-. Actualiza el tipo de proxy, la dirección del servidor, el puerto o los datos de autenticación según sea necesario.
+. Selecciona *Administración > NetApp Console > Configuración*.
+. En la página *System configurations*, selecciona *Edit* en el mosaico *Proxy*.
+. Actualiza el tipo de proxy, el proxy de red, el puerto o los datos de autenticación según sea necesario.
 . Selecciona *Guardar* para aplicar los cambios.
 

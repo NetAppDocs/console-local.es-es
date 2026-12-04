@@ -23,14 +23,14 @@ Inventario es principalmente un espacio de trabajo informativo y de diagnóstico
 [[access-inventory]]
 == Acceder al inventario
 
-Puedes acceder a *Inventario* desde varias áreas de la implementación local de Console, incluyendo:
+Para abrir *Inventario*, selecciona *Almacenamiento > Flotas > Inventario*. Utiliza el filtro *Flota* para mostrar una sola flota o todas las flotas.
+
+También puedes abrir *Inventario* desde varias otras áreas de la implementación local de NetApp Console, entre ellas:
 
 * La página de inicio
 * Páginas de información general de la flota
 * Fichas de estado de la flota y vistas de inventario relacionadas
 
-
-Dependiendo de dónde accedas a *Inventory*, el ámbito que se muestre puede ser a nivel de organización o a nivel de flota.
 
 
 
